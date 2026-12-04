@@ -1,0 +1,440 @@
+{
+ "market_summary": "US tech stocks remain resilient despite scrutiny of Nvidia's export controls and business practices. <cite index=\"2-4\">Nvidia CEO Jensen Huang told senators he \"did not see clearly enough, until recently, Nvidia's place in geopolitics\"",
+ "items": [
+  {
+   "symbols": [
+    "NVDA"
+   ],
+   "date": "2026-12-03",
+   "headline": "Nvidia CEO Jensen Huang testifies before Senate Banking Committee on export controls and China ties",
+   "summary": "<cite index=",
+   "type": "legal",
+   "tone": "negative",
+   "source_url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html"
+  },
+  {
+   "symbols": [
+    "TSLA"
+   ],
+   "date": "2026-12-03",
+   "headline": "Tesla CEO Elon Musk warns of Cybercab risks, says company still needs remote recovery software before scaling sales",
+   "summary": "<cite index=\"11-1,11-2\">Musk told Tesla shareholders that the company isn't quite ready to sell its Cybercab driverless vehicles to the masses. Musk said Tesla is now working on software and tools to allow owners to get their Cybercab \"out of a jam.\"</cite> <cite index=\"16-1\">Musk said Tesla plans to sell a few Cybercabs in December and expects to scale sales sometime in 2027.</cite>",
+   "type": "guidance",
+   "tone": "mixed",
+   "source_url": "https://www.cnbc.com/2026/12/03/tesla-ceo-elon-musk-warns-of-cybercab-risk-taxi-life-is-a-hard-life.html"
+  },
+  {
+   "symbols": [
+    "AMZN",
+    "NVDA"
+   ],
+   "date": "2026-12-01",
+   "headline": "Amazon launches open-weight AI model Ergo while Nvidia announces Nemotron expansion",
+   "summary": "<cite index=\"22-1\">Amazon has released its first in-house open-weight AI model, a 1.1-trillion-parameter system called Ergo, unveiled on December 1, 2026, at the AWS re:Invent conference.</cite> <cite index=\"24-1\">Amazon's first open-weight artificial intelligence model and Nvidia's planned expansion of its Nemotron family mark a broader U.S. push to attract developers as Chinese models gain ground on some platforms.</cite>",
+   "type": "product",
+   "tone": "positive",
+   "source_url": "https://www.cnbc.com/2026/12/04/aws-nvidia-open-weight-ai.html"
+  },
+  {
+   "symbols": [
+    "C6L.SI"
+   ],
+   "date": "2026-12-01",
+   "headline": "Singapore Airlines approves up to $936 million investment in loss-making Air India",
+   "summary": "<cite index=\"28-1\">Singapore Airlines (SIA) has approved an investment of up to 87 billion rupees (S$1.21bil or US$936mil) in loss-making Air India to keep its 25.1% stake and help fund the Indian carrier's turnaround.</cite> <cite index=\"31-1,31-2\">Brokerage CGS International (CGSI) has cut the target price of Singapore Airlines (SIA) by 12.4 per cent following the national carrier's announcement of topping up its investment in loss-making Air India by another billion dollars, with analyst providing a \"hold\" recommendation on the counter with a reduced target price of S$6.70 – from S$7.65 previously.</cite>",
+   "type": "deal",
+   "tone": "negative",
+   "source_url": "https://www.thestar.com.my/business/business-news/2026/12/03/sia-extendsus936mil-lifelineto-faltering-air-india"
+  },
+  {
+   "symbols": [
+    "O39.SI"
+   ],
+   "date": "2026-12-03",
+   "headline": "OCBC shares rise 1.3% on high volume as SORA gains",
+   "summary": "<cite index=\"38-1,38-5\">OCBC shares rose 1.3% to $27.15 on Dec 3, fueled by high volume and a rising three-month compounded SORA. SORA climbed to 1.394% on Dec 2, up from 1.018% in late April.</cite>",
+   "type": "other",
+   "tone": "positive",
+   "source_url": "https://www.kucoin.com/news/flash/ocbc-shares-rise-1-3-on-high-volume-amid-sora-gains"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html",
+   "title": "Nvidia CEO Jensen Huang Senate testimony recap",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.npr.org/2026/12/03/nx-s1-6058837/nvidia-jensen-huang-senate-hearing",
+   "title": "Nvidia CEO Jensen Huang testifies to Senate committee : NPR",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/3/live-nvidia-ceo-jensen-huang-faces-us-senate-hearing-over-china-ties",
+   "title": "Updates: Nvidia CEO Jensen Huang at Senate hearing on China chips",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.washingtonpost.com/technology/2026/12/03/jensen-huang-hearing-live-updates-nvidia-ceo-testify-before-senate-committee/",
+   "title": "Nvidia CEO shifts his tone on chip smuggling in tough Senate hearing - The Washington Post",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/3/nvidia-ceo-jensen-huang-testifies-before-us-senate-key-takeaways",
+   "title": "Nvidia CEO Jensen Huang testifies before US Senate: Key takeaways",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://abc7chicago.com/live-updates/nvidia-ceo-jensen-huang-public-testimony-senate-banking-committee/20111461/",
+   "title": "Jensen Huang hearing live updates: Nvidia CEO gives public testimony on Capitol Hill before Senate Banking Committee - ABC7 Chicago",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.nbcnews.com/politics/trump-administration/live-blog/trump-nvidia-jensen-huang-congress-ai-china-live-updates-rcna612436",
+   "title": "Live updates: Senators grill Nvidia CEO Jensen Huang over alleged AI chip diversion to China",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://finance.yahoo.com/markets/stocks/live/nvidia-ceo-jensen-huang-testifies-as-companys-gtc-event-kicks-off-in-dc-143529681.html",
+   "title": "Nvidia CEO live updates: Jensen Huang arrives at GTC amid new subpoena news",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://dc.fortune.com/2025/12/04/nvidias-jensen-huang-trump-republican-senators-closed-door-meetings",
+   "title": "nvidias jensen huang trump republican senators closed door meetings",
+   "age": null
+  },
+  {
+   "url": "https://www.teslarati.com/elon-musk-weighs-tesla-cybertruck-vs-cybercab-argument-shareholder-meeting/",
+   "title": "Elon Musk weighs Tesla Cybertruck vs. Cybercab argument at Shareholder Meeting",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.cnbc.com/2026/12/03/tesla-ceo-elon-musk-warns-of-cybercab-risk-taxi-life-is-a-hard-life.html",
+   "title": "Tesla CEO Elon Musk warns of Cybercab risks: ‘Taxi life is a hard life’",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Tesla_Cybercab",
+   "title": "Tesla Cybercab",
+   "age": null
+  },
+  {
+   "url": "https://electrek.co/2026/12/03/musk-tesla-cybercab-sales-mkbhd-bet-shareholder-meeting/",
+   "title": "Musk admits Tesla's first Cybercab sales are partly to win MKBHD bet",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://electrek.co/2026/11/15/tesla-cybercab-mkbhd-bet-musk-chicken/",
+   "title": "Is Tesla rushing out a half-baked Cybercab just to shave MKBHD's head?",
+   "age": "18 days ago"
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/14/tesla-opens-cybercab-pre-orders-for-personal-use-with-geo-restrictions-and-a-299-monthly-fee/",
+   "title": "Tesla opens Cybercab preorders ‘for personal use,’ with geo restrictions and a $299 monthly fee",
+   "age": "17 days ago"
+  },
+  {
+   "url": "https://teslanorth.com/2026/12/03/tesla-2026-shareholder-meeting-transcript-what-elon-musk-said/",
+   "title": "Tesla 2026 Shareholder Meeting Transcript: What Elon Musk Said",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://teslanorth.com/2026/12/03/tesla-plans-to-sell-just-a-few-cybercabs-this-month-heres-why/",
+   "title": "Tesla Plans to Sell Just a Few Cybercabs This Month. Here’s Why",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://mezha.net/eng/news/mezha-acf656c31ba6572975e1c8ee_musk_says_first",
+   "title": "Musk says first Cybercab sales are partly to fulfill bet with MKBHD",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+   "title": "Amazon releases open-weight AI model as potential China crackdown looms",
+   "age": "2 days ago"
+  },
+  {
+   "url": "https://www.pymnts.com/news/artificial-intelligence/2026/amazon-enters-the-open-model-race-with-ergo/",
+   "title": "Amazon Enters the Open Model Race With Ergo",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://sg.finance.yahoo.com/news/jeff-bezos-says-people-sleeping-044303624.html",
+   "title": "Jeff Bezos Says People Are ‘Sleeping’ On Amazon’s Chip Business as New Open-Weight AI Model Takes Aim At Nvidia, Chinese Rivals",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://cryptobriefing.com/amazon-ergo-open-weight-ai-nvidia-nemotron/",
+   "title": "Amazon unveils Ergo, its first open-weight AI model, as Nvidia updates Nemotron",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.unite.ai/analysts-weigh-the-business-case-for-amazons-open-weight-ai-push/",
+   "title": "Analysts Weigh the Business Case for Amazon’s Open-Weight AI Push",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://upstract.com/x/910a548a2027ca45",
+   "title": "Amazon’s open-weight AI debut, Nvidia’s Nemotron update mark U.S. bid to attract developers",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Nemotron",
+   "title": "Nemotron",
+   "age": null
+  },
+  {
+   "url": "https://en.sedaily.com/business/2026/12/02/aws-builds-own-ai-model-teams-with-rivals-as-google-closes",
+   "title": "AWS Builds Own AI Model, Teams With Rivals as Google Closes In - Seoul Economic Daily",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://coinpaper.com/39796/amazon-challenges-nvidia-s-ai-dominance-with-new-chip-and-open-weight-model",
+   "title": "Amazon Challenges Nvidia's AI Dominance With New Chip and Open-Weight Model",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.thestar.com.my/business/business-news/2026/12/03/sia-extendsus936mil-lifelineto-faltering-air-india",
+   "title": "SIA extends US$936mil lifeline to faltering Air India",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.peoplematters.in/news/business/loss-making-air-india-gets-rs-30000-cr-lifeline-from-tata-sons-singapore-airlines-53675",
+   "title": "Loss-making Air India gets Rs 30,000 cr lifeline from Tata Sons, Singapore Airlines",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://www.easterneye.biz/tata-sons-1-9bn-air-india-rescue/",
+   "title": "Air India gets £2.47bn lifeline as Singapore Airlines joins Tata rescue",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://longbridge.com/en/news/307593098",
+   "title": "CGS slashes SIA target price on it extending Air India’s…",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://asiabusinessdaily.substack.com/p/china-tech-giants-shift-chip-budgets",
+   "title": "China Tech Giants Shift Chip Budgets Home & SIA Backs Air India With $936M",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://www.connectedtoindia.com/air-india-to-get-usd-3-23-billion-financial-lifeline-from-tata-sons-singapore-airlines/",
+   "title": "Air India to get USD 3.23 billion financial lifeline from Tata Sons, Singapore Airlines - Connected to India News I Singapore l UAE l UK l USA l NRI",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://kashmirobserver.net/2026/12/01/tata-singapore-airlines-infuse-rs-30000-cr-into-air-india/",
+   "title": "Tata, Singapore Airlines Infuse Rs 30,000 Cr Into Air India - Kashmir Observer",
+   "age": "2 days ago"
+  },
+  {
+   "url": "https://speaks.co.in/business/singapore-airlines-935-million-air-india-investment/",
+   "title": "Singapore Airlines Commits $935 Million to Air India as Loss-Making Carrier Seeks $3.2 Billion Lifeline",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://urgent.news/2026/12/02/sias-larger-than-expected-lifeline-to-air-india-could-weigh-on",
+   "title": "SIA’s ‘larger-than-expected’ lifeline to Air India could weigh on sentiment: DBS — urgent.news",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://milelion.com/2026/12/01/ocbc-360-account-boosts-interest-rates-from-december-2026/",
+   "title": "OCBC 360 Account boosts interest rates from December 2026 - The MileLion",
+   "age": "3 days ago"
+  },
+  {
+   "url": "https://www.kucoin.com/news/flash/ocbc-shares-rise-1-3-on-high-volume-amid-sora-gains",
+   "title": "OCBC Shares Rise 1.3% on High Volume Amid SORA Gains",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/articles/2026-11-05/ocbc-s-profit-gains-dented-by-drop-in-trading-insurance-income",
+   "title": "OCBC’s Profit Gains Dented by Drop in Trading, Insurance Income - Bloomberg",
+   "age": "27 days ago"
+  },
+  {
+   "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/gbc/pdf/investors/quarterly-results/2026/ocbc%201h26%20results%20presentation.pdf",
+   "title": "OCBC First Half 2026 Results Presentation Goh Chin Yee",
+   "age": null
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Great_Eastern_Life",
+   "title": "Great Eastern Life",
+   "age": null
+  },
+  {
+   "url": "https://gloom.sh/stocks/o39:sgx/transcripts/event-2026-11-06",
+   "title": "OCBC Bank (O39:SGX) Results Media Briefing, November 6, 2026 Transcript and Summary",
+   "age": "23 days ago"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Tan_Teck_Long",
+   "title": "Tan Teck Long",
+   "age": null
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/OCBC_Bank",
+   "title": "OCBC Bank",
+   "age": null
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Aozora_Bank",
+   "title": "Aozora Bank",
+   "age": null
+  }
+ ],
+ "leads": [
+  {
+   "symbols": [
+    "NVDA"
+   ],
+   "source": "finance.yahoo.com",
+   "pubDate": "2026-12-04T00:49:03Z",
+   "headline": "Dow Jones Futures: Stocks Resilient As Nvidia's Jensen Huang Grilled; CrowdStrike, Palo Alto, Anthropic Flash Buy Signals",
+   "url": "https://finance.yahoo.com/m/5f57383d-d872-3c97-b1dd-a5bcf9a1aa43/dow-jones-futures%3A-stocks.html"
+  },
+  {
+   "symbols": [
+    "TSLA"
+   ],
+   "source": "cnbc.com",
+   "pubDate": "2026-12-04T00:38:44Z",
+   "headline": "Tesla CEO Elon Musk warns of Cybercab risks: ‘Taxi life is a hard life’",
+   "url": "https://www.cnbc.com/2026/12/03/tesla-ceo-elon-musk-warns-of-cybercab-risk-taxi-life-is-a-hard-life.html"
+  },
+  {
+   "symbols": [
+    "NVDA"
+   ],
+   "source": "channelnewsasia.com",
+   "pubDate": "2026-12-04T00:30:00Z",
+   "headline": "Five takeaways from Nvidia chief's bruising US Senate hearing",
+   "url": "https://www.channelnewsasia.com/world/five-takeaways-nvidia-jensen-huang-us-senate-hearing-6603681"
+  },
+  {
+   "symbols": [
+    "GOOGL"
+   ],
+   "source": "finance.yahoo.com",
+   "pubDate": "2026-12-04T00:27:30Z",
+   "headline": "Twitch names former Google exec, Discord Chair Gilltett as CEO",
+   "url": "https://finance.yahoo.com/technology/articles/twitch-names-former-google-exec-002730352.html"
+  },
+  {
+   "symbols": [
+    "BRK-B"
+   ],
+   "source": "fool.com",
+   "pubDate": "2026-12-04T00:26:00Z",
+   "headline": "How Warren Buffett Painstakingly Super-Steeled Berkshire Hathaway to Thrive Long After the Greatest Investor Ever Stopped Investing",
+   "url": "https://www.fool.com/investing/2026/12/03/how-warren-buffett-painstakingly-super-steeled-berkshire-hathaway-to-thrive-long-after-the-greatest-investor-ever-stopped-investing/"
+  },
+  {
+   "symbols": [
+    "NVDA"
+   ],
+   "source": "beincrypto.com",
+   "pubDate": "2026-12-04T00:14:38Z",
+   "headline": "Nvidia Trading is Over 70% Cheaper On-Chain Than at Major CFD Brokers",
+   "url": "https://beincrypto.com/nvidia-trading-crypto-exchanges-vs-cfd-brokers/"
+  },
+  {
+   "symbols": [
+    "NVDA",
+    "AMZN"
+   ],
+   "source": "cnbc.com",
+   "pubDate": "2026-12-03T23:53:46Z",
+   "headline": "Amazon’s open-weight AI debut, Nvidia’s Nemotron update mark U.S. bid to attract developers",
+   "url": "https://www.cnbc.com/2026/12/04/aws-nvidia-open-weight-ai.html"
+  },
+  {
+   "symbols": [
+    "TSLA"
+   ],
+   "source": "stocktwits.com",
+   "pubDate": "2026-12-03T23:52:52Z",
+   "headline": "No Rush On Tesla Cybercab Sales Until Remote Tools Are Ready To Get It Out Of Jams, Says Elon Musk",
+   "url": "https://stocktwits.com/news-articles/markets/equity/no-rush-on-tesla-cybercab-sales-until-remote-tools-are-ready-to-get-it-out-of-jams-says-elon-musk/cN5d38aR9AA"
+  },
+  {
+   "symbols": [
+    "O39.SI"
+   ],
+   "source": "straitstimes.com",
+   "pubDate": "2026-12-03T12:30:00Z",
+   "headline": "Stock on the move: OCBC shares rise on Dec 3 on high volume trading and SORA gains",
+   "url": "https://www.straitstimes.com/business/stock-on-the-move-ocbc-ends-dec-3-higher-on-high-volume-trading"
+  },
+  {
+   "symbols": [
+    "C6L.SI"
+   ],
+   "source": "businesstimes.com.sg",
+   "pubDate": "2026-12-03T09:13:41Z",
+   "headline": "CGSI slashes SIA target price over extension of Air India lifeline",
+   "url": "https://www.businesstimes.com.sg/companies-markets/transport-logistics/cgsi-slashes-sia-target-price-over-extension-air-india-lifeline"
+  },
+  {
+   "symbols": [
+    "C6L.SI"
+   ],
+   "source": "businesstimes.com.sg",
+   "pubDate": "2026-12-02T13:32:13Z",
+   "headline": "SIA is a great way to fly, but a bumpy bet for investors",
+   "url": "https://www.businesstimes.com.sg/opinion-features/sia-great-way-fly-bumpy-bet-investors"
+  },
+  {
+   "symbols": [
+    "D05.SI",
+    "U11.SI"
+   ],
+   "source": "businesstimes.com.sg",
+   "pubDate": "2026-12-02T12:05:53Z",
+   "headline": "DBS, UOB among top 10 banks financing fossil fuels in South-east Asia: report",
+   "url": "https://www.businesstimes.com.sg/esg/dbs-uob-among-top-10-banks-financing-fossil-fuels-south-east-asia-report"
+  },
+  {
+   "symbols": [
+    "C6L.SI"
+   ],
+   "source": "businesstimes.com.sg",
+   "pubDate": "2026-12-02T10:17:57Z",
+   "headline": "Singapore stocks fall as banks, SIA close lower; STI down 0.5%",
+   "url": "https://www.businesstimes.com.sg/companies-markets/singapore-stocks-fall-banks-sia-close-lower-sti-down-0-5"
+  },
+  {
+   "symbols": [
+    "Z74.SI",
+    "C6L.SI",
+    "S68.SI"
+   ],
+   "source": "thesmartinvestor.com.sg",
+   "pubDate": "2026-12-02T09:30:00Z",
+   "headline": "STI Slides 7%: Top 3 Temasek-Linked Blue Chips Defying the Market Sell-Off",
+   "url": "https://thesmartinvestor.com.sg/sti-slides-7-top-3-temasek-linked-blue-chips-defying-the-market-sell-off/"
+  },
+  {
+   "symbols": [
+    "S68.SI"
+   ],
+   "source": "thesmartinvestor.com.sg",
+   "pubDate": "2026-12-02T03:30:00Z",
+   "headline": "3 SGX Dividend Stocks That Hiked Payouts by 33% or More",
+   "url": "https://thesmartinvestor.com.sg/3-sgx-dividend-stocks-that-hiked-payouts-by-33-or-more/"
+  }
+ ],
+ "via": "search",
+ "model": "claude-haiku-4-5-20251001",
+ "usage": {
+  "input": 39522,
+  "output": 1718,
+  "searches": 5,
+  "cacheWrite": 0,
+  "cacheRead": 0,
+  "costUsd": 0.0981
+ },
+ "createdAt": "2026-12-04T01:01:29.803Z"
+}
