@@ -1,101 +1,100 @@
 {
- "market_summary": "US markets fell sharply on December 4 as Nvidia tanked nearly 9% following reports of a delayed 10-Q filing, CEO Jensen Huang's bruising Senate testimony over China chip sales, and OpenAI missing internal revenue targets. The Nasdaq Composite fell 1.1% and S&P 500 lost 0.5%, with semiconductor stocks cascading lower. Singapore stocks were also pressured amid ESG concerns and new airline competition, though the STI detailed performance was not fully confirmed in latest data. Investor sentiment remains fragile around AI monetization and regulatory risks.",
+ "market_summary": "US markets fell on Friday as technology stocks led losses following Nvidia's tumble amid CEO Jensen Huang's contentious Senate hearing on national security and export control concerns, combined with the company's unexpected quarterly filing delay. The S&P 500 fell 1.47%, the Nasdaq Composite dropped 2.37%, and the Dow shed 0.77%, with AI-related shares under pressure erasing weekly gains. Singapore's Straits Times Index rose 0.85% on Thursday and held above 5,000 on Friday morning, supported by regional semiconductor strength and steady banking stocks, though Delta Air Lines' announced 2027 Seattle-Singapore service poses a competitive threat to Singapore Airlines' premium business.",
  "items": [
   {
    "symbols": [
     "NVDA"
    ],
    "date": "2026-12-04",
-   "headline": "Nvidia stock plunges 9% as 10-Q filing delay, Senate scrutiny, and OpenAI revenue miss converge",
-   "summary": "Nvidia fell nearly 9% on December 4 as reports emerged of a delayed quarterly 10-Q filing, CEO Jensen Huang's controversial Senate Banking Committee testimony on December 3 over alleged chip smuggling to China, and news that OpenAI missed internal revenue targets for Q4.",
-   "type": "other",
+   "headline": "Nvidia stock tumbles 7.8% after CEO Huang testimony and 10-Q filing delay",
+   "summary": "Nvidia fell sharply after CEO Jensen Huang testified before the Senate Banking Committee on December 3 regarding national security concerns related to alleged AI chip smuggling to China and an extramarital affair with a suspected Chinese spy. On December 4, the stock declined further after Semafor reported Nvidia will likely miss its quarterly 10-Q filing deadline, with Huang acknowledging that computers containing Nvidia chips are being smuggled despite previous claims of no evidence.",
+   "type": "legal",
    "tone": "negative",
-   "source_url": "https://www.cnbc.com/2026/12/04/odds-jensen-huang-departs-nvidia-again-rise-after-testimony.html"
+   "source_url": "https://www.invenglobal.com/articles/29600/nvidia-likely-to-miss-quarterly-filing-deadline-shares-drop-85"
   },
   {
    "symbols": [
     "NVDA"
    ],
    "date": "2026-12-03",
-   "headline": "Jensen Huang testifies before Senate Banking Committee on China chip sales and alleged affair with suspected Chinese spy",
-   "summary": "Nvidia CEO Jensen Huang testified for three hours before the Senate Banking Committee on December 3, facing bipartisan questioning about advanced AI chips reaching China and his relationship with Alice Huang, whom U.S. officials suspect had contact with Chinese intelligence.",
+   "headline": "Nvidia CEO Jensen Huang faces bipartisan Senate grilling on chips scandal and national security",
+   "summary": "Huang testified before the Senate Banking Committee and acknowledged that Nvidia's advanced AI chips have been improperly smuggled to China and that he did not disclose his affair with Alice Huang, a Chinese businesswoman reportedly linked to intelligence services, to Nvidia's board. Lawmakers expressed concerns about export controls, national security, and whether he improperly sought protection from the Trump administration.",
    "type": "legal",
    "tone": "negative",
-   "source_url": "https://www.csmonitor.com/USA/Politics/2026/1203/jensen-huang-testimony-congress-nvidia"
-  },
-  {
-   "symbols": [
-    "NVDA"
-   ],
-   "date": "2026-12-04",
-   "headline": "Nvidia reveals AI chips were smuggled to China; misses 10-Q filing deadline amid regulatory scrutiny",
-   "summary": "Nvidia acknowledged during congressional testimony that advanced U.S. semiconductors had been diverted to China and faces SEC enforcement staff examining potential accounting issues. The company is expected to miss its December 4 deadline for submitting its quarterly 10-Q filing.",
-   "type": "legal",
-   "tone": "negative",
-   "source_url": "https://www.yahoo.com/news/politics/live/nvidia-ceo-jensen-huang-says-he-did-not-give-sensitive-or-confidential-information-to-alleged-chinese-spy-as-he-faces-questions-from-congress--follow-live-updates-143451891.html"
+   "source_url": "https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/"
   },
   {
    "symbols": [
     "MSFT"
    ],
    "date": "2026-12-04",
-   "headline": "Paul Tudor Jones' Tudor Investment cuts Microsoft stake 94% in Q3 2026",
-   "summary": "Billionaire Paul Tudor Jones' Tudor Investment slashed its Microsoft stake 93.9% in Q3 2026, reducing holdings from 1.67 million shares worth $623.9 million to 102,311 shares worth $52.5 million, while opening new positions in SK hynix and Iridium.",
+   "headline": "Paul Tudor Jones' firm cuts Microsoft shares 93.9%",
+   "summary": "Billionaire Paul Tudor Jones' investment firm significantly reduced its Microsoft position by 93.9% while opening new positions in SK Hynix and Iridium, as reported in a 13F filing.",
    "type": "other",
-   "tone": "negative",
+   "tone": "mixed",
    "source_url": "https://247wallst.com/investing/2026/12/04/billionaire-paul-tudor-jones-firm-cut-its-microsoft-shares-93-9-and-opened-new-sk-hynix-and-iridium-positions/"
+  },
+  {
+   "symbols": [
+    "SPY",
+    "QQQ"
+   ],
+   "date": "2026-12-04",
+   "headline": "US equities fall as AI sector sells off; S&P 500 down 1.47%, Nasdaq Composite down 2.37%",
+   "summary": "US stock markets declined on Friday as technology and artificial intelligence-related stocks led losses. The S&P 500 fell 1.47% to 7,297.07, the Nasdaq Composite dropped 2.37% to 24,186.78, and the Dow Jones fell 0.77% to 50,760.79, with AI sector pressure erasing the week's gains.",
+   "type": "macro",
+   "tone": "negative",
+   "source_url": "https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html"
   },
   {
    "symbols": [
     "C6L.SI"
    ],
-   "date": "2026-12-02",
-   "headline": "Delta Air Lines announces return to Singapore with new Seattle-Singapore nonstop route launching Q4 2027",
-   "summary": "Delta Air Lines announced on December 2 it will launch daily nonstop service between Seattle and Singapore starting in Q4 2027, marking Delta's return to Singapore since 2019 and introducing premium competition on routes currently dominated by Singapore Airlines.",
+   "date": "2026-12-04",
+   "headline": "Delta Air Lines returns to Singapore in 2027 with Seattle route, posing premium threat to Singapore Airlines",
+   "summary": "Delta will resume service to Singapore in the fourth quarter of 2027 after nearly eight years, launching a daily nonstop Seattle route with an Airbus A350-900 that will compete directly with Singapore Airlines for premium corporate travelers, particularly those seeking business-class and premium economy seating.",
    "type": "other",
    "tone": "negative",
-   "source_url": "https://blog.wego.com/delta-seattle-singapore-flights/"
+   "source_url": "https://www.cnbc.com/2026/12/04/delta-singapore-airlines-premium-threat.html"
   },
   {
    "symbols": [
-    "D05.SI",
-    "U11.SI",
-    "O39.SI"
-   ],
-   "date": "2026-12-02",
-   "headline": "DBS and UOB ranked among top 10 banks financing fossil fuels in Southeast Asia (2021-2025)",
-   "summary": "A report released December 2 found that DBS ranked 5th with $4.7 billion and UOB ranked 9th with $3.7 billion in fossil fuel financing in Southeast Asia over 2021-2025. OCBC ranked 19th with $2.2 billion. Regional banks accounted for more than half of the region's total $126.1 billion in fossil fuel financing.",
-   "type": "legal",
-   "tone": "negative",
-   "source_url": "https://longbridge.com/en/news/307485878"
-  },
-  {
-   "symbols": [
-    "QQQ",
-    "SPY"
+    "ES3.SI"
    ],
    "date": "2026-12-04",
-   "headline": "Nasdaq falls 1.1% and S&P 500 drops 0.5% on tech selloff led by Nvidia's 9% plunge",
-   "summary": "The Nasdaq Composite fell 1.1% and the S&P 500 lost 0.5% in morning trading on December 4 as tech stocks cascaded lower following Nvidia's near-9% drop amid regulatory concerns and OpenAI revenue disappointment.",
+   "headline": "STI holds above 5,000; Singapore market advances on steady banking stocks and regional chip strength",
+   "summary": "The Straits Times Index closed Thursday at 5,014.84, up 0.85%, and held above 5,000 on Friday morning at 5,020.33, up 0.11%, supported by regional semiconductor sector strength and steady performance from banking stocks including DBS, OCBC, and UOB.",
    "type": "macro",
+   "tone": "positive",
+   "source_url": "https://thelibraryestate.com/singapore-markets-mid-morning-update-sti-holds-above-5000-as-leadership-rotates-dec-4-2026/"
+  },
+  {
+   "symbols": [
+    "S68.SI"
+   ],
+   "date": "2026-12-04",
+   "headline": "FTSE Russell keeps STI constituents unchanged in December 2026 quarterly review",
+   "summary": "The December 2026 quarterly review of Singapore's Straits Times Index resulted in no changes to STI constituents. NetLink NBN Trust will replace Olam Group on the STI reserve list effective December 21, 2026.",
+   "type": "other",
+   "tone": "mixed",
+   "source_url": "https://news.europawire.eu/ftse-russell-keeps-straits-times-index-constituents-unchanged-in-december-2026-review/2026/12/04/18/58/03/191943/"
+  },
+  {
+   "symbols": [
+    "TSLA"
+   ],
+   "date": "2026-12-04",
+   "headline": "Tesla shares slip on Elon Musk's comments about passenger behavior in Cybercabs",
+   "summary": "Tesla stock slipped nearly 2% after CEO Elon Musk said at the annual shareholder meeting on Thursday that passengers do \"unspeakable things\" in Tesla's driverless Cybercabs.",
+   "type": "other",
    "tone": "negative",
-   "source_url": "https://piqmarkets.com/story/nvidia-falls-nearly-9-as-nasdaq-drops-more-than-2"
+   "source_url": "https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html"
   }
  ],
  "sources": [
   {
-   "url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html",
-   "title": "Jensen Huang testimony recap: Nvidia CEO’s grilling marks beginning of Congress inquiry",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://finance.yahoo.com/technology/ai/article/nvidia-hearing-the-most-striking-things-we-heard-in-jensen-huangs-congressional-testimony-095357227.html",
-   "title": "Nvidia hearing: The most striking things we heard in Jensen Huang's congressional testimony",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.npr.org/2026/12/03/nx-s1-6058837/nvidia-jensen-huang-senate-hearing",
-   "title": "Nvidia CEO Jensen Huang testifies to Senate committee : NPR",
+   "url": "https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/",
+   "title": "Nvidia CEO Jensen Huang faces blistering questions on chip scandal from skeptical senators",
    "age": "1 days ago"
   },
   {
@@ -104,19 +103,19 @@
    "age": "0 days ago"
   },
   {
-   "url": "https://www.csmonitor.com/USA/Politics/2026/1203/jensen-huang-testimony-congress-nvidia",
-   "title": "Nvidia’s Jensen Huang faces bipartisan pushback on chips, affairs and national security - CSMonitor.com",
+   "url": "https://www.abc.net.au/news/2026-12-04/jensen-huang-testimony-key-takeaways/107460002",
+   "title": "Key takeaways from Jensen Huang's senate grilling on Nvidia chips scandal - ABC News",
    "age": "0 days ago"
   },
   {
-   "url": "https://finance.yahoo.com/markets/stocks/live/nvidia-ceo-jensen-huang-testifies-as-companys-gtc-event-kicks-off-in-dc-143529681.html",
-   "title": "Nvidia CEO live updates: Jensen Huang arrives at GTC amid new subpoena news",
+   "url": "https://www.axios.com/2026/12/03/jensen-huang-hearing",
+   "title": "Jensen Huang gives details on affair; subpoenas of board members being weighed",
    "age": "1 days ago"
   },
   {
-   "url": "https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-congress-china-testimony.html",
-   "title": "Huang testimony: Nvidia CEO didn't think Megaspeed exec. was spy",
-   "age": "1 days ago"
+   "url": "https://www.pbs.org/newshour/politics/watch-live-nvidias-jensen-huang-expected-to-testify-in-senate-hearing-after-alleged-spy-affair",
+   "title": "WATCH: Nvidia's Jensen Huang testifies in Senate hearing after alleged spy affair",
+   "age": "2 days ago"
   },
   {
    "url": "https://en.wikipedia.org/wiki/Jensen_Huang",
@@ -124,24 +123,59 @@
    "age": null
   },
   {
-   "url": "https://www.banking.senate.gov/newsroom/minority/on-senate-floor-warren-raises-concerns-about-donald-trumps-potentially-muzzling-department-of-justice-on-risks-of-sending-h200-chips-to-china",
-   "title": "December 11, 2025",
-   "age": null
-  },
-  {
-   "url": "https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-december-3-2026/",
-   "title": "Nvidia Stock (NVDA) Falls 3.2% as Lawmakers Criticize Huang (Dec 2)",
+   "url": "https://www.forbes.com/sites/alisondurkee/2026/12/03/jensen-huang-returns-timeline-of-the-nvidia-scandal-as-he-testifies-to-senate-today/",
+   "title": "Jensen Huang Returns: Timeline Of The Nvidia Scandal—As He Testifies To Senate Today",
    "age": "1 days ago"
   },
   {
-   "url": "https://finance.yahoo.com/technology/article/nvidia-stock-drops-amid-renewed-ai-trade-jitters-145428155.html",
-   "title": "Nvidia stock drops amid renewed AI trade jitters",
+   "url": "https://fortune.com/tag/nvidia/page/3",
+   "title": "fortune.com",
+   "age": null
+  },
+  {
+   "url": "https://www.fortune.com/tag/nvidia/page/4",
+   "title": "www.fortune.com",
+   "age": null
+  },
+  {
+   "url": "https://www.invenglobal.com/articles/29600/nvidia-likely-to-miss-quarterly-filing-deadline-shares-drop-85",
+   "title": "Nvidia likely to miss quarterly filing deadline, shares drop 8.5% - Inven Global",
    "age": "0 days ago"
   },
   {
-   "url": "https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-december-4-2026/",
-   "title": "Nvidia Stock (NVDA) Falls 0.8% to $150.57 (Dec 3)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
+   "title": "NVIDIA CORP - Form 8-K - FY2026",
+   "age": null
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/nvda-20261117.htm",
+   "title": "NVIDIA CORP - Form 8-K - FY2026",
+   "age": null
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/nvda-20260225.htm",
+   "title": "NVIDIA CORP - Form 8-K - FY2026",
+   "age": null
+  },
+  {
+   "url": "https://www.fool.com/investing/2026/12/04/why-nvidia-just-dropped-again/",
+   "title": "Why Nvidia Stock Just Dropped Again",
    "age": "0 days ago"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000073/nvda-20260826.htm",
+   "title": "NVIDIA CORP - Form 8-K - FY2026",
+   "age": null
+  },
+  {
+   "url": "https://www.benzinga.com/markets/equities/26/12/63884869/stock-market-today-nvidia-10q-filing-delay-health-care-jobs-report",
+   "title": "Nvidia Slides 7.7% on Filing Delay Report: Stock Market Today - NVIDIA (NASDAQ:NVDA) - Benzinga",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000051/nvda-20260520.htm",
+   "title": "NVIDIA CORP - Form 8-K - FY2026",
+   "age": null
   },
   {
    "url": "https://www.breitbart.com/tech/2026/12/04/nvidia-shares-plummet-8-on-report-company-will-delay-earnings-report/",
@@ -149,169 +183,139 @@
    "age": "0 days ago"
   },
   {
-   "url": "https://runtimewire.com/article/nvidia-falls-huang-senate-week-missing-10q",
-   "title": "Nvidia shares fall 7.6% amid expected filing delay and Senate scrutiny",
+   "url": "https://www.cnbc.com/2026/12/04/delta-singapore-airlines-premium-threat.html",
+   "title": "Delta's Singapore return raises premium threat to Singapore Airlines, analysts say",
    "age": "0 days ago"
   },
   {
-   "url": "https://worldattention.com/stories/december-2026-us-semiconductor-market-decline-20ca4cd21f",
-   "title": "Nvidia Shares Drop 9% on Filing Delay, Triggering… — WorldAttention",
+   "url": "https://newcome.ca/deltas-singapore-return-raises-premium-threat-to-singapore-airlines/",
+   "title": "Newcome.ca - Delta’s Singapore return raises premium threat to Singapore Airlines",
    "age": "0 days ago"
   },
   {
-   "url": "https://piqmarkets.com/story/nvidia-falls-nearly-9-as-nasdaq-drops-more-than-2",
-   "title": "Nvidia falls nearly 9% as Nasdaq drops more than 2%",
+   "url": "https://khanlist.com/story/deltas-singapore-return-raises-premium-threat-to-singapore-9edd5ff1",
+   "title": "Delta's Singapore return raises premium threat to Singapore Airlines, analysts say",
    "age": "0 days ago"
   },
   {
-   "url": "https://www.el-fondo.com/en/news/nvidia-drops-nearly-9-as-ai-shares-pull-wall-street-down",
-   "title": "Nvidia drops nearly 9% as AI shares pull Wall Street down",
+   "url": "https://www.beloud.com/news/150748624",
+   "title": "Delta's Singapore return raises premium threat to Singapore Airlines Beloud",
    "age": "0 days ago"
   },
   {
-   "url": "https://wisevoter.com/world/us/2026/12/04/nasdaq-falls-nvidia-drops-ai-concerns",
-   "title": "Nasdaq Falls as Nvidia Drops 7.7%",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.newsy-today.com/nvidia-shares-plunge-7-4-on-expected-10-q-filing-delay/",
-   "title": "Nvidia Shares Plunge 7.4% on Expected 10-Q Filing Delay - Newsy Today",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://hedgefundalpha.com/strategies/paul-tudor-jones-portfolio/",
-   "title": "Paul Tudor Jones Portfolio: What Tudor Investment Owns Now (2026)",
-   "age": "50 days ago"
-  },
-  {
-   "url": "https://www.gurufocus.com/news/9203012/paul-tudor-joness-top-q3-2026-move-ishares-core-sp-500-etf-at-a-137-portfolio-impact",
-   "title": "Paul Tudor Jones's Top Q3 2026 Move: iShares Core S&P 500 ETF at a -1.37% Portfolio Impact",
-   "age": "17 days ago"
-  },
-  {
-   "url": "https://247wallst.com/investing/2026/12/04/billionaire-paul-tudor-jones-firm-cut-its-microsoft-shares-93-9-and-opened-new-sk-hynix-and-iridium-positions/",
-   "title": "Billionaire Paul Tudor Jones' Firm Cut Its Microsoft Shares 93.9% and Opened New SK hynix and Iridium Positions - 24/7 Wall St.",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Tudor_Investment_Corporation",
-   "title": "Tudor Investment Corporation",
+   "url": "https://en.wikipedia.org/wiki/Singapore_Airlines_fleet",
+   "title": "Singapore Airlines fleet",
    "age": null
   },
   {
-   "url": "https://stockcircle.com/portfolio/tudor-investment",
-   "title": "$23B Paul Tudor Jones II Portfolio / Tudor Investment Corporation",
+   "url": "https://tldrdailynews.com/news/business/business/delta-to-launch-seattle-singapore-route-in-2027-challenging-singapore-airlines-dcsdvkqxw",
+   "title": "Delta to Launch Seattle-Singapore Route in 2027, Challenging Singapore Airlines",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.eisa.net.au/deltas-singapore-return-raises-premium-threat-to-singapore-airlines-analysts-say/",
+   "title": "Delta's Singapore return raises premium threat to Singapore Airlines, analysts say - Australian Bloggers",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://balticbusinessnews.com/deltas-singapore-return-raises-premium-threat-to-singapore-airlines-analysts-say/",
+   "title": "Delta's Singapore return raises premium threat to Singapore Airlines, analysts say - Australian Bloggers",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.wol.com/2026/12/04/deltas-singapore-return-raises-premium-threat-to-singapore-airlines/",
+   "title": "Delta’s Singapore return raises premium threat to Singapore Airlines",
    "age": null
   },
   {
-   "url": "https://fintel.io/i/tudor-investment-corp-et-al",
-   "title": "Tudor Investment Corp Et Al Portfolio Holdings",
+   "url": "https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html",
+   "title": "Stock market news for Dec. 4, 2026",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-friday-12-4-2026",
+   "title": "How major US stock indexes fared Friday 12/4/2026",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://stock.quant-labs.workers.dev/en/stock-market-today/2026-12-04",
+   "title": "Stock Market Today, Dec. 4, 2026: S&P 500 -0.14%, Nasdaq-100 +0.58%",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.seattletimes.com/business/how-major-us-stock-indexes-fared-friday-12-4-2026/",
+   "title": "How major US stock indexes fared Friday 12/4/2026",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://theopenpress.in/article/us-stock-market-today-december-4-2026",
+   "title": "US Stock Market Today, December 4: Dow Jones Falls 100 Poin… — The Open Press",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://investrade.com/mid-morning-look-december-04-2026/",
+   "title": "Mid-Morning Look: December 04, 2026 - Investrade",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://businessupturn.com/usa/money/us-markets/us-stocks-fall-sharply-on-friday-as-nasdaq-leads-losses/",
+   "title": "US Stocks Fall Sharply on Friday as Nasdaq Leads Losses · Business Upturn",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://finance.yahoo.com/news/stock-market-today-mar-4-091830129.html",
+   "title": "stock market today mar 4 091830129",
    "age": null
   },
   {
-   "url": "https://www.tipranks.com/news/microsoft-or-micron-billionaire-paul-tudor-jones-is-loading-up-on-one-top-ai-stock",
-   "title": "Microsoft or Micron: Billionaire Paul Tudor Jones Is Loading Up on One Top AI Stock - TipRanks.com",
-   "age": "253 days ago"
-  },
-  {
-   "url": "https://www.wallstrank.com/portfolios/paul-tudor-jones",
-   "title": "Paul Tudor Jones Portfolio — Q2 2026 13F: $71.9B, 4,450 Stocks",
+   "url": "https://finance.yahoo.com/news/stock-market-today-jan-13-175518039.html",
+   "title": "stock market today jan 13 175518039",
    "age": null
   },
   {
-   "url": "https://en.wikipedia.org/wiki/Paul_Tudor_Jones",
-   "title": "Paul Tudor Jones",
-   "age": null
+   "url": "https://www.businesstoday.com.my/2026/12/01/singapore-shares-open-higher-sti-gains-0-6/",
+   "title": "Singapore Shares Open Higher, STI Gains 0.6%",
+   "age": "4 days ago"
   },
   {
-   "url": "https://finance.yahoo.com/small-business/articles/delta-air-lines-coming-back-170419588.html",
-   "title": "Delta Air Lines is coming back to Singapore (yes, really)",
+   "url": "https://news.europawire.eu/ftse-russell-keeps-straits-times-index-constituents-unchanged-in-december-2026-review/2026/12/04/18/58/03/191943/",
+   "title": "FTSE Russell Keeps Straits Times Index Constituents Unchanged in December 2026 Review",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://thelibraryestate.com/singapore-markets-pre-market-briefing-sti-slips-as-region-rallies-dec-1-2026/",
+   "title": "Singapore Markets — Pre-Market Briefing: STI Slips as Region Rallies (Dec 1, 2026) - The Library",
+   "age": "3 days ago"
+  },
+  {
+   "url": "https://thelibraryestate.com/singapore-markets-pre-market-briefing-sti-returns-above-5000-as-developers-reits-and-banks-advance-dec-4-2026/",
+   "title": "Singapore Markets — Pre-Market Briefing: STI Returns Above 5,000 as Developers, REITs and Banks Advance (Dec 4, 2026) - The Library",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://thelibraryestate.com/singapore-markets-closing-report-regional-ai-strength-helps-sti-reclaim-5000-dec-3-2026/",
+   "title": "Singapore Markets — Closing Report: Regional AI Strength Helps STI Reclaim 5,000 (Dec 3, 2026) - The Library",
    "age": "1 days ago"
   },
   {
-   "url": "https://www.thestreet.com/travel/delta-air-lines-is-coming-back-to-singapore-yes-really",
-   "title": "Delta Air Lines is coming back to Singapore (yes, really) - TheStreet",
-   "age": "1 days ago"
-  },
-  {
-   "url": "https://blog.wego.com/delta-seattle-singapore-flights/",
-   "title": "Delta Will Fly Seattle to Singapore Nonstop From Q4 2027 - Wego Travel Blog",
+   "url": "https://thelibraryestate.com/singapore-markets-mid-morning-update-sti-holds-above-5000-as-leadership-rotates-dec-4-2026/",
+   "title": "Singapore Markets — Mid-Morning Update: STI holds above 5,000 as leadership rotates (Dec 4, 2026) - The Library",
    "age": "0 days ago"
   },
   {
-   "url": "https://travelweekly.com.au/delta-air-lines-to-return-to-singapore-with-nonstop-flights-to-seattle/",
-   "title": "Delta Air Lines to return to Singapore with nonstop flights to Seattle - Travel Weekly",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.flightglobal.com/airlines/2026/12/decade-of-the-pacific-delta-returns-to-singapore-amid-broader-asia-pacific-push/",
-   "title": "‘Decade of the Pacific’: Delta returns to Singapore amid broader Asia-Pacific push - FlightGlobal",
+   "url": "https://thelibraryestate.com/singapore-markets-pre-market-briefing-sti-slips-as-ai-and-federal-reserve-concerns-return-dec-3-2026/",
+   "title": "Singapore Markets — Pre-Market Briefing: STI Slips as AI and Federal Reserve Concerns Return (Dec 3, 2026) - The Library",
    "age": "1 days ago"
   },
   {
-   "url": "https://news.delta.com/sea-you-singapore-delta-expands-pacific-new-nonstop-service",
-   "title": "SEA you in Singapore: Delta expands into the Pacific with new nonstop service",
-   "age": "1 days ago"
-  },
-  {
-   "url": "https://parade.com/travel/delta-just-announced-a-game-changing-nonstop-flight-to-one-of-asias-most-exciting-cities",
-   "title": "Delta Just Announced a Game-Changing Nonstop Flight to One of Asia’s Most Exciting Cities - Parade",
-   "age": "1 days ago"
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Delta_Air_Lines_fleet",
-   "title": "Delta Air Lines fleet",
-   "age": null
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Largest_airlines_in_the_world",
-   "title": "Largest airlines in the world",
-   "age": null
-  },
-  {
-   "url": "https://greencentralbanking.com/2026/12/03/southeast-asian-banks-behind-half-regions-fossil-fuel-financing/",
-   "title": "Southeast Asian banks behind more than half of region's fossil fuel financing, report finds",
-   "age": "1 days ago"
-  },
-  {
-   "url": "https://www.ran.org/climate-breakdown/banking-on-climate-chaos-southeast-asia-fossil-fuel-finance-report-2026/",
-   "title": "Banking on Climate Chaos Southeast Asia: Fossil Fuel Finance Report 2026 - Rainforest Action Network",
+   "url": "https://thelibraryestate.com/singapore-markets-closing-report-reit-weakness-pulls-sti-further-below-5000-dec-2-2026/",
+   "title": "Singapore Markets — Closing Report: REIT Weakness Pulls STI Further Below 5,000 (Dec 2, 2026) - The Library",
    "age": "2 days ago"
   },
   {
-   "url": "https://www.edb.gov.sg/en/news-and-insights/singapore-banks-lead-advanced-asia-in-sustainable-financing-policies-report",
-   "title": "Singapore banks lead advanced Asia in sustainable financing policies: report",
-   "age": "99 days ago"
-  },
-  {
-   "url": "https://longbridge.com/en/news/307485878",
-   "title": "DBS, UOB among top 10 banks financing fossil fuels in South-east Asia: report",
-   "age": "2 days ago"
-  },
-  {
-   "url": "https://carbon-pulse.com/549006/",
-   "title": "“Significant” policy loopholes allow Singapore’s biggest banks to continue financing coal -analysis « Carbon Pulse",
+   "url": "https://tradingeconomics.com/singapore/stock-market",
+   "title": "stock market",
    "age": null
-  },
-  {
-   "url": "https://www.ran.org/wp-content/uploads/2026/06/BOCC_2026_vFINAL-1.pdf",
-   "title": "Ran",
-   "age": null
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Hin_Leong",
-   "title": "Hin Leong",
-   "age": null
-  },
-  {
-   "url": "https://briev.ai/story/regional-banks-dominate-fossil-fuel-financing-in-southeast-asia-c5a33d4e",
-   "title": "Regional banks dominate fossil-fuel financing in Southeast Asia, DBS and UOB rank in top ten — Briev",
-   "age": "2 days ago"
-  },
-  {
-   "url": "https://wisevoter.com/world/2026/12/02/southeast-asia-banks-fossil-fuel-financing-126-billion",
-   "title": "Banks Financed US$126.1 Billion in Southeast Asia Fossil Fuels",
-   "age": "2 days ago"
   }
  ],
  "leads": [
@@ -457,12 +461,12 @@
  "via": "search",
  "model": "claude-haiku-4-5-20251001",
  "usage": {
-  "input": 39199,
-  "output": 2391,
+  "input": 38217,
+  "output": 2573,
   "searches": 5,
   "cacheWrite": 0,
   "cacheRead": 0,
-  "costUsd": 0.1012
+  "costUsd": 0.1011
  },
- "createdAt": "2026-12-04T21:15:53.704Z"
+ "createdAt": "2026-12-04T21:30:54.145Z"
 }
