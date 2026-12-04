@@ -1,302 +1,247 @@
 {
- "market_summary": "Global risk sentiment deteriorated sharply this week after OpenAI disclosed its annualized revenue stalled near $50B, ~20% below internal Q4 targets, triggering a 3.7-5.6% drop in AI-chip and cloud-capex names (NVDA, AMD, Broadcom, Oracle) and dragging US futures down 1-2.3% into Friday. A separate, more ambiguous development—eight major tech firms (Apple, Google, Microsoft, Anthropic) jointly urging adoption of post-quantum encryption after AI-driven cryptographic vulnerabilities were disclosed—added to tech-sector unease and coincided with Bitcoin's plunge to 2-year lows (~$51,600). Asian markets fell broadly Friday (Kospi -5%, Nikkei -2.7%, Taiex -2.6%) in sympathy with the US tech rout. Against this backdrop, Singapore banks are a relative bright spot: OCBC rose on heavy volume as 3-month SORA climbed to 1.394%, supporting net interest margin expectations, even as most SGX names and US tech remain in multi-month drawdowns.",
- "picks": [
-  {
-   "symbol": "NVDA",
-   "stance": "short",
-   "conviction": "high",
-   "horizon": "weeks",
-   "thesis": "Nvidia is the most direct casualty of the OpenAI revenue-shortfall story, which raises doubt about the durability of frontier-AI capex that underpins GPU demand. The stock is already in a steep downtrend (-27% 1m, -34% 3m, -37% from 52w high) with very high beta (1.91) and volatility (50%), meaning negative AI-capex headlines translate into outsized moves. Momentum is firmly negative (-23% vs MA50, -25% vs MA200) and the catalyst is only 1 day old, suggesting the move may not be fully priced in yet.",
-   "news": "OpenAI's annualized revenue stalled at $50B, ~20% below internal Q4 guidance; NVDA, AMD, Broadcom and Oracle fell 3.7-5.6% on Dec 3, 2026 in response.",
-   "risks": "Analyst consensus remains heavily bullish (49 buys/58) with 59% implied upside to target, so any reassurance on hyperscaler capex plans or a strong NVDA earnings print could trigger a sharp short squeeze given how oversold the stock already is.",
-   "source_urls": [
-    "https://www.gurufocus.com/news/9239203/oracle-orcl-nvidia-nvda-face-risk-as-openai-revenue-lags-targets"
-   ],
-   "priceAtPick": 150.57
-  },
-  {
-   "symbol": "O39.SI",
-   "stance": "long",
-   "conviction": "medium",
-   "horizon": "weeks",
-   "thesis": "OCBC is benefiting from a genuine, fresh fundamental tailwind: rising 3-month compounded SORA (1.394%) improves net interest margins for Singapore banks, and the stock already reacted with a 1.3% gain on unusually high volume (Dec 3). Despite a broader 1m/3m pullback shared with peers, OCBC's 6m/1y returns (+16%/+43%) are the strongest of the three SGX banks, and it trades above its 200-day MA while DBS/UOB sit below theirs, suggesting relative strength.",
-   "news": "OCBC shares rose 1.3% to $27.15 on Dec 3, 2026 on over 10 million shares traded as 3-month SORA rose to 1.394%, which benefits bank NIMs.",
-   "risks": "If SORA expectations reverse or global risk-off (tech/crypto rout) spreads into broad SGX selling, OCBC's 3m downtrend (-15.8%) could resume regardless of the NIM tailwind; also rate-driven NIM gains are typically gradual, not a sharp catalyst.",
-   "source_urls": [
-    "https://www.redhot.sg/stock-on-the-move-ocbc-shares-rise-on-dec-3-on-high-volume-trading-and-sora-gains-746480.html"
-   ],
-   "priceAtPick": 27.16
-  },
-  {
-   "symbol": "QQQ",
-   "stance": "short",
-   "conviction": "medium",
-   "horizon": "days",
-   "thesis": "Nasdaq-100 futures were down as much as 2.3% Friday morning as the OpenAI revenue miss and encryption-related cybersecurity worries hit AI/tech majors (Meta, Microsoft, Amazon, Nvidia) simultaneously. QQQ is already down -11.5% from its 52-week high and trading below both its 50- and 200-day moving averages, and with Asian tech markets (Kospi -5%, Taiex -2.6%) selling off in sympathy overnight, further downside pressure into the US open looks likely over the next few sessions.",
-   "news": "S&P 500/Nasdaq-100 futures fell 1%/2.3% Friday Dec 4, 2026 after OpenAI's revenue miss and encryption warnings hit AI megacaps; Asian shares fell broadly in tandem.",
-   "risks": "US cash-market futures can reverse sharply intraday (Thursday's cash session was actually mixed-to-up despite negative headlines), and QQQ's 1-year return is still positive, so any dip-buying by investors who see this as an overreaction would hurt the short quickly.",
-   "source_urls": [
-    "https://www.ic.com/blog/wall-street-ends-mixed-as-cybersecurity-stocks-surge-4th-december-2026-ic/",
-    "https://wtop.com/world/2026/12/asian-shares-fall-after-us-stocks-zigzag-while-bitcoin-tumbles-past-a-2-year-low/"
-   ],
-   "priceAtPick": 672.16
-  },
-  {
-   "symbol": "MSFT",
-   "stance": "short",
-   "conviction": "low",
-   "horizon": "days",
-   "thesis": "Microsoft is doubly exposed to this week's negative catalysts: it is a major OpenAI backer/partner (directly implicated in the revenue-shortfall concern that hit AI-capex names) and it is one of the firms publicly flagging new AI-driven cryptographic vulnerabilities, which adds headline risk around its cloud/security business. The stock fell 2% Friday on top of an already weak month (-10.3% 1m) and sits well below both its 50-day (-9.8%) and is -16% from its 52-week high.",
-   "news": "Oracle/Nvidia-adjacent OpenAI revenue miss (Dec 3, 2026) weighed on cloud-capex names; separately Microsoft joined Apple, Google and Anthropic in urging post-quantum encryption adoption after AI-related crypto vulnerabilities were disclosed (Dec 3, 2026).",
-   "risks": "Consensus is overwhelmingly bullish (55 buy/58) with 36% implied upside to target, and the quantum-encryption story could just as easily be read as MSFT being a security leader rather than a victim — a reversal in sentiment or reassuring Azure/AI commentary could quickly invalidate the short.",
-   "source_urls": [
-    "https://appleinsider.com/articles/26/12/03/apple-google-microsoft-anthropic-all-urge-adoption-of-post-quantum-encryption",
-    "https://www.gurufocus.com/news/9239203/oracle-orcl-nvidia-nvda-face-risk-as-openai-revenue-lags-targets"
-   ],
-   "priceAtPick": 467.11
-  }
- ],
+ "market_summary": "Markets are in risk-off mode driven by an AI-sector shock: Nvidia plunged ~8-9% on Dec 4 after reports of a delayed 10-Q, a bruising Senate Banking Committee grilling of CEO Jensen Huang over China chip diversion and a personal-conduct controversy, plus news that OpenAI missed internal revenue targets—fueling fresh doubts about AI monetization. The selloff cascaded through mega-cap tech (Nasdaq -1.1%, S&P -0.5% intraday, QQQ -2.6%), with Microsoft also hit by a disclosed 94% stake cut from Tudor Investment and a 19% one-month drawdown. Singapore large caps (banks, SIA, Keppel) are broadly weak on 1-3 month momentum, pressured by rate-sensitive repricing and idiosyncratic negatives (ESG/fossil-fuel financing criticism for DBS/UOB, new Delta competition for SIA), though STI stocks still carry comfortably positive analyst upside targets. Overall sentiment is fragile and headline-driven, favoring short-term momentum/event trades over broad index bets.</market_summary>\n<picks>[{\"symbol\":\"NVDA\",\"stance\":\"short\",\"conviction\":\"high\",\"horizon\":\"days\",\"thesis\":\"Nvidia is in the eye of a multi-pronged negative news cycle: a delayed 10-Q filing raises accounting/compliance red flags, the CEO just faced three hours of hostile Senate testimony on chip smuggling to China and a personal scandal, and OpenAI (a key demand driver for Nvidia's AI chip narrative) reportedly missed revenue targets. Stock is already down 30%+ over 1 month and dropped another ~8% today on heavy news flow, confirming the market is pricing in real risk, not just noise. Momentum, volatility (beta 1.93) and headline risk all favor continued downside or at least a volatile consolidation before any bottom.\",\"news\":\"Dec 4, 2026: Nvidia fell ~9% on reports of delayed 10-Q filing, Senate testimony fallout, and OpenAI revenue miss (CNBC, Yahoo). Dec 3, 2026: Jensen Huang testified before Senate Banking Committee on China chip diversion and personal conduct allegations (CS Monitor).\",\"risks\":\"Analyst consensus remains extremely bullish (49 buys vs 2 sells, 72% implied upside to target) and the stock is already down >40% from 52-week highs, so a sharp short-covering bounce is possible if the 10-Q is filed cleanly or if Huang's position is reaffirmed by the board.\",\"source_urls\":[\"https://www.cnbc.com/2026/12/04/odds-jensen-huang-departs-nvidia-again-rise-after-testimony.html\",\"https://www.csmonitor.com/USA/Politics/2026/1203/jensen-huang-testimony-congress-nvidia\",\"https://www.yahoo.com/news/politics/live/nvidia-ceo-jensen-huang-says-he-did-not-give-sensitive-or-confidential-information-to-alleged-chinese-spy-as-he-faces-questions-from-congress--follow-live-updates-143451891.html\"]},{\"symbol\":\"MSFT\",\"stance\":\"short\",\"conviction\":\"medium\",\"horizon\":\"weeks\",\"thesis\":\"Microsoft fell 3.7% today and is down 19% over the past month, breaking well below its 50-day moving average (-12.9%). A high-profile macro hedge fund (Tudor Investment) disclosed a 94% cut to its Microsoft stake in Q3 2026 filings, signaling waning conviction among sophisticated investors even as sell-side analysts remain near-unanimously bullish (55 buy/3 hold/0 sell) with a target implying 41% upside — a disconnect that suggests sell-side targets may be stale. Microsoft is also caught in the broader AI-capex drawdown sentiment hitting the whole mega-cap tech complex alongside Nvidia.\",\"news\":\"Dec 4, 2026: Tudor Investment cut Microsoft stake by 93.9% in Q3 2026, per 13F filings reported by 247wallst.com. Same day: broader Nasdaq tech selloff tied to Nvidia's plunge dragged Microsoft down 3.7%.\",\"risks\":\"13F filings are backward-looking (as of Q3) and Tudor may have since rotated back in; Microsoft's AI/cloud (Azure) fundamentals have not been directly impugned by new negative news, so this is more of a sentiment/momentum short than a fundamental one.\",\"source_urls\":[\"https://247wallst.com/investing/2026/12/04/billionaire-paul-tudor-jones-firm-cut-its-microsoft-shares-93-9-and-opened-new-sk-hynix-and-iridium-positions/\",\"https://piqmarkets.com/story/nvidia-falls-nearly-9-as-nasdaq-drops-more-than-2\"]},{\"symbol\":\"QQQ\",\"stance\":\"short\",\"conviction\":\"medium\",\"horizon\":\"days\",\"thesis\":\"QQQ dropped 2.6% on Dec 4, its largest single-day move in the dataset, driven directly by the Nvidia-led AI-sector selloff. With heavy concentration in Nvidia, Microsoft, Apple, Meta, Alphabet and Amazon — several of which are showing fresh weakness — QQQ is a liquid way to express continued near-term tech-sector risk-off without single-stock idiosyncratic risk (e.g., a Nvidia-specific bounce).\",\"news\":\"Dec 4, 2026: Nasdaq Composite fell 1.1% intraday (QQQ -2.6%) as tech stocks cascaded lower following Nvidia's near-9% drop (piqmarkets.com).\",\"risks\":\"A single-day bounce in Nvidia or reassuring news (e.g., 10-Q filed, Huang testimony fallout contained) could quickly reverse the index-level move; QQQ is diversified so any one stock's rebound dilutes the short thesis.\",\"source_urls\":[\"https://piqmarkets.com/story/nvidia-falls-nearly-9-as-nasdaq-drops-more-than-2\"]},{\"symbol\":\"BRK-B\",\"stance\":\"long\",\"conviction\":\"medium\",\"horizon\":\"months\",\"thesis\":\"Berkshire Hathaway is acting as a classic defensive haven amid the tech-led selloff: it rose 1.3% on a day when SPY fell 1.5% and QQQ fell 2.6%, and it has the lowest volatility (15.2%) and beta (0.37) on the watchlist alongside strong 3/6/12-month returns. In a period of AI-monetization doubt and mega-cap tech turmoil, diversified, low-beta, cash-rich conglomerates like Berkshire tend to outperform on a relative basis.\",\"news\":\"No company-specific catalyst; thesis is relative/macro based on Dec 4, 2026 price action showing BRK-B rising while tech-heavy benchmarks fell (piqmarkets.com, general market summary).\",\"risks\":\"Very small analyst coverage (n=3) with a mixed buy/hold/sell split and a consensus target implying -3% downside, so this is a momentum/defensive-rotation trade, not a value call; a broad market recovery could see BRK-B underperform the rebound in beaten-down tech names.\",\"source_urls\":[\"https://piqmarkets.com/story/nvidia-falls-nearly-9-as-nasdaq-drops-more-than-2\"]},{\"symbol\":\"D05.SI\",\"stance\":\"long\",\"conviction\":\"low\",\"horizon\":\"months\",\"thesis\":\"DBS has pulled back 7% over the past month and 14.4% over three months, now trading 15% below its 52-week high and essentially flat vs its 200-day moving average, despite a strongly bullish sell-side skew (12 buy/4 hold/1 sell) and 17% implied upside to consensus target. The pullback appears driven by broader SGX bank de-rating and ESG/fossil-fuel financing criticism rather than a fundamental earnings shock, which could make current levels an attractive entry for a mean-reversion long over a multi-month horizon.\",\"news\":\"Dec 2, 2026: Report flagged DBS as 5th-largest fossil fuel financier in Southeast Asia 2021-2025 ($4.7bn), a reputational/ESG overhang rather than a new earnings issue (longbridge.com).\",\"risks\":\"If the ESG criticism escalates into regulatory or client-relationship consequences, or if the current 3-month downtrend reflects a genuine net-interest-margin deterioration, the stock could continue trending lower rather than reverting toward target; rel_volume is below average (0.91), suggesting no strong buying conviction yet.\",\"source_urls\":[\"https://longbridge.com/en/news/307485878\"]},{\"symbol\":\"C6L.SI\",\"stance\":\"short\",\"conviction\":\"low\",\"horizon\":\"months\",\"thesis\":\"Singapore Airlines faces a structural competitive threat with Delta Air Lines announcing a return to the Seattle-Singapore route from Q4 2027, challenging SIA's premium long-haul dominance. Combined with already weak price momentum (-5.2% 1m, -17.9% from 52-week high) and a tepid analyst skew (1 buy/10 hold/4 sell), this supports a cautious bearish stance, though the competitive impact is more than a year away from materializing.\",\"news\":\"Dec 2, 2026: Delta Air Lines announced new nonstop Seattle-Singapore service starting Q4 2027, its first return to Singapore since 2019 (blog.wego.com).\",\"risks\":\"The new route doesn't launch until Q4 2027, so near-term earnings impact is minimal; SIA's stock already reflects a largely cautious analyst view (mostly hold ratings), limiting further downside unless broader travel demand also weakens.\",\"source_urls\":[\"https://blog.wego.com/delta-seattle-singapore-flights/\"]}]</picks>\n",
+ "picks": [],
  "sources": [
   {
-   "url": "https://finance.yahoo.com/markets/stocks/articles/apple-aapl-stock-could-31-061518354.html",
-   "title": "Apple (AAPL) Stock Could Be 31% Overvalued Following Encryption Push",
+   "url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html",
+   "title": "Jensen Huang testimony recap: Nvidia CEO’s grilling marks beginning of Congress inquiry",
    "age": "0 days ago"
   },
   {
-   "url": "https://www.gurufocus.com/news/9237493/postquantum-encryption-warning-hits-apple-aapl-and-big-tech-stocks",
-   "title": "Post-Quantum Encryption Warning Hits Apple (AAPL) and Big Tech Stocks",
+   "url": "https://finance.yahoo.com/technology/ai/article/nvidia-hearing-the-most-striking-things-we-heard-in-jensen-huangs-congressional-testimony-095357227.html",
+   "title": "Nvidia hearing: The most striking things we heard in Jensen Huang's congressional testimony",
    "age": "0 days ago"
   },
   {
-   "url": "https://www.gurufocus.com/news/9234476/apple-aapl-explores-ai-shopping-platforms-for-hardware-sales",
-   "title": "Apple (AAPL) Explores AI Shopping Platforms for Hardware Sales",
-   "age": "2 days ago"
-  },
-  {
-   "url": "https://simplywall.st/stocks/us/tech/nasdaq-aapl/apple/news/apple-aapl-could-be-42-overvalued-as-openai-countersuit-test",
-   "title": "Apple (AAPL) Could Be 42% Overvalued As OpenAI Countersuit Tests AI Ambitions - Simply Wall St News",
-   "age": "4 days ago"
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Apple_ecosystem",
-   "title": "Apple ecosystem",
-   "age": null
-  },
-  {
-   "url": "https://appleinsider.com/articles/26/12/03/apple-google-microsoft-anthropic-all-urge-adoption-of-post-quantum-encryption",
-   "title": "Apple, Google, Microsoft, Anthropic all urge adoption of post-quantum encryption",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.gurufocus.com/news/9232463/apple-aapl-stock-valuation-is-the-tech-giant-modestly-overvalued",
-   "title": "Apple (AAPL) Stock Valuation: Is the Tech Giant Modestly Overvalued?",
-   "age": "2 days ago"
-  },
-  {
-   "url": "https://www.benzinga.com/markets/prediction-markets/26/12/63833337/big-tech-ai-encryption-threat",
-   "title": "Apple, Google, Microsoft Urge Encryption Overhaul Over AI Threat - Apple (NASDAQ:AAPL) - Benzinga",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.gurufocus.com/news/9238173/buffetts-apple-aapl-bet-earns-150-billion-in-profit",
-   "title": "Buffett's Apple (AAPL) Bet Earns $150 Billion in Profit",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.gurufocus.com/news/9239203/oracle-orcl-nvidia-nvda-face-risk-as-openai-revenue-lags-targets",
-   "title": "Oracle (ORCL), Nvidia (NVDA) Face Risk as OpenAI Revenue Lags Targets",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000075/nvda-20260726.htm",
-   "title": "NVIDIA CORP - Form 10-Q - FY2026",
-   "age": null
-  },
-  {
-   "url": "https://finance.yahoo.com/markets/stocks/articles/nvda-crwv-orcl-amd-avgo-061013471.html",
-   "title": "NVDA, CRWV, ORCL, AMD, AVGO Stocks Plunge After Report Says OpenAI Trails Internal Sales Target",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000036/nvda-20260512.htm",
-   "title": "NVIDIA CORP - Form DEF 14A - FY2026",
-   "age": null
-  },
-  {
-   "url": "https://qz.com/nvidia-micron-stocks-openai-70-billion-revenue-2026-100926",
-   "title": "Nvidia and Micron stocks bounce on OpenAI $70B revenue target",
-   "age": "55 days ago"
-  },
-  {
-   "url": "https://www.tipranks.com/news/why-chip-stocks-nvidia-amd-and-broadcom-are-tumbling-in-pre-market-today-and-what-to-watch-next",
-   "title": "Why Chip Stocks Nvidia, AMD, and Broadcom Are Tumbling in Pre-Market Today — and What to Watch Next - TipRanks.com",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.nacionale.com/en/articles/which-stocks-are-tied-to-openai-microsoft-oracle-coreweave-softbank-revenue-miss",
-   "title": "Which stocks are tied to OpenAI? Microsoft, Oracle, CoreWeave and the chipmakers",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://247wallst.com/investing/2026/12/04/why-nvidia-stock-is-down-today-and-broadcom-oracle-and-amd-are-falling-with-it-after-a-report-that-openais-revenue-stalled-at-50-billion/",
-   "title": "Why Nvidia Stock Is Down Today and Broadcom, Oracle and AMD Are Falling With It After a Report That OpenAI's Revenue Stalled at $50 Billion - 24/7 Wall St.",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://en.oninvest.com/article/a-wound-that-had-barely-healed-has-reopened-openai-s-sales-slump-triggered-a-sell-off-of-ai-stocks",
-   "title": "\"A wound that had barely healed has reopened\": OpenAI's sales slump triggered a sell-off of AI stocks",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://tradingeconomics.com/united-states/stock-market",
-   "title": "United States Stock Market Index - Quote - Chart - Historical Data - News",
-   "age": "832 days ago"
-  },
-  {
-   "url": "https://equityclock.com/2026/12/03/stock-market-outlook-for-december-4-2026/",
-   "title": "The market remains technically vulnerable, with banks, Bitcoin, rates and the dollar weighing on sentiment.",
-   "age": null
-  },
-  {
-   "url": "https://sg.finance.yahoo.com/news/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-jobs-090432413.html",
-   "title": "Stock market today: Dow, S&P 500, Nasdaq fall as OpenAI report revives AI fears, with jobs report on deck",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.cestriancapitalresearch.com/cestrian-daily-market-review-friday-4-december-2026/",
-   "title": "The Cestrian Daily Market Review, Friday 4 December 2026",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://stock.quant-labs.workers.dev/en/stock-market-today/2026-12-04",
-   "title": "Stock Market Today, Dec. 4, 2026: S&P 500 -0.14%, Nasdaq-100 +0.58%",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://theopenpress.in/article/us-stock-market-today-december-4-2026",
-   "title": "US Stock Market Today, December 4: Dow Jones Falls 100 Poin… — The Open Press",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.ic.com/blog/wall-street-ends-mixed-as-cybersecurity-stocks-surge-4th-december-2026-ic/",
-   "title": "Wall Street Ends Mixed as Cybersecurity Stocks Surge",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://squawknews.com/brief/livecast/2026-12-04",
-   "title": "December 4, 2026 Market LiveCast Brief - SquawkNews",
-   "age": null
-  },
-  {
-   "url": "https://nordfx.com/market-news/market-pulse-december-04-2026",
-   "title": "Market Pulse",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://wtop.com/world/2026/12/asian-shares-fall-after-us-stocks-zigzag-while-bitcoin-tumbles-past-a-2-year-low/",
-   "title": "Asian shares fall after US stocks zigzag, while bitcoin tumbles to a 2-year low",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.news4jax.com/business/2026/12/04/asian-shares-fall-after-us-stocks-zigzag-while-bitcoin-tumbles-past-a-2-year-low/",
-   "title": "Asian shares fall after US stocks zigzag, while bitcoin tumbles to a 2-year low",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://abcnews.com/Business/wireStory/asian-shares-fall-after-us-stocks-zigzag-bitcoin-138656998",
-   "title": "Asian shares fall after US stocks zigzag, while bitcoin tumbles past a 2-year low - ABC News",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.wsbtv.com/news/business/asian-shares-fall/JHNVBWLAAMZLNNKJZJKVI22AIE/",
-   "title": "Asian shares mostly decline and bitcoin falls below a 2-year low - WSB-TV Channel 2 - Atlanta",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.clickondetroit.com/business/2026/12/04/asian-shares-fall-after-us-stocks-zigzag-while-bitcoin-tumbles-past-a-2-year-low/",
-   "title": "Asian shares fall after US stocks zigzag, while bitcoin tumbles past a 2-year low",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.clickorlando.com/business/2026/12/04/asian-shares-fall-after-us-stocks-zigzag-while-bitcoin-tumbles-past-a-2-year-low/",
-   "title": "Asian shares fall after US stocks zigzag, while bitcoin tumbles past a 2-year low",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://dailyjournal.net/2026/12/04/asian-shares-fall-after-us-stocks-zigzag-while-bitcoin-tumbles-past-a-2-year-low/",
-   "title": "Asian shares fall after US stocks zigzag, while bitcoin tumbles past a 2-year low - Daily Journal",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.usnews.com/news/business/articles/2026-12-04/asian-shares-fall-after-us-stocks-zigzag-while-bitcoin-tumbles-past-a-2-year-low",
-   "title": "Asian Shares Fall After US Stocks Zigzag, While Bitcoin Tumbles to a 2-Year Low",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.greenfieldreporter.com/2026/12/04/asian-shares-fall-after-us-stocks-zigzag-while-bitcoin-tumbles-past-a-2-year-low/",
-   "title": "Asian shares fall after US stocks zigzag, while bitcoin tumbles past a 2-year low - The Daily Reporter - Greenfield Indiana",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.business-standard.com/article/reuters/asian-shares-retreat-as-commodities-ease-bitcoin-pummelled-118011700450_1.html",
-   "title": "Wednesday, December 31, 2025 | 05:08 PM ISTहिंदी में पढें",
-   "age": null
-  },
-  {
-   "url": "https://www.kucoin.com/news/flash/ocbc-shares-rise-1-3-on-high-volume-amid-sora-gains",
-   "title": "OCBC Shares Rise 1.3% on High Volume Amid SORA Gains",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://propertynet.sg/latest-bank-mortgage-loan-rates-across-singapore/",
-   "title": "Singapore Mortgage Rates from 1.59% p.a. (December 2026)",
-   "age": "2 days ago"
-  },
-  {
-   "url": "https://www.ocbc.com/group/research/index",
-   "title": "Research - OCBC Bank",
-   "age": "537 days ago"
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Tan_Teck_Long",
-   "title": "Tan Teck Long",
-   "age": null
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/OCBC_Bank",
-   "title": "OCBC Bank",
-   "age": null
-  },
-  {
-   "url": "https://suitesmile.com/blog/2026/12/03/ocbc-360-account-salary-credit-promotion-dec-2026/",
-   "title": "OCBC 360 Account Offering Up To S$210 Cash For Salary Crediting",
+   "url": "https://www.npr.org/2026/12/03/nx-s1-6058837/nvidia-jensen-huang-senate-hearing",
+   "title": "Nvidia CEO Jensen Huang testifies to Senate committee : NPR",
    "age": "1 days ago"
   },
   {
-   "url": "https://www.redhot.sg/stock-on-the-move-ocbc-shares-rise-on-dec-3-on-high-volume-trading-and-sora-gains-746480.html",
-   "title": "Stock on the move: OCBC shares rise on Dec 3 on high volume trading and SORA gains - Red Hot Singapore",
+   "url": "https://www.yahoo.com/news/politics/live/nvidia-ceo-jensen-huang-says-he-did-not-give-sensitive-or-confidential-information-to-alleged-chinese-spy-as-he-faces-questions-from-congress--follow-live-updates-143451891.html",
+   "title": "Nvidia CEO Jensen Huang says AI chips were likely smuggled into China in Senate testimony over affair, national security concerns — latest updates",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.csmonitor.com/USA/Politics/2026/1203/jensen-huang-testimony-congress-nvidia",
+   "title": "Nvidia’s Jensen Huang faces bipartisan pushback on chips, affairs and national security - CSMonitor.com",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://finance.yahoo.com/markets/stocks/live/nvidia-ceo-jensen-huang-testifies-as-companys-gtc-event-kicks-off-in-dc-143529681.html",
+   "title": "Nvidia CEO live updates: Jensen Huang arrives at GTC amid new subpoena news",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-congress-china-testimony.html",
+   "title": "Huang testimony: Nvidia CEO didn't think Megaspeed exec. was spy",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Jensen_Huang",
+   "title": "Jensen Huang",
    "age": null
   },
   {
-   "url": "https://www.homejourney.sg/blog/ocbc-home-loan-review-complete-guide-2026-homejourney-202603011601",
-   "title": "OCBC Home Loan Review 2026: Complete Guide",
-   "age": "277 days ago"
+   "url": "https://www.banking.senate.gov/newsroom/minority/on-senate-floor-warren-raises-concerns-about-donald-trumps-potentially-muzzling-department-of-justice-on-risks-of-sending-h200-chips-to-china",
+   "title": "December 11, 2025",
+   "age": null
   },
   {
-   "url": "https://en.wikipedia.org/wiki/OCBC_Indonesia",
-   "title": "OCBC Indonesia",
+   "url": "https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-december-3-2026/",
+   "title": "Nvidia Stock (NVDA) Falls 3.2% as Lawmakers Criticize Huang (Dec 2)",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://finance.yahoo.com/technology/article/nvidia-stock-drops-amid-renewed-ai-trade-jitters-145428155.html",
+   "title": "Nvidia stock drops amid renewed AI trade jitters",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-december-4-2026/",
+   "title": "Nvidia Stock (NVDA) Falls 0.8% to $150.57 (Dec 3)",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.breitbart.com/tech/2026/12/04/nvidia-shares-plummet-8-on-report-company-will-delay-earnings-report/",
+   "title": "Nvidia Shares Plummet 8% on Claim Company Will Delay Earnings Report",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://runtimewire.com/article/nvidia-falls-huang-senate-week-missing-10q",
+   "title": "Nvidia shares fall 7.6% amid expected filing delay and Senate scrutiny",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://worldattention.com/stories/december-2026-us-semiconductor-market-decline-20ca4cd21f",
+   "title": "Nvidia Shares Drop 9% on Filing Delay, Triggering… — WorldAttention",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://piqmarkets.com/story/nvidia-falls-nearly-9-as-nasdaq-drops-more-than-2",
+   "title": "Nvidia falls nearly 9% as Nasdaq drops more than 2%",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.el-fondo.com/en/news/nvidia-drops-nearly-9-as-ai-shares-pull-wall-street-down",
+   "title": "Nvidia drops nearly 9% as AI shares pull Wall Street down",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://wisevoter.com/world/us/2026/12/04/nasdaq-falls-nvidia-drops-ai-concerns",
+   "title": "Nasdaq Falls as Nvidia Drops 7.7%",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.newsy-today.com/nvidia-shares-plunge-7-4-on-expected-10-q-filing-delay/",
+   "title": "Nvidia Shares Plunge 7.4% on Expected 10-Q Filing Delay - Newsy Today",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://hedgefundalpha.com/strategies/paul-tudor-jones-portfolio/",
+   "title": "Paul Tudor Jones Portfolio: What Tudor Investment Owns Now (2026)",
+   "age": "50 days ago"
+  },
+  {
+   "url": "https://www.gurufocus.com/news/9203012/paul-tudor-joness-top-q3-2026-move-ishares-core-sp-500-etf-at-a-137-portfolio-impact",
+   "title": "Paul Tudor Jones's Top Q3 2026 Move: iShares Core S&P 500 ETF at a -1.37% Portfolio Impact",
+   "age": "17 days ago"
+  },
+  {
+   "url": "https://247wallst.com/investing/2026/12/04/billionaire-paul-tudor-jones-firm-cut-its-microsoft-shares-93-9-and-opened-new-sk-hynix-and-iridium-positions/",
+   "title": "Billionaire Paul Tudor Jones' Firm Cut Its Microsoft Shares 93.9% and Opened New SK hynix and Iridium Positions - 24/7 Wall St.",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Tudor_Investment_Corporation",
+   "title": "Tudor Investment Corporation",
    "age": null
+  },
+  {
+   "url": "https://stockcircle.com/portfolio/tudor-investment",
+   "title": "$23B Paul Tudor Jones II Portfolio / Tudor Investment Corporation",
+   "age": null
+  },
+  {
+   "url": "https://fintel.io/i/tudor-investment-corp-et-al",
+   "title": "Tudor Investment Corp Et Al Portfolio Holdings",
+   "age": null
+  },
+  {
+   "url": "https://www.tipranks.com/news/microsoft-or-micron-billionaire-paul-tudor-jones-is-loading-up-on-one-top-ai-stock",
+   "title": "Microsoft or Micron: Billionaire Paul Tudor Jones Is Loading Up on One Top AI Stock - TipRanks.com",
+   "age": "253 days ago"
+  },
+  {
+   "url": "https://www.wallstrank.com/portfolios/paul-tudor-jones",
+   "title": "Paul Tudor Jones Portfolio — Q2 2026 13F: $71.9B, 4,450 Stocks",
+   "age": null
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Paul_Tudor_Jones",
+   "title": "Paul Tudor Jones",
+   "age": null
+  },
+  {
+   "url": "https://finance.yahoo.com/small-business/articles/delta-air-lines-coming-back-170419588.html",
+   "title": "Delta Air Lines is coming back to Singapore (yes, really)",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://www.thestreet.com/travel/delta-air-lines-is-coming-back-to-singapore-yes-really",
+   "title": "Delta Air Lines is coming back to Singapore (yes, really) - TheStreet",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://blog.wego.com/delta-seattle-singapore-flights/",
+   "title": "Delta Will Fly Seattle to Singapore Nonstop From Q4 2027 - Wego Travel Blog",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://travelweekly.com.au/delta-air-lines-to-return-to-singapore-with-nonstop-flights-to-seattle/",
+   "title": "Delta Air Lines to return to Singapore with nonstop flights to Seattle - Travel Weekly",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.flightglobal.com/airlines/2026/12/decade-of-the-pacific-delta-returns-to-singapore-amid-broader-asia-pacific-push/",
+   "title": "‘Decade of the Pacific’: Delta returns to Singapore amid broader Asia-Pacific push - FlightGlobal",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://news.delta.com/sea-you-singapore-delta-expands-pacific-new-nonstop-service",
+   "title": "SEA you in Singapore: Delta expands into the Pacific with new nonstop service",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://parade.com/travel/delta-just-announced-a-game-changing-nonstop-flight-to-one-of-asias-most-exciting-cities",
+   "title": "Delta Just Announced a Game-Changing Nonstop Flight to One of Asia’s Most Exciting Cities - Parade",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Delta_Air_Lines_fleet",
+   "title": "Delta Air Lines fleet",
+   "age": null
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Largest_airlines_in_the_world",
+   "title": "Largest airlines in the world",
+   "age": null
+  },
+  {
+   "url": "https://greencentralbanking.com/2026/12/03/southeast-asian-banks-behind-half-regions-fossil-fuel-financing/",
+   "title": "Southeast Asian banks behind more than half of region's fossil fuel financing, report finds",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://www.ran.org/climate-breakdown/banking-on-climate-chaos-southeast-asia-fossil-fuel-finance-report-2026/",
+   "title": "Banking on Climate Chaos Southeast Asia: Fossil Fuel Finance Report 2026 - Rainforest Action Network",
+   "age": "2 days ago"
+  },
+  {
+   "url": "https://www.edb.gov.sg/en/news-and-insights/singapore-banks-lead-advanced-asia-in-sustainable-financing-policies-report",
+   "title": "Singapore banks lead advanced Asia in sustainable financing policies: report",
+   "age": "99 days ago"
+  },
+  {
+   "url": "https://longbridge.com/en/news/307485878",
+   "title": "DBS, UOB among top 10 banks financing fossil fuels in South-east Asia: report",
+   "age": "2 days ago"
+  },
+  {
+   "url": "https://carbon-pulse.com/549006/",
+   "title": "“Significant” policy loopholes allow Singapore’s biggest banks to continue financing coal -analysis « Carbon Pulse",
+   "age": null
+  },
+  {
+   "url": "https://www.ran.org/wp-content/uploads/2026/06/BOCC_2026_vFINAL-1.pdf",
+   "title": "Ran",
+   "age": null
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Hin_Leong",
+   "title": "Hin Leong",
+   "age": null
+  },
+  {
+   "url": "https://briev.ai/story/regional-banks-dominate-fossil-fuel-financing-in-southeast-asia-c5a33d4e",
+   "title": "Regional banks dominate fossil-fuel financing in Southeast Asia, DBS and UOB rank in top ten — Briev",
+   "age": "2 days ago"
+  },
+  {
+   "url": "https://wisevoter.com/world/2026/12/02/southeast-asia-banks-fossil-fuel-financing-126-billion",
+   "title": "Banks Financed US$126.1 Billion in Southeast Asia Fossil Fuels",
+   "age": "2 days ago"
   }
  ],
  "model": "claude-sonnet-5",
  "newsModel": "claude-haiku-4-5-20251001",
  "usage": {
-  "input": 48261,
-  "output": 5633,
+  "input": 48450,
+  "output": 6558,
   "searches": 5,
   "cacheWrite": 0,
   "cacheRead": 0,
-  "costUsd": 0.153
+  "costUsd": 0.1614
  },
- "createdAt": "2026-12-04T11:08:40.510Z"
+ "createdAt": "2026-12-04T21:15:53.704Z"
 }
