@@ -1,270 +1,246 @@
 {
- "market_summary": "Tech sentiment is jittery: Nvidia's Jensen Huang faced tough Senate Banking Committee questioning on export controls and China exposure (Dec 3), adding a fresh geopolitical overhang on top of an already steep technical breakdown. Meanwhile Amazon's Dec 1 launch of its 1.1T-parameter \"Ergo\" open-weight model alongside Nvidia's Nemotron expansion signals an intensifying US AI arms race that is a net positive for AI infrastructure spenders like Amazon and Microsoft. In Singapore, bank shares are diverging — OCBC is getting a lift from rising SORA/higher-for-longer rates while Singapore Airlines faces a credibility hit after committing another ~US$936m to loss-making Air India, prompting a target-price cut from CGS International. Broad indices (SPY, QQQ, ES3) are soft and off recent highs, reflecting a general de-risking in high-beta tech and SG financials over the past month.",
+ "market_summary": "Global risk sentiment deteriorated sharply this week after OpenAI disclosed its annualized revenue stalled near $50B, ~20% below internal Q4 targets, triggering a 3.7-5.6% drop in AI-chip and cloud-capex names (NVDA, AMD, Broadcom, Oracle) and dragging US futures down 1-2.3% into Friday. A separate, more ambiguous development—eight major tech firms (Apple, Google, Microsoft, Anthropic) jointly urging adoption of post-quantum encryption after AI-driven cryptographic vulnerabilities were disclosed—added to tech-sector unease and coincided with Bitcoin's plunge to 2-year lows (~$51,600). Asian markets fell broadly Friday (Kospi -5%, Nikkei -2.7%, Taiex -2.6%) in sympathy with the US tech rout. Against this backdrop, Singapore banks are a relative bright spot: OCBC rose on heavy volume as 3-month SORA climbed to 1.394%, supporting net interest margin expectations, even as most SGX names and US tech remain in multi-month drawdowns.",
  "picks": [
-  {
-   "symbol": "AMZN",
-   "stance": "long",
-   "conviction": "high",
-   "horizon": "weeks",
-   "thesis": "Amazon just launched its first in-house open-weight frontier model (Ergo, 1.1T params) at AWS re:Invent, positioning AWS to compete directly for AI developer mindshare against OpenAI/Chinese open-weight models. Price action already confirms the positive read: AMZN is up 5.4% over 1 month vs a weak tape (SPY -1.7%, QQQ -1.3%), trading above both its 50- and 200-day averages, with near-universal analyst support (59 buy/3 hold/0 sell) and 26% implied upside to consensus target.",
-   "news": "Amazon released its first in-house open-weight AI model 'Ergo' (1.1T parameters) on Dec 1, 2026 at AWS re:Invent, part of a broader US push to compete with Chinese open-weight models alongside Nvidia's Nemotron expansion.",
-   "risks": "A weak holiday-quarter guide or AWS growth deceleration could overshadow the model launch; broader market de-risking in mega-cap tech (as seen in the Dec 3 session with most tech names down 1-4%) could still drag AMZN lower regardless of the Ergo news.",
-   "source_urls": [
-    "https://www.cnbc.com/2026/12/04/aws-nvidia-open-weight-ai.html"
-   ],
-   "priceAtPick": 258.78
-  },
-  {
-   "symbol": "C6L.SI",
-   "stance": "short",
-   "conviction": "high",
-   "horizon": "weeks",
-   "thesis": "SIA just approved a further ~US$936m investment into loss-making Air India to defend its 25.1% stake, a cash commitment that CGS International flagged by cutting its target price 12.4% to S$6.70 (barely above the current S$6.45) with only a 'hold' rating. Analyst sentiment is already weak (1 buy/10 hold/4 sell) and the stock is down across 1m/3m/6m timeframes with no offsetting catalyst in sight; continued capital being funneled into a loss-making associate is a drag on SIA's own return profile and dividend capacity.",
-   "news": "SIA approved up to US$936m additional investment in Air India (announced ~Dec 1, 2026); CGS International cut its target price to S$6.70 from S$7.65 on the news, keeping a 'hold' rating.",
-   "risks": "If Air India's turnaround progresses faster than expected or SIA's core passenger/cargo yields surprise to the upside in coming quarters, the stock could re-rate higher despite the dilutive capital commitment; a broader SG market rally (STI bounce) could also lift the stock irrespective of fundamentals.",
-   "source_urls": [
-    "https://www.thestar.com.my/business/business-news/2026/12/03/sia-extendsus936mil-lifelineto-faltering-air-india"
-   ],
-   "priceAtPick": 6.45
-  },
   {
    "symbol": "NVDA",
    "stance": "short",
-   "conviction": "medium",
-   "horizon": "days",
-   "thesis": "Nvidia is already in a severe technical downtrend (-25.5% 1m, -32.9% 3m, -37% from 52-week high, -23.9% vs 50-day MA) and just absorbed a fresh negative headline: CEO Jensen Huang's defensive Senate Banking Committee testimony on export controls and China exposure (Dec 3), admitting he didn't 'see clearly enough' the geopolitical risk to the business. The stock fell nearly 4% the day of the testimony. With elevated volatility (50% annualized) and beta near 1.9, continued political/regulatory headline risk around China export rules could extend near-term weakness even though long-term analyst targets remain very bullish.",
-   "news": "Nvidia CEO Jensen Huang testified before the Senate Banking Committee on Dec 3, 2026 on export controls and China ties, acknowledging he hadn't fully appreciated Nvidia's geopolitical exposure; NVDA fell ~3.9% that session.",
-   "risks": "Analysts remain overwhelmingly bullish (49 buy/12 hold/2 sell) with 58.8% implied upside to consensus target, so any clarification of export-control policy, a strong earnings beat, or simply a tech-wide bounce could trigger a sharp short squeeze; this is a short-horizon, sentiment-driven call, not a fundamental one.",
+   "conviction": "high",
+   "horizon": "weeks",
+   "thesis": "Nvidia is the most direct casualty of the OpenAI revenue-shortfall story, which raises doubt about the durability of frontier-AI capex that underpins GPU demand. The stock is already in a steep downtrend (-27% 1m, -34% 3m, -37% from 52w high) with very high beta (1.91) and volatility (50%), meaning negative AI-capex headlines translate into outsized moves. Momentum is firmly negative (-23% vs MA50, -25% vs MA200) and the catalyst is only 1 day old, suggesting the move may not be fully priced in yet.",
+   "news": "OpenAI's annualized revenue stalled at $50B, ~20% below internal Q4 guidance; NVDA, AMD, Broadcom and Oracle fell 3.7-5.6% on Dec 3, 2026 in response.",
+   "risks": "Analyst consensus remains heavily bullish (49 buys/58) with 59% implied upside to target, so any reassurance on hyperscaler capex plans or a strong NVDA earnings print could trigger a sharp short squeeze given how oversold the stock already is.",
    "source_urls": [
-    "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html"
+    "https://www.gurufocus.com/news/9239203/oracle-orcl-nvidia-nvda-face-risk-as-openai-revenue-lags-targets"
    ],
    "priceAtPick": 150.57
   },
   {
-   "symbol": "MSFT",
-   "stance": "long",
-   "conviction": "medium",
-   "horizon": "months",
-   "thesis": "Microsoft has pulled back sharply (-7.9% 1m, -9.9% vs 50-day MA) despite still being up vs its 200-day average, and it benefits from the same AI infrastructure buildout tailwind evidenced by Amazon's Ergo launch and Nvidia's Nemotron expansion (Azure is a primary distribution channel for enterprise AI). Analyst sentiment is nearly unanimous (55 buy/3 hold/0 sell) with an unusually large 36% implied upside to consensus target, suggesting the recent pullback is sentiment/rotation-driven rather than fundamental.",
-   "news": "Broader AI infrastructure push highlighted by Amazon's Ergo model launch and Nvidia's Nemotron expansion (Dec 1-4, 2026 reporting) underscores continued enterprise AI capex, a tailwind for Azure/Microsoft even though MSFT wasn't the direct subject of the headline.",
-   "risks": "MSFT's own capex intensity and margin pressure from AI infrastructure spend could weigh on near-term earnings; continued tech-sector de-risking (QQQ down against SPY) could keep MSFT depressed regardless of the AI buildout narrative.",
-   "source_urls": [
-    "https://www.cnbc.com/2026/12/04/aws-nvidia-open-weight-ai.html"
-   ],
-   "priceAtPick": 467.11
-  },
-  {
-   "symbol": "TSLA",
-   "stance": "short",
-   "conviction": "low",
-   "horizon": "weeks",
-   "thesis": "Elon Musk told shareholders Tesla isn't ready to scale Cybercab sales to the masses and still needs remote-recovery software before broader rollout, pushing back the scaling timeline to 'sometime in 2027' with only a few units sold in December. Yet TSLA is up 19% over 3 months and trading well above both its 50-day (+11.6%) and 200-day (+11.5%) moving averages, implying the stock may have priced in a faster robotaxi ramp than management is now signaling. Analyst sentiment is split (22 buy/22 hold/1 sell) with essentially flat implied upside (-0.7%), consistent with a stock that has run ahead of near-term fundamentals.",
-   "news": "On Dec 3, 2026, Musk told Tesla shareholders the company needs more software/tooling before scaling Cybercab sales, expects only a handful of sales in December and broader scaling only in 2027.",
-   "risks": "Tesla's high beta (1.76) and strong existing momentum mean any positive delivery, margin, or AI/FSD data-point could override the Cybercab timeline disappointment; Musk-driven stocks can also move on narrative independent of near-term fundamentals.",
-   "source_urls": [
-    "https://www.cnbc.com/2026/12/03/tesla-ceo-elon-musk-warns-of-cybercab-risk-taxi-life-is-a-hard-life.html"
-   ],
-   "priceAtPick": 424.76
-  },
-  {
    "symbol": "O39.SI",
    "stance": "long",
-   "conviction": "low",
+   "conviction": "medium",
    "horizon": "weeks",
-   "thesis": "OCBC shares rose 1.3% on above-average volume (rel volume 1.31x) as the 3-month compounded SORA rate climbed to 1.394% from 1.018% in April, directly supporting net interest margins for an SGD-funded lender. OCBC's 1-year return (+43.3%) and 6-month return (+13.4%) are both stronger than peers DBS and UOB, suggesting the stock is better positioned to benefit from a higher-for-longer local rate environment even after the recent 1-month pullback (-4.1%).",
-   "news": "OCBC shares rose 1.3% to S$27.15 on Dec 3, 2026 on high volume as 3-month compounded SORA continued climbing, a positive for bank net interest margins.",
-   "risks": "If SORA reverses lower on dovish MAS/Fed signals, the NIM tailwind disappears; OCBC is still down 14.9% over 3 months and 15.9% from its 52-week high, so this is a tactical bounce call within a broader downtrend for SG banks, not a trend reversal call.",
+   "thesis": "OCBC is benefiting from a genuine, fresh fundamental tailwind: rising 3-month compounded SORA (1.394%) improves net interest margins for Singapore banks, and the stock already reacted with a 1.3% gain on unusually high volume (Dec 3). Despite a broader 1m/3m pullback shared with peers, OCBC's 6m/1y returns (+16%/+43%) are the strongest of the three SGX banks, and it trades above its 200-day MA while DBS/UOB sit below theirs, suggesting relative strength.",
+   "news": "OCBC shares rose 1.3% to $27.15 on Dec 3, 2026 on over 10 million shares traded as 3-month SORA rose to 1.394%, which benefits bank NIMs.",
+   "risks": "If SORA expectations reverse or global risk-off (tech/crypto rout) spreads into broad SGX selling, OCBC's 3m downtrend (-15.8%) could resume regardless of the NIM tailwind; also rate-driven NIM gains are typically gradual, not a sharp catalyst.",
    "source_urls": [
-    "https://www.kucoin.com/news/flash/ocbc-shares-rise-1-3-on-high-volume-amid-sora-gains"
+    "https://www.redhot.sg/stock-on-the-move-ocbc-shares-rise-on-dec-3-on-high-volume-trading-and-sora-gains-746480.html"
    ],
-   "priceAtPick": 27.15
+   "priceAtPick": 27.16
+  },
+  {
+   "symbol": "QQQ",
+   "stance": "short",
+   "conviction": "medium",
+   "horizon": "days",
+   "thesis": "Nasdaq-100 futures were down as much as 2.3% Friday morning as the OpenAI revenue miss and encryption-related cybersecurity worries hit AI/tech majors (Meta, Microsoft, Amazon, Nvidia) simultaneously. QQQ is already down -11.5% from its 52-week high and trading below both its 50- and 200-day moving averages, and with Asian tech markets (Kospi -5%, Taiex -2.6%) selling off in sympathy overnight, further downside pressure into the US open looks likely over the next few sessions.",
+   "news": "S&P 500/Nasdaq-100 futures fell 1%/2.3% Friday Dec 4, 2026 after OpenAI's revenue miss and encryption warnings hit AI megacaps; Asian shares fell broadly in tandem.",
+   "risks": "US cash-market futures can reverse sharply intraday (Thursday's cash session was actually mixed-to-up despite negative headlines), and QQQ's 1-year return is still positive, so any dip-buying by investors who see this as an overreaction would hurt the short quickly.",
+   "source_urls": [
+    "https://www.ic.com/blog/wall-street-ends-mixed-as-cybersecurity-stocks-surge-4th-december-2026-ic/",
+    "https://wtop.com/world/2026/12/asian-shares-fall-after-us-stocks-zigzag-while-bitcoin-tumbles-past-a-2-year-low/"
+   ],
+   "priceAtPick": 672.16
+  },
+  {
+   "symbol": "MSFT",
+   "stance": "short",
+   "conviction": "low",
+   "horizon": "days",
+   "thesis": "Microsoft is doubly exposed to this week's negative catalysts: it is a major OpenAI backer/partner (directly implicated in the revenue-shortfall concern that hit AI-capex names) and it is one of the firms publicly flagging new AI-driven cryptographic vulnerabilities, which adds headline risk around its cloud/security business. The stock fell 2% Friday on top of an already weak month (-10.3% 1m) and sits well below both its 50-day (-9.8%) and is -16% from its 52-week high.",
+   "news": "Oracle/Nvidia-adjacent OpenAI revenue miss (Dec 3, 2026) weighed on cloud-capex names; separately Microsoft joined Apple, Google and Anthropic in urging post-quantum encryption adoption after AI-related crypto vulnerabilities were disclosed (Dec 3, 2026).",
+   "risks": "Consensus is overwhelmingly bullish (55 buy/58) with 36% implied upside to target, and the quantum-encryption story could just as easily be read as MSFT being a security leader rather than a victim — a reversal in sentiment or reassuring Azure/AI commentary could quickly invalidate the short.",
+   "source_urls": [
+    "https://appleinsider.com/articles/26/12/03/apple-google-microsoft-anthropic-all-urge-adoption-of-post-quantum-encryption",
+    "https://www.gurufocus.com/news/9239203/oracle-orcl-nvidia-nvda-face-risk-as-openai-revenue-lags-targets"
+   ],
+   "priceAtPick": 467.11
   }
  ],
  "sources": [
   {
-   "url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html",
-   "title": "Nvidia CEO Jensen Huang Senate testimony recap",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/apple-aapl-stock-could-31-061518354.html",
+   "title": "Apple (AAPL) Stock Could Be 31% Overvalued Following Encryption Push",
    "age": "0 days ago"
   },
   {
-   "url": "https://www.npr.org/2026/12/03/nx-s1-6058837/nvidia-jensen-huang-senate-hearing",
-   "title": "Nvidia CEO Jensen Huang testifies to Senate committee : NPR",
+   "url": "https://www.gurufocus.com/news/9237493/postquantum-encryption-warning-hits-apple-aapl-and-big-tech-stocks",
+   "title": "Post-Quantum Encryption Warning Hits Apple (AAPL) and Big Tech Stocks",
    "age": "0 days ago"
   },
   {
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/3/live-nvidia-ceo-jensen-huang-faces-us-senate-hearing-over-china-ties",
-   "title": "Updates: Nvidia CEO Jensen Huang at Senate hearing on China chips",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.washingtonpost.com/technology/2026/12/03/jensen-huang-hearing-live-updates-nvidia-ceo-testify-before-senate-committee/",
-   "title": "Nvidia CEO shifts his tone on chip smuggling in tough Senate hearing - The Washington Post",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/3/nvidia-ceo-jensen-huang-testifies-before-us-senate-key-takeaways",
-   "title": "Nvidia CEO Jensen Huang testifies before US Senate: Key takeaways",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://abc7chicago.com/live-updates/nvidia-ceo-jensen-huang-public-testimony-senate-banking-committee/20111461/",
-   "title": "Jensen Huang hearing live updates: Nvidia CEO gives public testimony on Capitol Hill before Senate Banking Committee - ABC7 Chicago",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.nbcnews.com/politics/trump-administration/live-blog/trump-nvidia-jensen-huang-congress-ai-china-live-updates-rcna612436",
-   "title": "Live updates: Senators grill Nvidia CEO Jensen Huang over alleged AI chip diversion to China",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://finance.yahoo.com/markets/stocks/live/nvidia-ceo-jensen-huang-testifies-as-companys-gtc-event-kicks-off-in-dc-143529681.html",
-   "title": "Nvidia CEO live updates: Jensen Huang arrives at GTC amid new subpoena news",
-   "age": "1 days ago"
-  },
-  {
-   "url": "https://dc.fortune.com/2025/12/04/nvidias-jensen-huang-trump-republican-senators-closed-door-meetings",
-   "title": "nvidias jensen huang trump republican senators closed door meetings",
-   "age": null
-  },
-  {
-   "url": "https://www.teslarati.com/elon-musk-weighs-tesla-cybertruck-vs-cybercab-argument-shareholder-meeting/",
-   "title": "Elon Musk weighs Tesla Cybertruck vs. Cybercab argument at Shareholder Meeting",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.cnbc.com/2026/12/03/tesla-ceo-elon-musk-warns-of-cybercab-risk-taxi-life-is-a-hard-life.html",
-   "title": "Tesla CEO Elon Musk warns of Cybercab risks: ‘Taxi life is a hard life’",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Tesla_Cybercab",
-   "title": "Tesla Cybercab",
-   "age": null
-  },
-  {
-   "url": "https://electrek.co/2026/12/03/musk-tesla-cybercab-sales-mkbhd-bet-shareholder-meeting/",
-   "title": "Musk admits Tesla's first Cybercab sales are partly to win MKBHD bet",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://electrek.co/2026/11/15/tesla-cybercab-mkbhd-bet-musk-chicken/",
-   "title": "Is Tesla rushing out a half-baked Cybercab just to shave MKBHD's head?",
-   "age": "18 days ago"
-  },
-  {
-   "url": "https://techcrunch.com/2026/11/14/tesla-opens-cybercab-pre-orders-for-personal-use-with-geo-restrictions-and-a-299-monthly-fee/",
-   "title": "Tesla opens Cybercab preorders ‘for personal use,’ with geo restrictions and a $299 monthly fee",
-   "age": "17 days ago"
-  },
-  {
-   "url": "https://teslanorth.com/2026/12/03/tesla-2026-shareholder-meeting-transcript-what-elon-musk-said/",
-   "title": "Tesla 2026 Shareholder Meeting Transcript: What Elon Musk Said",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://teslanorth.com/2026/12/03/tesla-plans-to-sell-just-a-few-cybercabs-this-month-heres-why/",
-   "title": "Tesla Plans to Sell Just a Few Cybercabs This Month. Here’s Why",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://mezha.net/eng/news/mezha-acf656c31ba6572975e1c8ee_musk_says_first",
-   "title": "Musk says first Cybercab sales are partly to fulfill bet with MKBHD",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
-   "title": "Amazon releases open-weight AI model as potential China crackdown looms",
+   "url": "https://www.gurufocus.com/news/9234476/apple-aapl-explores-ai-shopping-platforms-for-hardware-sales",
+   "title": "Apple (AAPL) Explores AI Shopping Platforms for Hardware Sales",
    "age": "2 days ago"
   },
   {
-   "url": "https://www.pymnts.com/news/artificial-intelligence/2026/amazon-enters-the-open-model-race-with-ergo/",
-   "title": "Amazon Enters the Open Model Race With Ergo",
-   "age": "0 days ago"
+   "url": "https://simplywall.st/stocks/us/tech/nasdaq-aapl/apple/news/apple-aapl-could-be-42-overvalued-as-openai-countersuit-test",
+   "title": "Apple (AAPL) Could Be 42% Overvalued As OpenAI Countersuit Tests AI Ambitions - Simply Wall St News",
+   "age": "4 days ago"
   },
   {
-   "url": "https://sg.finance.yahoo.com/news/jeff-bezos-says-people-sleeping-044303624.html",
-   "title": "Jeff Bezos Says People Are ‘Sleeping’ On Amazon’s Chip Business as New Open-Weight AI Model Takes Aim At Nvidia, Chinese Rivals",
-   "age": "1 days ago"
-  },
-  {
-   "url": "https://cryptobriefing.com/amazon-ergo-open-weight-ai-nvidia-nemotron/",
-   "title": "Amazon unveils Ergo, its first open-weight AI model, as Nvidia updates Nemotron",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.unite.ai/analysts-weigh-the-business-case-for-amazons-open-weight-ai-push/",
-   "title": "Analysts Weigh the Business Case for Amazon’s Open-Weight AI Push",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://upstract.com/x/910a548a2027ca45",
-   "title": "Amazon’s open-weight AI debut, Nvidia’s Nemotron update mark U.S. bid to attract developers",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Nemotron",
-   "title": "Nemotron",
+   "url": "https://en.wikipedia.org/wiki/Apple_ecosystem",
+   "title": "Apple ecosystem",
    "age": null
   },
   {
-   "url": "https://en.sedaily.com/business/2026/12/02/aws-builds-own-ai-model-teams-with-rivals-as-google-closes",
-   "title": "AWS Builds Own AI Model, Teams With Rivals as Google Closes In - Seoul Economic Daily",
-   "age": "1 days ago"
-  },
-  {
-   "url": "https://coinpaper.com/39796/amazon-challenges-nvidia-s-ai-dominance-with-new-chip-and-open-weight-model",
-   "title": "Amazon Challenges Nvidia's AI Dominance With New Chip and Open-Weight Model",
+   "url": "https://appleinsider.com/articles/26/12/03/apple-google-microsoft-anthropic-all-urge-adoption-of-post-quantum-encryption",
+   "title": "Apple, Google, Microsoft, Anthropic all urge adoption of post-quantum encryption",
    "age": "0 days ago"
   },
   {
-   "url": "https://www.thestar.com.my/business/business-news/2026/12/03/sia-extendsus936mil-lifelineto-faltering-air-india",
-   "title": "SIA extends US$936mil lifeline to faltering Air India",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://www.peoplematters.in/news/business/loss-making-air-india-gets-rs-30000-cr-lifeline-from-tata-sons-singapore-airlines-53675",
-   "title": "Loss-making Air India gets Rs 30,000 cr lifeline from Tata Sons, Singapore Airlines",
-   "age": "1 days ago"
-  },
-  {
-   "url": "https://www.easterneye.biz/tata-sons-1-9bn-air-india-rescue/",
-   "title": "Air India gets £2.47bn lifeline as Singapore Airlines joins Tata rescue",
-   "age": "1 days ago"
-  },
-  {
-   "url": "https://longbridge.com/en/news/307593098",
-   "title": "CGS slashes SIA target price on it extending Air India’s…",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://asiabusinessdaily.substack.com/p/china-tech-giants-shift-chip-budgets",
-   "title": "China Tech Giants Shift Chip Budgets Home & SIA Backs Air India With $936M",
-   "age": "1 days ago"
-  },
-  {
-   "url": "https://www.connectedtoindia.com/air-india-to-get-usd-3-23-billion-financial-lifeline-from-tata-sons-singapore-airlines/",
-   "title": "Air India to get USD 3.23 billion financial lifeline from Tata Sons, Singapore Airlines - Connected to India News I Singapore l UAE l UK l USA l NRI",
-   "age": "0 days ago"
-  },
-  {
-   "url": "https://kashmirobserver.net/2026/12/01/tata-singapore-airlines-infuse-rs-30000-cr-into-air-india/",
-   "title": "Tata, Singapore Airlines Infuse Rs 30,000 Cr Into Air India - Kashmir Observer",
+   "url": "https://www.gurufocus.com/news/9232463/apple-aapl-stock-valuation-is-the-tech-giant-modestly-overvalued",
+   "title": "Apple (AAPL) Stock Valuation: Is the Tech Giant Modestly Overvalued?",
    "age": "2 days ago"
   },
   {
-   "url": "https://speaks.co.in/business/singapore-airlines-935-million-air-india-investment/",
-   "title": "Singapore Airlines Commits $935 Million to Air India as Loss-Making Carrier Seeks $3.2 Billion Lifeline",
-   "age": "1 days ago"
+   "url": "https://www.benzinga.com/markets/prediction-markets/26/12/63833337/big-tech-ai-encryption-threat",
+   "title": "Apple, Google, Microsoft Urge Encryption Overhaul Over AI Threat - Apple (NASDAQ:AAPL) - Benzinga",
+   "age": "0 days ago"
   },
   {
-   "url": "https://urgent.news/2026/12/02/sias-larger-than-expected-lifeline-to-air-india-could-weigh-on",
-   "title": "SIA’s ‘larger-than-expected’ lifeline to Air India could weigh on sentiment: DBS — urgent.news",
-   "age": "1 days ago"
+   "url": "https://www.gurufocus.com/news/9238173/buffetts-apple-aapl-bet-earns-150-billion-in-profit",
+   "title": "Buffett's Apple (AAPL) Bet Earns $150 Billion in Profit",
+   "age": "0 days ago"
   },
   {
-   "url": "https://milelion.com/2026/12/01/ocbc-360-account-boosts-interest-rates-from-december-2026/",
-   "title": "OCBC 360 Account boosts interest rates from December 2026 - The MileLion",
-   "age": "3 days ago"
+   "url": "https://www.gurufocus.com/news/9239203/oracle-orcl-nvidia-nvda-face-risk-as-openai-revenue-lags-targets",
+   "title": "Oracle (ORCL), Nvidia (NVDA) Face Risk as OpenAI Revenue Lags Targets",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000075/nvda-20260726.htm",
+   "title": "NVIDIA CORP - Form 10-Q - FY2026",
+   "age": null
+  },
+  {
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nvda-crwv-orcl-amd-avgo-061013471.html",
+   "title": "NVDA, CRWV, ORCL, AMD, AVGO Stocks Plunge After Report Says OpenAI Trails Internal Sales Target",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000036/nvda-20260512.htm",
+   "title": "NVIDIA CORP - Form DEF 14A - FY2026",
+   "age": null
+  },
+  {
+   "url": "https://qz.com/nvidia-micron-stocks-openai-70-billion-revenue-2026-100926",
+   "title": "Nvidia and Micron stocks bounce on OpenAI $70B revenue target",
+   "age": "55 days ago"
+  },
+  {
+   "url": "https://www.tipranks.com/news/why-chip-stocks-nvidia-amd-and-broadcom-are-tumbling-in-pre-market-today-and-what-to-watch-next",
+   "title": "Why Chip Stocks Nvidia, AMD, and Broadcom Are Tumbling in Pre-Market Today — and What to Watch Next - TipRanks.com",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.nacionale.com/en/articles/which-stocks-are-tied-to-openai-microsoft-oracle-coreweave-softbank-revenue-miss",
+   "title": "Which stocks are tied to OpenAI? Microsoft, Oracle, CoreWeave and the chipmakers",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://247wallst.com/investing/2026/12/04/why-nvidia-stock-is-down-today-and-broadcom-oracle-and-amd-are-falling-with-it-after-a-report-that-openais-revenue-stalled-at-50-billion/",
+   "title": "Why Nvidia Stock Is Down Today and Broadcom, Oracle and AMD Are Falling With It After a Report That OpenAI's Revenue Stalled at $50 Billion - 24/7 Wall St.",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://en.oninvest.com/article/a-wound-that-had-barely-healed-has-reopened-openai-s-sales-slump-triggered-a-sell-off-of-ai-stocks",
+   "title": "\"A wound that had barely healed has reopened\": OpenAI's sales slump triggered a sell-off of AI stocks",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://tradingeconomics.com/united-states/stock-market",
+   "title": "United States Stock Market Index - Quote - Chart - Historical Data - News",
+   "age": "832 days ago"
+  },
+  {
+   "url": "https://equityclock.com/2026/12/03/stock-market-outlook-for-december-4-2026/",
+   "title": "The market remains technically vulnerable, with banks, Bitcoin, rates and the dollar weighing on sentiment.",
+   "age": null
+  },
+  {
+   "url": "https://sg.finance.yahoo.com/news/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-jobs-090432413.html",
+   "title": "Stock market today: Dow, S&P 500, Nasdaq fall as OpenAI report revives AI fears, with jobs report on deck",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.cestriancapitalresearch.com/cestrian-daily-market-review-friday-4-december-2026/",
+   "title": "The Cestrian Daily Market Review, Friday 4 December 2026",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://stock.quant-labs.workers.dev/en/stock-market-today/2026-12-04",
+   "title": "Stock Market Today, Dec. 4, 2026: S&P 500 -0.14%, Nasdaq-100 +0.58%",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://theopenpress.in/article/us-stock-market-today-december-4-2026",
+   "title": "US Stock Market Today, December 4: Dow Jones Falls 100 Poin… — The Open Press",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.ic.com/blog/wall-street-ends-mixed-as-cybersecurity-stocks-surge-4th-december-2026-ic/",
+   "title": "Wall Street Ends Mixed as Cybersecurity Stocks Surge",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://squawknews.com/brief/livecast/2026-12-04",
+   "title": "December 4, 2026 Market LiveCast Brief - SquawkNews",
+   "age": null
+  },
+  {
+   "url": "https://nordfx.com/market-news/market-pulse-december-04-2026",
+   "title": "Market Pulse",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://wtop.com/world/2026/12/asian-shares-fall-after-us-stocks-zigzag-while-bitcoin-tumbles-past-a-2-year-low/",
+   "title": "Asian shares fall after US stocks zigzag, while bitcoin tumbles to a 2-year low",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.news4jax.com/business/2026/12/04/asian-shares-fall-after-us-stocks-zigzag-while-bitcoin-tumbles-past-a-2-year-low/",
+   "title": "Asian shares fall after US stocks zigzag, while bitcoin tumbles to a 2-year low",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://abcnews.com/Business/wireStory/asian-shares-fall-after-us-stocks-zigzag-bitcoin-138656998",
+   "title": "Asian shares fall after US stocks zigzag, while bitcoin tumbles past a 2-year low - ABC News",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.wsbtv.com/news/business/asian-shares-fall/JHNVBWLAAMZLNNKJZJKVI22AIE/",
+   "title": "Asian shares mostly decline and bitcoin falls below a 2-year low - WSB-TV Channel 2 - Atlanta",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.clickondetroit.com/business/2026/12/04/asian-shares-fall-after-us-stocks-zigzag-while-bitcoin-tumbles-past-a-2-year-low/",
+   "title": "Asian shares fall after US stocks zigzag, while bitcoin tumbles past a 2-year low",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.clickorlando.com/business/2026/12/04/asian-shares-fall-after-us-stocks-zigzag-while-bitcoin-tumbles-past-a-2-year-low/",
+   "title": "Asian shares fall after US stocks zigzag, while bitcoin tumbles past a 2-year low",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://dailyjournal.net/2026/12/04/asian-shares-fall-after-us-stocks-zigzag-while-bitcoin-tumbles-past-a-2-year-low/",
+   "title": "Asian shares fall after US stocks zigzag, while bitcoin tumbles past a 2-year low - Daily Journal",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.usnews.com/news/business/articles/2026-12-04/asian-shares-fall-after-us-stocks-zigzag-while-bitcoin-tumbles-past-a-2-year-low",
+   "title": "Asian Shares Fall After US Stocks Zigzag, While Bitcoin Tumbles to a 2-Year Low",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.greenfieldreporter.com/2026/12/04/asian-shares-fall-after-us-stocks-zigzag-while-bitcoin-tumbles-past-a-2-year-low/",
+   "title": "Asian shares fall after US stocks zigzag, while bitcoin tumbles past a 2-year low - The Daily Reporter - Greenfield Indiana",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.business-standard.com/article/reuters/asian-shares-retreat-as-commodities-ease-bitcoin-pummelled-118011700450_1.html",
+   "title": "Wednesday, December 31, 2025 | 05:08 PM ISTहिंदी में पढें",
+   "age": null
   },
   {
    "url": "https://www.kucoin.com/news/flash/ocbc-shares-rise-1-3-on-high-volume-amid-sora-gains",
@@ -272,24 +248,14 @@
    "age": "0 days ago"
   },
   {
-   "url": "https://www.bloomberg.com/news/articles/2026-11-05/ocbc-s-profit-gains-dented-by-drop-in-trading-insurance-income",
-   "title": "OCBC’s Profit Gains Dented by Drop in Trading, Insurance Income - Bloomberg",
-   "age": "27 days ago"
+   "url": "https://propertynet.sg/latest-bank-mortgage-loan-rates-across-singapore/",
+   "title": "Singapore Mortgage Rates from 1.59% p.a. (December 2026)",
+   "age": "2 days ago"
   },
   {
-   "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/gbc/pdf/investors/quarterly-results/2026/ocbc%201h26%20results%20presentation.pdf",
-   "title": "OCBC First Half 2026 Results Presentation Goh Chin Yee",
-   "age": null
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Great_Eastern_Life",
-   "title": "Great Eastern Life",
-   "age": null
-  },
-  {
-   "url": "https://gloom.sh/stocks/o39:sgx/transcripts/event-2026-11-06",
-   "title": "OCBC Bank (O39:SGX) Results Media Briefing, November 6, 2026 Transcript and Summary",
-   "age": "23 days ago"
+   "url": "https://www.ocbc.com/group/research/index",
+   "title": "Research - OCBC Bank",
+   "age": "537 days ago"
   },
   {
    "url": "https://en.wikipedia.org/wiki/Tan_Teck_Long",
@@ -302,20 +268,35 @@
    "age": null
   },
   {
-   "url": "https://en.wikipedia.org/wiki/Aozora_Bank",
-   "title": "Aozora Bank",
+   "url": "https://suitesmile.com/blog/2026/12/03/ocbc-360-account-salary-credit-promotion-dec-2026/",
+   "title": "OCBC 360 Account Offering Up To S$210 Cash For Salary Crediting",
+   "age": "1 days ago"
+  },
+  {
+   "url": "https://www.redhot.sg/stock-on-the-move-ocbc-shares-rise-on-dec-3-on-high-volume-trading-and-sora-gains-746480.html",
+   "title": "Stock on the move: OCBC shares rise on Dec 3 on high volume trading and SORA gains - Red Hot Singapore",
+   "age": null
+  },
+  {
+   "url": "https://www.homejourney.sg/blog/ocbc-home-loan-review-complete-guide-2026-homejourney-202603011601",
+   "title": "OCBC Home Loan Review 2026: Complete Guide",
+   "age": "277 days ago"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/OCBC_Indonesia",
+   "title": "OCBC Indonesia",
    "age": null
   }
  ],
  "model": "claude-sonnet-5",
  "newsModel": "claude-haiku-4-5-20251001",
  "usage": {
-  "input": 48245,
-  "output": 7048,
+  "input": 48261,
+  "output": 5633,
   "searches": 5,
   "cacheWrite": 0,
   "cacheRead": 0,
-  "costUsd": 0.1688
+  "costUsd": 0.153
  },
- "createdAt": "2026-12-04T01:01:29.803Z"
+ "createdAt": "2026-12-04T11:08:40.510Z"
 }
