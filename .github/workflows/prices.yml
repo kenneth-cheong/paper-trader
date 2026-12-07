@@ -84,6 +84,8 @@ jobs:
           node-version: 22
       - run: npm install --no-save --no-audit --no-fund @anthropic-ai/sdk@0.128.0
       - run: node --test
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: '' # the tests use fake clients; the plan is only for the job's real calls
       - id: pages
         uses: actions/configure-pages@v5
       # Passing the live prices.json lets a symbol that fails this run keep its last price.
