@@ -53,18 +53,16 @@ test('a call that searches the web goes to the API; the strategist\'s own answer
   assert.equal(res.strategies.length, 0);
 });
 
-test('if Claude Code fails the call goes to the API, unless the API spend has reached the cap', async () => {
-  const run = async () => { throw new AIError('Claude Code failed: limit reached'); };
+test('if Claude Code fails the call fails: it never falls back to the API key', async () => {
+  const run = async () => { throw new AIError('Claude Code failed: Failed to authenticate. API Error: 401 OAuth access token is invalid.'); };
   const warned = [];
   const api = apiClient(ASK_TOOL.name, query);
-  const res = await askSpec({ client: subscriptionClient({ api, env: token, run, log: { log() {}, warn: (m) => warned.push(m) } }), question: 'q', symbols });
-  assert.equal(api.calls.length, 1);
-  assert.equal(res.usage.costUsd, 0.0028);
-  assert.match(warned[0], /limit reached; this call goes through the API instead/);
-
-  const capped = apiClient(ASK_TOOL.name, query);
-  await assert.rejects(askSpec({ client: subscriptionClient({ api: capped, env: token, run, apiFallback: false, log: quiet }), question: 'q', symbols }), /reached the cap/);
-  assert.equal(capped.calls.length, 0);
+  await assert.rejects(askSpec({ client: subscriptionClient({ api, env: token, run, log: { log() {}, warn: (m) => warned.push(m) } }), question: 'q', symbols }), /OAuth access token is invalid/);
+  assert.equal(api.calls.length, 0);
+  assert.match(warned[0], /the API key wasn't used/);
+  const odd = apiClient(ASK_TOOL.name, query);
+  await assert.rejects(askSpec({ client: subscriptionClient({ api: odd, env: token, run: async () => { throw new TypeError('boom'); }, log: quiet }), question: 'q', symbols }), /Claude Code failed \(TypeError\)/);
+  assert.equal(odd.calls.length, 0);
 });
 
 test('answerFrom: the structured output, checked against the schema; errors never carry the answer', () => {

@@ -284,15 +284,14 @@ async function logArticle(r) {
   const id = ownId(url, pasted);
   if (!symbols.length) return note('reading', 'That article doesn\'t name a stock on the watchlist, so there\'s nothing to grade: it wasn\'t logged.', false);
   if (loggedLately(c.reading, id, now)) return note('reading', 'You logged that article in the last week, so it wasn\'t added again.', true);
-  if (!env.ANTHROPIC_API_KEY) return note('reading', 'ANTHROPIC_API_KEY isn\'t set, so the article couldn\'t be read.', false);
-  const apiFallback = !capReached(await readJson(spendFile), env.AI_MONTHLY_CAP_USD, now);
-  if (!apiFallback && !usesSubscription(env)) return note('reading', 'This month\'s AI spend has reached the cap, so the article can\'t be read until next month.', false);
+  if (!env.ANTHROPIC_API_KEY && !usesSubscription(env)) return note('reading', 'ANTHROPIC_API_KEY isn\'t set, so the article couldn\'t be read.', false);
+  if (capReached(await readJson(spendFile), env.AI_MONTHLY_CAP_USD, now) && !usesSubscription(env)) return note('reading', 'This month\'s AI spend has reached the cap, so the article can\'t be read until next month.', false);
   if (!Object.keys(quotes).length) return note('reading', 'There are no prices this run to grade the article from; log it again in a few minutes.', false);
   try {
     const { default: Anthropic } = await import('@anthropic-ai/sdk');
     const names = Object.fromEntries(Object.entries(quotes).map(([s, q]) => [s, q.name]));
     const item = { n: 1, source: url ? siteOf(url) : 'pasted text', symbols, text: article.text };
-    const res = await readCalls({ client: subscriptionClient({ api: new Anthropic(), env, apiFallback }), Anthropic, model: env.AI_NEWS_MODEL || TIERS.simple, items: [item], names });
+    const res = await readCalls({ client: subscriptionClient({ api: new Anthropic(), env }), Anthropic, model: env.AI_NEWS_MODEL || TIERS.simple, items: [item], names });
     await writeFile(spendFile, JSON.stringify(addSpend(await readJson(spendFile), 'reading', res.usage?.costUsd, now)));
     const picks = res.calls.map((x) => pickOf(x, quotes[x.symbol], now.getTime() / 1000)).filter(Boolean);
     if (!picks.length) return note('reading', 'That article makes no buy, sell or hold call on a watchlist stock, so there\'s nothing to grade: it wasn\'t logged.', true);
@@ -317,13 +316,12 @@ if (command.reading) await logArticle(command.reading);
 async function askQuestion(raw) {
   const text = typeof raw === 'string' ? raw.replace(/\s+/g, ' ').trim().slice(0, ASK.maxChars) : '';
   if (!text) return note('ask', 'Type a question first.', false);
-  if (!env.ANTHROPIC_API_KEY) return note('ask', 'ANTHROPIC_API_KEY isn\'t set, so the question couldn\'t be read.', false);
-  const apiFallback = !capReached(await readJson(spendFile), env.AI_MONTHLY_CAP_USD, now);
-  if (!apiFallback && !usesSubscription(env)) return note('ask', 'This month\'s AI spend has reached the cap, so the question can\'t be read until next month.', false);
+  if (!env.ANTHROPIC_API_KEY && !usesSubscription(env)) return note('ask', 'ANTHROPIC_API_KEY isn\'t set, so the question couldn\'t be read.', false);
+  if (capReached(await readJson(spendFile), env.AI_MONTHLY_CAP_USD, now) && !usesSubscription(env)) return note('ask', 'This month\'s AI spend has reached the cap, so the question can\'t be read until next month.', false);
   try {
     const { default: Anthropic } = await import('@anthropic-ai/sdk');
     const symbols = JSON.parse(await readFile(new URL('../symbols.json', import.meta.url), 'utf8'));
-    const res = await askSpec({ client: subscriptionClient({ api: new Anthropic(), env, apiFallback }), Anthropic, model: env.AI_NEWS_MODEL || TIERS.simple, question: text, symbols });
+    const res = await askSpec({ client: subscriptionClient({ api: new Anthropic(), env }), Anthropic, model: env.AI_NEWS_MODEL || TIERS.simple, question: text, symbols });
     await writeFile(spendFile, JSON.stringify(addSpend(await readJson(spendFile), 'ask', res.usage?.costUsd, now)));
     const q = questionFrom(text, res.input, symbols, now);
     c.questions = addQuestion(c.questions, q);

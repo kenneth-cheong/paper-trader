@@ -11,8 +11,8 @@
 // `claude -p` in an empty folder with only its own system prompt, no tools, no settings, no MCP servers,
 // and the tool's schema as the answer's schema; the answer is checked against that schema here. It costs
 // the API nothing, so its usage is zero and the spend ledger adds nothing. If Claude Code fails (the
-// plan's limits, a login that expired, an answer that doesn't fit), the call goes to the API instead,
-// unless `apiFallback` is off (this month's API spend has reached the cap). Nothing from the prompt or
+// plan's limits, a token that's wrong or expired, an answer that doesn't fit), the call fails with that
+// error: it never falls back to the API key (the owner's choice, 7 Dec 2026). Nothing from the prompt or
 // the answer is printed: an error says only what went wrong.
 import { spawn } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
@@ -77,13 +77,8 @@ export async function runClaude({ model, system, prompt, schema, env = process.e
 }
 
 // The API client, or with the plan's token set, one that answers through Claude Code (see the top).
-export function subscriptionClient({ api, env = process.env, apiFallback = true, run = runClaude, log = console }) {
+export function subscriptionClient({ api, env = process.env, run = runClaude, log = console }) {
   if (!usesSubscription(env)) return api;
-  const viaApi = (request, why) => {
-    if (!apiFallback) throw new AIError(`${why}; this month's API spend has reached the cap, so the API wasn't used`);
-    log.warn(`! ${why}; this call goes through the API instead.`);
-    return api.beta.messages.stream(request).finalMessage();
-  };
   const finalMessage = async (request) => {
     const tools = request.tools ?? [];
     const tool = tools.find((t) => t.name !== 'web_search' && t.input_schema);
@@ -92,7 +87,9 @@ export function subscriptionClient({ api, env = process.env, apiFallback = true,
     try {
       input = await run({ model: request.model, system: request.system, prompt: textOf(request.messages[0].content), schema: tool.input_schema, env });
     } catch (err) {
-      return viaApi(request, err instanceof AIError ? err.message : `Claude Code failed (${err?.name ?? 'error'})`);
+      const why = err instanceof AIError ? err.message : `Claude Code failed (${err?.name ?? 'error'})`;
+      log.warn(`! ${why}; the API key wasn't used.`);
+      throw new AIError(why);
     }
     log.log(`Claude Code (the Claude plan, no API cost): ${tool.name} on ${request.model}.`);
     return {
