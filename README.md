@@ -199,6 +199,7 @@ Each fund keeps a **playbook** of lessons from its own results, shown on its pag
 - A fund **skips a decision** when nothing has changed since its last one: no new news or picks, no fills, its stocks within 2.5% and the index within 1%. It skips at most twice in a row. You can turn this off per fund.
 - Funds in the same market deciding in the same run on the same model **share a cached copy** of the market data (news, picks and price statistics, most of the prompt). The extra funds pay a tenth of the normal price for it.
 - Costs shown count cached input at its real, cheaper rate.
+- **On the Claude plan instead of the API key:** with the `CLAUDE_CODE_OAUTH_TOKEN` secret set (made by running `claude setup-token` on a computer signed in to the plan, then `gh secret set CLAUDE_CODE_OAUTH_TOKEN`), the calls whose answers never reach the funds or the picks run through Claude Code on the plan, at no API cost: the reading guide, your reading, Ask the data and the strategist's answer (`scripts/claude-code.mjs`). They keep running after the monthly cap is reached. A call that searches the web still uses the API, and if Claude Code fails (the plan's limits, an expired token) the call uses the API, unless the cap has been reached. The funds' decisions, the picks, the news digest, the weekly reviews and the article look-ups stay on the API until the frozen test ends.
 
 ### Results calendar and analysts
 

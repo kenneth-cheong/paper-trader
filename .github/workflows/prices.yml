@@ -58,6 +58,9 @@ jobs:
       cancel-in-progress: false
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      # the owner's Claude plan (`claude setup-token`): the reading guide, your reading, Ask the data and the
+      # strategist's answer run on it through Claude Code instead of the API key (scripts/claude-code.mjs)
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }} # opt-in: for a fund whose AI model is DeepSeek (README → DeepSeek)
       NEWS_DIGEST_MODEL: ${{ vars.NEWS_DIGEST_MODEL }} # opt-in: deepseek-flash for a news digest from the feeds' headlines (README → DeepSeek)
       AI_MODEL: ${{ vars.AI_MODEL }}           # decisions; default claude-sonnet-5

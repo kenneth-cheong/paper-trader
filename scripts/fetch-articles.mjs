@@ -38,6 +38,7 @@ import {
 import { marketEvents, mergeEvents, classifyMoves, movesToSearch, searchFailed, MOVE_NEWS } from '../memory.js';
 import { explainMove, readCalls, TIERS } from '../ai.js';
 import { addSpend, capReached, monthSpend } from '../spend.js';
+import { subscriptionClient, usesSubscription } from './claude-code.mjs';
 import { readingDue, toRead, readingItems, feedSummaries, recordCalls, readRank, READING } from '../reading.js';
 
 const ROOT = new URL('..', import.meta.url);
@@ -194,7 +195,7 @@ if (mode === 'calls') {
   else if (!chosen.length) console.log('Reading guide: no new headlines naming a watchlist stock to read.');
   else if (!Object.keys(quotes).length) console.log('Reading guide: no prices this run to date the calls by; it reads after the next fetch.');
   else if (!env.ANTHROPIC_API_KEY) console.log('Reading guide: ANTHROPIC_API_KEY is not set, so the headlines aren\'t read.');
-  else if (capReached(await readJson(spendFile), env.AI_MONTHLY_CAP_USD, now)) console.log(`Reading guide: this month's AI spend (about US$${monthSpend(await readJson(spendFile), now).toFixed(2)}) reached the cap; nothing read.`);
+  else if (capReached(await readJson(spendFile), env.AI_MONTHLY_CAP_USD, now) && !usesSubscription(env)) console.log(`Reading guide: this month's AI spend (about US$${monthSpend(await readJson(spendFile), now).toFixed(2)}) reached the cap; nothing read.`);
   else {
     // the start of each summary, from this run's downloads only (never stored)
     const plan = (await readJson(join(raw, 'plan.json'))) ?? [];
@@ -204,7 +205,8 @@ if (mode === 'calls') {
     try {
       const { default: Anthropic } = await import('@anthropic-ai/sdk');
       const names = Object.fromEntries((await watchlist()).map((s) => [s.symbol, s.name]));
-      const r = await readCalls({ client: new Anthropic(), Anthropic, model: env.AI_NEWS_MODEL || TIERS.simple, items, names });
+      const apiFallback = !capReached(await readJson(spendFile), env.AI_MONTHLY_CAP_USD, now);
+      const r = await readCalls({ client: subscriptionClient({ api: new Anthropic(), env, apiFallback }), Anthropic, model: env.AI_NEWS_MODEL || TIERS.simple, items, names });
       await writeFile(spendFile, JSON.stringify(addSpend(await readJson(spendFile), 'reading', r.usage?.costUsd, now)));
       const { record: next, kept, dropped } = recordCalls(record, items, r.calls, quotes, now);
       await writeFile(recordFile, JSON.stringify(next));
