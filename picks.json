@@ -1,0 +1,295 @@
+{
+ "market_summary": "Risk sentiment is shaky today: the collapse of Tesla-SpaceX merger talks hit TSLA hard in premarket, Nvidia led the inaugural 23-hour overnight US trading session amid wide spreads, and Singapore bank stocks (OCBC, DBS, UOB) sold off 1.5-3% on fears that rising deposit costs will squeeze net interest margins. Big tech is broadly under pressure (MSFT -3.7% today, -19% over a month; GOOGL -2.2%), while SPY/QQQ are both down on the day and have negative 1-3m momentum. SGX itself faces a negative structural narrative as Nasdaq's extended hours create new competition for local trading volume. Overall tone is risk-off with company-specific catalysts (TSLA deal break, SG bank margin worries) driving the sharpest single-day moves.",
+ "picks": [
+  {
+   "symbol": "TSLA",
+   "stance": "short",
+   "conviction": "high",
+   "horizon": "days",
+   "thesis": "The Tesla-SpaceX merger speculation had been a tailwind supporting TSLA's recent outperformance (TSLA is +16% 3m vs SPY -5.5%, trading above both 50d and 200d moving averages). With talks now confirmed dead and the stock already down ~3.3% intraday with premarket reports of a 9.4% drop, the speculative premium should unwind further over the next few sessions as momentum traders exit.",
+   "news": "Tesla and SpaceX ended merger talks after failing to agree on valuation; TSLA fell 9.4% premarket while SpaceX rose 3.3% (Dec 7, 2026).",
+   "risks": "Elon Musk or Tesla could announce alternative strategic news (buybacks, new product, FSD milestone) that offsets the deal-break disappointment; high beta (1.75) means violent short squeezes are possible.",
+   "source_urls": [
+    "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html"
+   ],
+   "priceAtPick": 410.65
+  },
+  {
+   "symbol": "O39.SI",
+   "stance": "short",
+   "conviction": "medium",
+   "horizon": "weeks",
+   "thesis": "OCBC fell nearly 3% today, the worst among the three SG banks, as a deposit-rate war compresses net interest margins just as the stock was already down 18.3% from its 52w high and trading 8.4% below its 50-day average. With rel_volume slightly elevated (1.04x) suggesting real selling pressure rather than noise, and the margin-squeeze narrative likely to persist into the next earnings cycle, further downside into year-end looks plausible before any bargain-hunting kicks in.",
+   "news": "OCBC shares slumped ~3% on Dec 7, 2026, dragged by bank sector weakness; DBS and UOB also fell as rising deposit costs and competition for funding weigh on margins.",
+   "risks": "SG banks still carry strong buy ratings (8 buy/6 hold/3 sell) and a 14.4% implied upside to consensus target; a stabilization in funding costs or a rate-cut narrative could quickly reverse sentiment.",
+   "source_urls": [
+    "https://www.straitstimes.com/business/ocbc-shares-slump-about-3-as-bank-stocks-face-renewed-selling-pressure"
+   ],
+   "priceAtPick": 26.37
+  },
+  {
+   "symbol": "S68.SI",
+   "stance": "short",
+   "conviction": "low",
+   "horizon": "months",
+   "thesis": "SGX now faces a structural competitive threat as Nasdaq's new 23-hour trading session overlaps with Singapore market hours, potentially diverting local trading volume and revenue to US venues over time. The stock is already down 19.6% from its 52-week high and underperforming over 3 months (-18.2%), and this is a multi-month structural overhang rather than a one-day event, so the short thesis plays out slowly.",
+   "news": "SGX faces new competition from Nasdaq during local trading hours following the launch of extended 23-hour US trading on Dec 6, 2026 (reported Dec 7).",
+   "risks": "SGX could respond with its own extended-hours or product initiatives; derivatives and commodities franchises may be relatively insulated from equity-trading competition; analyst base is still mixed-to-positive (6 buy/10 hold/1 sell) with 14.8% upside to target.",
+   "source_urls": [
+    "https://www.straitstimes.com/business/sgx-faces-new-competition-from-nasdaq-during-local-trading-hours-how-should-it-respond"
+   ],
+   "priceAtPick": 20.55
+  },
+  {
+   "symbol": "NVDA",
+   "stance": "long",
+   "conviction": "low",
+   "horizon": "months",
+   "thesis": "NVDA has been crushed (-30.6% 1m, -39.7% 3m, -42% from 52w high) yet analyst consensus still implies ~72% upside and the stock led trading volume in the new overnight session, suggesting continued heavy investor engagement rather than abandonment. This is a speculative, high-risk contrarian/value bounce play on a stock that may be oversold, not a call that the selloff is over.",
+   "news": "Nvidia led trading activity in the first 90 minutes of the new 23-hour overnight session with ~$464M in transactions (Dec 6-7, 2026), though bid-ask spreads were reported four times wider overnight, reflecting a volatile, thinly-tested new trading venue.",
+   "risks": "The stock fell another 7.8% today, showing momentum is still firmly negative; extremely high volatility (51% annualized) and beta (1.93) mean this could easily fall further before any bounce, and there is no concrete positive catalyst yet, only elevated trading activity.",
+   "source_urls": [
+    "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-bid-ask-spread-is-four-times-wider-in-overnight-session"
+   ],
+   "priceAtPick": 138.81
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://stockanalysis.com/news/tesla-spacex-end-merger-talks-valuation/",
+   "title": "Tesla and SpaceX end merger talks over valuation, sending Tesla down 9% premarket",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.coindesk.com/markets/2026/12/07/tesla-ends-spacex-merger-talks-after-failing-to-agree-on-valuation-hyperliquid-tsla-perp-drops-9",
+   "title": "Tesla ends SpaceX merger talks; Hyperliquid TSLA perp falls 9%",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://thenextweb.com/news/tesla-spacex-merger-talks-end-valuation",
+   "title": "Tesla and SpaceX end merger talks after failing to agree on valuation",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.nbcnews.com/business/corporations/tesla-spacex-end-merger-talks-largest-deal-time-rcna613248",
+   "title": "Tesla and SpaceX end talks over merger that would’ve resulted in largest deal ever",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.koreatimes.co.kr/world/20261207/tesla-spacex-call-off-merger-talks-after-valuation-deadlock",
+   "title": "Tesla, SpaceX call off merger talks after valuation deadlock - The Korea Times",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.huffpost.com/entry/tesla-spacex-merger-talks-end_n_6b16a313e4b011ad73a46a74",
+   "title": "Tesla, SpaceX Call Off Merger Talks Over Valuation Deadlock",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://euronews.com/2026/01/30/musk-weighs-tech-mega-merger-across-spacex-tesla-and-xai-reports-say",
+   "title": "Newsletter Newsletters Events Events Podcasts Videos Africanews",
+   "age": null
+  },
+  {
+   "url": "https://euronews.com/business/2026/02/04/spacex-hits-106tn-after-xai-merger-as-musk-consolidates-empire",
+   "title": "Newsletter Newsletters Events Events Podcasts Videos Africanews",
+   "age": null
+  },
+  {
+   "url": "https://finviz.com/news/292999/elon-musks-cryptic-post-from-last-year-resurfaces-amid-spacex-tesla-merger-talks",
+   "title": "Elon Musk's Cryptic Post From Last Year Resurfaces Amid SpaceX-Tesla Merger Talks",
+   "age": null
+  },
+  {
+   "url": "https://www.cnbc.com/2026/12/07/blue-origin-funding-round-valuation.html",
+   "title": "Bezos' Blue Origin valued at roughly $140 billion after closing first outside funding round",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://aiweekly.co/alerts/blue-origin-raises-10b-at-140b-in-first-outside-round",
+   "title": "Blue Origin Raises $10B+ at $140B in First Outside Round",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://stockanalysis.com/news/blue-origin-raises-10b-first-outside-round/",
+   "title": "Bezos's Blue Origin raises over $10B in first outside funding round; valuation tops $140B",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://morningbeat.net/article/finance/4699899/bezos-blue-origin-valued-at-roughly-140-billion-after-closing-first-outside-funding-round",
+   "title": "Blue Origin reaches $140 billion valuation after $10B funding — Morningbeat",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://piqmarkets.com/story/blue-origin-raises-over-10-billion-at-140-billion-valuation",
+   "title": "Blue Origin raises over $10 billion at $140 billion valuation",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.techbuzz.ai/articles/blue-origin-hits-140b-valuation-in-first-outside-funding",
+   "title": "Blue Origin Hits $140B Valuation in First Outside Funding",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://businessupturn.com/usa/business/jeff-bezos-blue-origin-raises-over-10-billion-in-first-external-funding-round-at-140-billion-valuation/",
+   "title": "Jeff Bezos' Blue Origin raises over $10 billion in first external funding round at $140 billion valuation · Business Upturn",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://jqjo.com/2026-12-07/us/business/en/Blue-Origin-Valued-at-140-Billion/1347592",
+   "title": "Blue Origin Valued at $140 Billion",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.cbinsights.com/company/blue-origin/financials",
+   "title": "Total Raised",
+   "age": null
+  },
+  {
+   "url": "https://www.gurufocus.com/news/9241550/us-exchanges-move-to-235-trading-with-overnight-sessions-for-asian-investors",
+   "title": "US Exchanges Move to 23/5 Trading With Overnight Sessions for Asian Investors",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-bid-ask-spread-is-four-times-wider-in-overnight-session",
+   "title": "Nvidia Bid-Ask Spread Is Four Times Wider in Overnight Session - Bloomberg",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://news.sbs.co.kr/english/article.do?news_id=N1008881382",
+   "title": "US Stock Market Night Trading Launches... Heavy Inflows into Tech Stocks Like Nvidia",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.cnbc.com/2026/12/07/tech-trade-volatility-nvidia-falls-bitcoin-bounces-after-nearing-three-year-low.html",
+   "title": "Tech trade volatility: Nvidia falls, bitcoin bounces after nearing three-year low",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.ibtimes.co.uk/wall-street-23-hour-stock-trading-global-investors-1837118",
+   "title": "Wall Street Breaks 100-Year Daytime Trading Era by Offering Investors 23-Hour Access to US Markets",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://piqmarkets.com/story/us-exchanges-begin-first-23-hour-session-on-monday",
+   "title": "US exchanges begin first 23-hour session on Monday",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://thecompanychronicle.com/story/before-the-bell-december-7-2026",
+   "title": "Before the bell: Nvidia slides 4% as 23-hour trading begins; Modexus soars 52% on Samsung report",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://ancstockinvestments.com/blog/2026/12/07/23-hour-trading-us-stocks/",
+   "title": "23-Hour Trading Begins: What It Means for Traders",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://stockmarketwatch.com/stock/NVDA/afterhours",
+   "title": "NVDA After Hours: Nvidia Stock Price, Chart & News",
+   "age": "2 days ago"
+  },
+  {
+   "url": "https://www.kucoin.com/news/flash/ocbc-shares-drop-over-3-amid-bank-sector-selling-pressure",
+   "title": "OCBC Shares Drop Over 3% Amid Bank Sector Selling Pressure",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://longbridge.com/en/news/307921207",
+   "title": "OCBC shares slump more than 3% on renewed bank stocks selling pressure",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.beloud.com/news/151155198",
+   "title": "OCBC shares slump more than 3% on renewed bank stocks selling pressure, Singapore Beloud",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://thelibraryestate.com/singapore-markets-midday-banks-deepen-losses-as-regional-ai-selling-weighs-dec-7-2026/",
+   "title": "Singapore Markets — Midday: Banks deepen losses as regional AI selling weighs (Dec 7, 2026) - The Library",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://thelibraryestate.com/singapore-markets-closing-report-bank-losses-and-regional-technology-caution-weighed-on-shares-dec-7-2026/",
+   "title": "Singapore Markets — Closing Report: Bank losses and regional technology caution weighed on shares (Dec 7, 2026) - The Library",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://thelibraryestate.com/singapore-markets-mid-afternoon-update-bank-weakness-deepened-the-benchmark-decline-dec-7-2026/",
+   "title": "Singapore Markets — Mid-Afternoon Update: Bank weakness deepened the benchmark decline (Dec 7, 2026) - The Library",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://sg.headtopics.com/news/ocbc-shares-slump-about-3-as-bank-stocks-face-renewed-90522703",
+   "title": "OCBC shares slump about 3% as bank stocks face renewed selling pressure",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://investing.com/news/stock-market-news/dbs-q1-profit-falls-10-in-weak-markets-revenue-slips-3-2813531",
+   "title": "50% Off! Beat the market in 2025 with InvestingProCLAIM SALE",
+   "age": null
+  },
+  {
+   "url": "https://fortune.com/asia/2024/12/22/singapore-straits-times-index-best-performing-southeast-asia-malaysia/",
+   "title": "singapore straits times index best performing southeast asia malaysia",
+   "age": null
+  },
+  {
+   "url": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2024/3/singapore-banks-earnings-momentum-to-lose-steam-on-funding-costs-rate-cuts-80863926",
+   "title": "20 Mar, 2024",
+   "age": null
+  },
+  {
+   "url": "https://www.forex.com/en-sg/stock-trading/shares-market-hours/",
+   "title": "Shares Market Hours",
+   "age": null
+  },
+  {
+   "url": "https://www.scmp.com/business/markets/article/3377023/nyse-and-nasdaq-kick-asian-time-zone-trading-adding-pressure-hong-kong",
+   "title": "NYSE and Nasdaq kick off Asian time-zone trading, adding pressure on Hong Kong",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://longbridge.com/en/academy/fund/blog/global-market-hours-trading-us-sg-hk-from-singapore-100832",
+   "title": "Global Market Hours: Trading US, SG & HK from Singapore",
+   "age": "105 days ago"
+  },
+  {
+   "url": "https://www.maybank.com/investment-banking/sg/help_centre/trading_hours.page",
+   "title": "Maybank - Market Exchange Trading Hours",
+   "age": null
+  },
+  {
+   "url": "https://www.rte.ie/news/business/2026/1207/1601914-23-hour-trade/",
+   "title": "Wall Street never sleeps: US stocks begin 23-hour trading",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://markethours.io/market/sgx",
+   "title": "Singapore Exchange (SGX) Hours - MarketHours.io",
+   "age": null
+  },
+  {
+   "url": "https://sg.headtopics.com/news/nasdaq-extends-trading-hours-opportunities-and-risks-for-90524697",
+   "title": "Nasdaq Extends Trading Hours: Opportunities and Risks for Singapore Investors",
+   "age": "0 days ago"
+  },
+  {
+   "url": "https://www.benzinga.com/money/how-to-trade-us-stocks-in-singapore/",
+   "title": "how to trade us stocks in singapore",
+   "age": null
+  }
+ ],
+ "model": "claude-sonnet-5",
+ "newsModel": "claude-haiku-4-5-20251001",
+ "usage": {
+  "input": 48324,
+  "output": 4970,
+  "searches": 5,
+  "cacheWrite": 0,
+  "cacheRead": 0,
+  "costUsd": 0.1481
+ },
+ "createdAt": "2026-12-07T13:01:06.234Z"
+}
