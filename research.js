@@ -271,7 +271,7 @@ export function dateOf(text, now) {
 }
 const words = (s) => String(s ?? '').trim().split(/\s+/).filter(Boolean);
 const clip = (s, n = RESEARCH.quoteWords) => words(s).slice(0, n).join(' ');
-const firmKey = (f) => String(f ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\b(securities|research|capital|group|bank|investment|asia|singapore|equities|inc|ltd|plc|the|and|co)\b/g, '').replace(/\s+/g, ' ').trim();
+const firmKey = (f) => String(f ?? '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').replace(/\b(securities|research|capital|group|bank|investment|investments|asia|singapore|equity|equities|markets|global|inc|ltd|limited|llc|plc|the|and|co)\b/g, '').replace(/\s+/g, ' ').trim();
 
 // The target prices worth keeping: on a trusted site, dated in the last year, the quote stating the
 // number, one per firm (its latest). Flags a target outside Yahoo's analysts' range or far from their average.
@@ -305,6 +305,48 @@ export function checkTargets(rows, { sites, consensus = null, price = null, now 
     else dropped.push({ firm: k.firm, why: 'an older target from the same firm' });
   }
   return { kept: [...byFirm.values()], dropped };
+}
+
+// What a run found, merged with what earlier runs found, so a run that finds less (a site blocked that
+// day, a look-up cut short) doesn't wipe the rest: per key the newer row by its date (this run's on a
+// tie), and an earlier row past `maxAgeDays` left out. A row from an earlier run keeps its `foundAt` and
+// its source check. Newest first.
+export function mergeFound(prev, fresh, keyOf, { now = new Date(), maxAgeDays = Infinity, foundAt = null } = {}) {
+  const today = now.toISOString().slice(0, 10);
+  const out = new Map();
+  for (const r of fresh ?? []) out.set(keyOf(r), { ...r, foundAt: today });
+  for (const r of prev ?? []) {
+    const k = keyOf(r), cur = out.get(k);
+    if (cur && String(cur.date ?? '') >= String(r.date ?? '')) continue;
+    const t = r.date ? Date.parse(r.date) : NaN;
+    if (Number.isFinite(t) && now - t > maxAgeDays * dayMs) continue;
+    out.set(k, { ...r, foundAt: r.foundAt ?? foundAt ?? null });
+  }
+  return [...out.values()].sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? '')));
+}
+export const targetKey = (r) => firmKey(r.firm) || String(r.firm ?? '');
+export const figureKey = (r) => `${r.symbol}|${r.metric}`;
+export const measureKey = (r) => r.measure;
+
+// The merged targets and figures for a stock: targets against today's price; only the figures this
+// stock's set-up still asks for (its kind's figures, for it and its sector peers).
+export function mergeStock(item, entry, found, { now = new Date() } = {}) {
+  const foundAt = entry.researchedAt ? String(entry.researchedAt).slice(0, 10) : null;
+  const targets = mergeFound(entry.targets, found.targets, targetKey, { now, maxAgeDays: RESEARCH.maxTargetAgeDays, foundAt })
+    .map((t) => ({ ...t, upside: entry.price ? t.target / entry.price - 1 : t.upside ?? null }));
+  const who = new Set([item.symbol, ...sectorPeersOf(item)]), metrics = new Set(sectorMetricsFor(item.kind).map((m) => m.key));
+  const prevFigures = (entry.figures ?? []).filter((f) => who.has(f.symbol) && metrics.has(f.metric));
+  const figures = mergeFound(prevFigures, found.figures, figureKey, { now, maxAgeDays: RESEARCH.maxFigureAgeDays, foundAt });
+  return { targets, figures };
+}
+
+// The same for an index: its strategists' targets against today's level, and its valuation figures.
+export function mergeIndex(entry, found, { now = new Date() } = {}) {
+  const foundAt = entry.researchedAt ? String(entry.researchedAt).slice(0, 10) : null;
+  const targets = mergeFound(entry.targets, found.targets, targetKey, { now, maxAgeDays: RESEARCH.maxTargetAgeDays, foundAt })
+    .map((t) => ({ ...t, upside: entry.level ? t.target / entry.level - 1 : t.upside ?? null }));
+  const valuation = mergeFound(entry.valuation, found.valuation, measureKey, { now, maxAgeDays: RESEARCH.maxFigureAgeDays, foundAt });
+  return { targets, valuation };
 }
 
 // Sector figures worth keeping (bank, REIT, airline): a known figure, for the stock or a named peer, from

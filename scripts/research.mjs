@@ -14,7 +14,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import {
-  selectTargets, yahooSymbols, fundamentalsOf, seriesFrom, historyOf, standingOf, HISTORY_TYPES, stockRequest, indexRequest,
+  mergeStock, mergeIndex, selectTargets, yahooSymbols, fundamentalsOf, seriesFrom, historyOf, standingOf, HISTORY_TYPES, stockRequest, indexRequest,
   checkTargets, checkFigures, checkIndex, sectorRows, summaryOf, sitesFor, RESEARCH_SYSTEM,
 } from '../research.js';
 import { runClaude, usesSubscription } from './claude-code.mjs';
@@ -136,11 +136,12 @@ if (mode === 'gather') {
         const answer = await runClaude({ model, system: RESEARCH_SYSTEM, prompt: req.prompt, schema: req.schema, web: { sites: req.sites, maxTurns: req.maxTurns }, env, timeoutMs });
         const t = checkTargets(answer.targets, { sites: req.sites, consensus: entry.consensus, price: entry.price, now });
         const f = checkFigures(answer.figures ?? [], { item, sites: req.sites, now });
+        const m = mergeStock(item, entry, { targets: t.kept, figures: f.kept }, { now });
         Object.assign(entry, {
-          targets: t.kept, figures: f.kept, dropped: [...t.dropped, ...f.dropped].slice(0, 40), notes: String(answer.notes ?? '').slice(0, 300),
+          targets: m.targets, figures: m.figures, dropped: [...t.dropped, ...f.dropped].slice(0, 40), notes: String(answer.notes ?? '').slice(0, 300),
           researchedAt: new Date().toISOString(), researchError: null, model,
         });
-        console.log(`Research ${item.symbol}: ${t.kept.length} target(s) and ${f.kept.length} figure(s) kept, ${t.dropped.length + f.dropped.length} dropped.`);
+        console.log(`Research ${item.symbol}: ${t.kept.length} target(s) and ${f.kept.length} figure(s) found, ${t.dropped.length + f.dropped.length} dropped; ${m.targets.length} target(s) and ${m.figures.length} figure(s) with earlier runs'.`);
       } catch (err) {
         failed(entry, err);
         console.warn(`! Research ${item.symbol}: ${entry.researchError}`);
@@ -153,11 +154,12 @@ if (mode === 'gather') {
       try {
         const answer = await runClaude({ model, system: RESEARCH_SYSTEM, prompt: req.prompt, schema: req.schema, web: { sites: req.sites, maxTurns: req.maxTurns }, env, timeoutMs });
         const r = checkIndex(answer, { index, sites: req.sites, level: entry.level, now });
+        const m = mergeIndex(entry, { targets: r.targets, valuation: r.valuation }, { now });
         Object.assign(entry, {
-          targets: r.targets, valuation: r.valuation, dropped: r.dropped.slice(0, 40), notes: String(answer.notes ?? '').slice(0, 300),
+          targets: m.targets, valuation: m.valuation, dropped: r.dropped.slice(0, 40), notes: String(answer.notes ?? '').slice(0, 300),
           researchedAt: new Date().toISOString(), researchError: null, model,
         });
-        console.log(`Research ${index.id}: ${r.targets.length} target(s) and ${r.valuation.length} valuation figure(s) kept, ${r.dropped.length} dropped.`);
+        console.log(`Research ${index.id}: ${r.targets.length} target(s) and ${r.valuation.length} valuation figure(s) found, ${r.dropped.length} dropped; ${m.targets.length} and ${m.valuation.length} with earlier runs'.`);
       } catch (err) {
         failed(entry, err);
         console.warn(`! Research ${index.id}: ${entry.researchError}`);

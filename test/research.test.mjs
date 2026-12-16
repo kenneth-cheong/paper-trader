@@ -367,3 +367,30 @@ test('the research view draws its charts through the slot it is given, each titl
   assert.ok(html.includes('Sources and checks (2)'));
   assert.ok(researchHtml(state).includes('<figure class="chart-card">')); // the default slot: frame only
 });
+
+test('a run that finds less keeps what earlier runs found: per firm the newer target, nothing past a year', async () => {
+  const { mergeStock, mergeIndex } = await import('../research.js');
+  const now = new Date('2026-12-16T08:00:00Z');
+  const item = { symbol: 'D05.SI', kind: 'bank', peers: ['O39.SI', '0005.HK'], sectorPeers: ['O39.SI'] };
+  const row = (firm, target, date, check = 'found') => ({ firm, target, date, url: `https://x.com/${firm}`, quote: String(target), check, flags: [] });
+  const entry = {
+    price: 60, researchedAt: '2026-12-16T03:00:00Z',
+    targets: [row('Phillip Securities (POEMS)', 76, '2026-11-14'), row('RHB', 75.7, '2026-07-14'), row('Citi', 63.6, '2025-11-01')],
+    figures: [{ symbol: 'D05.SI', metric: 'nim', value: 0.019, date: '2026-11-07' }, { symbol: '0005.HK', metric: 'nim', value: 0.016, date: '2026-10-01' },
+      { symbol: 'O39.SI', metric: 'nim', value: 0.02, date: '2026-08-01' }],
+  };
+  const fresh = { targets: [row('Phillip Securities', 80, '2026-12-10', undefined), row('RHB', 70, '2026-05-01', undefined)],
+    figures: [{ symbol: 'O39.SI', metric: 'nim', value: 0.021, date: '2026-11-08' }] };
+  const m = mergeStock(item, entry, fresh, { now });
+  assert.deepEqual(m.targets.map((t) => [t.firm, t.target]), [['Phillip Securities', 80], ['RHB', 75.7]]); // newer wins either way; Citi is past a year
+  assert.equal(m.targets[0].foundAt, '2026-12-16');
+  assert.equal(mergeStock(item, { targets: [row('Macquarie', 7, '2026-11-25')] }, { targets: [row('Macquarie Equity Research', 7, '2026-11-25')], figures: [] }, { now }).targets.length, 1);
+  assert.equal(m.targets[1].foundAt, '2026-12-16'); // carried from the earlier run, keeping its check
+  assert.equal(m.targets[1].check, 'found');
+  assert.ok(Math.abs(m.targets[1].upside - (75.7 / 60 - 1)) < 1e-9); // against today's price
+  assert.deepEqual(m.figures.map((f) => [f.symbol, f.value]), [['O39.SI', 0.021], ['D05.SI', 0.019]]); // HSBC is no longer a sector peer
+  const ix = mergeIndex({ level: 4744, targets: [row('UOB Kay Hian', 6682, '2026-08-25')], valuation: [{ measure: 'pe_trailing', value: 14.7, date: '2026-02-24' }] },
+    { targets: [row('DBS Group Research', 5550, '2026-12-15')], valuation: [] }, { now });
+  assert.deepEqual(ix.targets.map((t) => t.firm), ['DBS Group Research', 'UOB Kay Hian']);
+  assert.equal(ix.valuation.length, 1);
+});
