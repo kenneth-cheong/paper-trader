@@ -40,31 +40,23 @@
     </div>
   </header>
   <nav class="tabs" role="tablist" id="tabs">
-    <a role="tab" href="#portfolio">Portfolio</a>
-    <a role="tab" href="#markets">Markets</a>
-    <a role="tab" href="#ideas">Ideas</a>
-    <a role="tab" href="#auto">Rule-based</a>
-    <a role="tab" href="#strategist">AI strategist</a>
-    <a role="tab" href="#fund">AI fund</a>
-    <a role="tab" href="#research">Research</a>
+    <!-- the four areas (app.js AREAS); each area's own pages are linked under its title (#area-head) -->
+    <a role="tab" href="#portfolio" data-area="portfolio">Portfolio</a>
+    <a role="tab" href="#markets" data-area="stocks">Stocks</a>
+    <a role="tab" href="#ideas" data-area="ideas">Ideas</a>
+    <a role="tab" href="#auto" data-area="automate">Automate</a>
   </nav>
 
   <div id="banner" class="banner" hidden></div>
   <div id="notices" class="notices" aria-live="polite"></div>
 
   <main>
+    <!-- the area's title and links to its pages (app.js renderAreaHead); none for Stocks -->
+    <section class="panel page-head" id="area-head" hidden></section>
+
     <!-- Portfolio: your own money. Overview (value, the money over time, the largest holdings), Holdings,
          Activity (realized profit, trades, dividends and conversions). #portfolio, #portfolio/holdings, #portfolio/activity. -->
     <div class="view" data-view="portfolio">
-      <section class="panel page-head">
-        <h2>Portfolio</h2>
-        <p class="muted small">Your own money: what it's worth, what you hold, and every trade.</p>
-        <nav class="page-tabs" id="portfolio-tabs" aria-label="Portfolio">
-          <a href="#portfolio" data-sub="overview">Overview</a>
-          <a href="#portfolio/holdings" data-sub="holdings">Holdings</a>
-          <a href="#portfolio/activity" data-sub="activity">Activity</a>
-        </nav>
-      </section>
       <div class="sub" data-sub="overview">
         <section class="cards" id="cards" aria-label="Profit and loss"></section>
         <section class="panel">
@@ -102,31 +94,37 @@
       </div>
     </div>
 
-    <!-- Ideas: what's worth a look. The AI picks with their record, and the reading guide. -->
+    <!-- Ideas: what's worth a look. The AI picks with their record (#ideas), the reading guide (#ideas/reading);
+         its Research page is the research view below. -->
     <div class="view" data-view="ideas">
-      <section class="panel">
-        <div class="panel-head">
-          <h2>AI picks: what to long and short</h2>
-          <div class="row">
-            <span class="muted small" id="picks-meta"></span>
-            <button id="picks-refresh" class="ghost small-btn">Refresh now</button>
+      <div class="sub" data-sub="picks">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>AI picks: what to long and short</h2>
+            <div class="row">
+              <span class="muted small" id="picks-meta"></span>
+              <button id="picks-refresh" class="ghost small-btn">Refresh now</button>
           </div>
         </div>
         <p class="error" id="picks-error" role="alert"></p>
         <div id="picks"></div>
         <div id="scorecard" class="scorecard"></div>
       </section>
-      <section class="panel" id="reading-panel" hidden>
-        <div class="panel-head"><h2>Reading guide: what investing sites said</h2></div>
-        <div id="reading"></div>
-      </section>
+      </div>
+      <div class="sub" data-sub="reading" hidden>
+        <p class="panel muted" id="reading-empty" hidden>No calls from the investing sites yet: the reading guide fills as the scheduled job reads them.</p>
+        <section class="panel" id="reading-panel" hidden>
+          <div class="panel-head"><h2>Reading guide: what investing sites said</h2></div>
+          <div id="reading"></div>
+        </section>
+      </div>
     </div>
 
     <!-- Markets -->
     <div class="view" data-view="markets">
       <section class="panel">
         <div class="panel-head">
-          <h2>Markets</h2>
+          <h2>Watchlist</h2>
           <div class="seg" role="tablist" id="market-filter">
             <button role="tab" data-market="all" aria-selected="true">All</button>
             <button role="tab" data-market="SGX">SGX</button>
@@ -139,12 +137,12 @@
       </section>
     </div>
 
-    <!-- Rule-based trading -->
+    <!-- Automate › Rules: rule-based trading -->
     <div class="view" data-view="auto">
       <section class="panel">
         <div class="panel-head">
-          <h2>Rule-based trading</h2>
-          <button id="new-rule" class="primary">New rule</button>
+          <h2>Rules</h2>
+          <div class="row"><a class="small-btn ghost" href="#strategist">Suggest rules with AI</a><button id="new-rule" class="primary">New rule</button></div>
         </div>
         <p class="muted small">
           Rules buy and sell for you when their condition is met. They run while this page is open, and when you come back
@@ -153,12 +151,13 @@
         </p>
         <div id="rules"></div>
       </section>
+      <p class="small funds-line" id="funds-line" hidden></p>
     </div>
 
-    <!-- AI strategist -->
+    <!-- Automate › Suggest rules: the AI strategist -->
     <div class="view" data-view="strategist">
       <section class="panel">
-        <div class="panel-head"><h2>AI strategist</h2></div>
+        <div class="panel-head"><h2>Suggest rules: the AI strategist</h2><a class="small" href="#auto">Back to your rules</a></div>
         <p class="muted small">
           Claude reads the last year of prices, today's news and your own trades, then proposes strategies as trading
           rules. Each one is backtested on the past year before you decide to use it. Runs with your Anthropic API key in this
@@ -184,7 +183,7 @@
       </section>
     </div>
 
-    <!-- AI fund -->
+    <!-- Automate › AI funds -->
     <div class="view" data-view="fund">
       <!-- the fund switcher: one card per fund, "All funds" and "Start a fund" (app.js renderFundSwitcher) -->
       <section id="fund-switcher" class="fund-switcher" aria-label="Choose a fund" hidden></section>

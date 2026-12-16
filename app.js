@@ -399,9 +399,31 @@ const VIEWS = ['portfolio', 'markets', 'ideas', 'auto', 'strategist', 'fund', 'r
 // The Portfolio's own pages: #portfolio (its overview), #portfolio/holdings, #portfolio/activity.
 const PORTFOLIO_HASH = /^#portfolio(?:\/(holdings|activity))?\/?$/;
 const portfolioSub = () => PORTFOLIO_HASH.exec(location.hash)?.[1] ?? 'overview';
-// Addresses from before the Portfolio page keep working: Home was the money (its picks are on Ideas now),
+// Ideas' own pages: #ideas (the AI picks), #ideas/reading (the reading guide); its Research page is #research.
+const IDEAS_HASH = /^#ideas(?:\/(reading))?\/?$/;
+const ideasSub = () => (IDEAS_HASH.exec(location.hash)?.[1] ? 'reading' : 'picks');
+// The top row: four areas, by what you came to do. Each area's pages are linked under its title
+// (renderAreaHead); a page is a view, or part of one, and its hash is its address, so every old address
+// (#auto, #strategist, #fund/<id>, #research, #markets) still opens the same thing.
+const AREAS = [
+  { id: 'portfolio', label: 'Portfolio', views: ['portfolio'], blurb: 'Your own money: what it\'s worth, what you hold, and every trade.',
+    pages: [['#portfolio', 'Overview'], ['#portfolio/holdings', 'Holdings'], ['#portfolio/activity', 'Activity']] },
+  { id: 'stocks', label: 'Stocks', views: ['markets', 'stock'] }, // the watchlist and each stock's page: no head of its own
+  { id: 'ideas', label: 'Ideas', views: ['ideas', 'research'], blurb: 'What\'s worth a look: the AI\'s picks, what investing sites said, and brokers\' targets.',
+    pages: [['#ideas', 'AI picks'], ['#ideas/reading', 'Reading guide'], ['#research', 'Research']] },
+  { id: 'automate', label: 'Automate', views: ['auto', 'strategist', 'fund'], blurb: 'What trades for you: your rules, rules the AI suggests, and the AI funds.',
+    pages: [['#auto', 'Rules'], ['#strategist', 'Suggest rules'], ['#fund', 'AI funds']] },
+];
+const areaOf = (view) => AREAS.find((a) => a.views.includes(view)) ?? AREAS[0];
+// The page of its area the view is on (a fund's own address, #fund/<id>, is the AI funds page).
+function pageHash(view) {
+  if (view === 'portfolio') return portfolioSub() === 'overview' ? '#portfolio' : `#portfolio/${portfolioSub()}`;
+  if (view === 'ideas') return ideasSub() === 'reading' ? '#ideas/reading' : '#ideas';
+  return `#${view}`;
+}
+// Addresses from before the four areas keep working: Home was the money (its picks are on Ideas now),
 // History the activity.
-const OLD_HASHES = { '#home': '#portfolio', '#history': '#portfolio/activity' };
+const OLD_HASHES = { '#home': '#portfolio', '#history': '#portfolio/activity', '#stocks': '#markets', '#automate': '#auto' };
 function redirectOldHash() {
   const to = OLD_HASHES[location.hash];
   if (to) history.replaceState(null, '', `${location.pathname}${location.search}${to}`);
@@ -409,7 +431,7 @@ function redirectOldHash() {
 // A stock's own page is #stock/<symbol> (stockLink): a view of its own, with no tab.
 const STOCK_HASH = /^#stock\/([^/?#]+)\/?$/;
 const stockInHash = () => { const m = STOCK_HASH.exec(location.hash); if (!m) return null; try { return decodeURIComponent(m[1]); } catch { return null; } };
-const currentView = () => (stockInHash() ? 'stock' : PORTFOLIO_HASH.test(location.hash) ? 'portfolio'
+const currentView = () => (stockInHash() ? 'stock' : PORTFOLIO_HASH.test(location.hash) ? 'portfolio' : IDEAS_HASH.test(location.hash) ? 'ideas'
   : VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'portfolio');
 
 // A link from Telegram (alerts.js fundLink): #fund/<id> opens that fund's page at its weekly report, and
@@ -456,12 +478,55 @@ function resolveLinkedFund(c) {
   fundControlsKey = null;
 }
 
+// The top row's area, and the area's title with links to its pages; rebuilt only when what it says changes,
+// so a link keeps the keyboard's focus.
+let areaHeadKey = null;
+function renderAreaHead(view) {
+  const area = areaOf(view);
+  for (const a of $('tabs').children) a.setAttribute('aria-selected', a.dataset.area === area.id);
+  const head = $('area-head');
+  head.hidden = !area.pages;
+  if (!area.pages) return;
+  const funds = area.id === 'automate' ? fundsState() : null;
+  const key = JSON.stringify([area.id, funds?.chip]);
+  if (key !== areaHeadKey) {
+    areaHeadKey = key;
+    head.innerHTML = `<h2>${esc(area.label)}</h2><p class="muted small">${esc(area.blurb)}</p>
+      <nav class="page-tabs" aria-label="${esc(area.label)}">${area.pages.map(([hash, label]) => `<a href="${hash}">${esc(label)}${hash === '#fund' && funds?.chip ? ` <span class="chip warn">${esc(funds.chip)}</span>` : ''}</a>`).join('')}</nav>`;
+  }
+  const here = pageHash(view);
+  for (const a of head.querySelectorAll('.page-tabs a')) {
+    if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  }
+}
+
+// How the AI funds stand, for Automate: they're out of the top row, so its Rules page says it in one line and
+// the AI funds link carries "paused" when every running fund is.
+function fundsState() {
+  const live = fundList().filter((f) => !f.stoppedAt);
+  if (!state.funds || !live.length) return null;
+  const paused = live.filter((f) => f.paused);
+  const all = paused.length === live.length;
+  const since = paused.map((f) => f.paused.at).filter(Boolean).sort()[0];
+  const n = (k) => `${k} AI fund${k === 1 ? '' : 's'}`;
+  return {
+    chip: all ? 'paused' : null,
+    line: all ? `${live.length === 1 ? 'The AI fund is' : `All ${n(live.length)} are`} paused${since ? ` since ${fmtDate(since)}` : ''}; their stop-losses still work.`
+      : `${n(live.length - paused.length)} trading${paused.length ? `, ${paused.length} paused` : ''}.`,
+  };
+}
+function renderFundsLine() {
+  const f = fundsState();
+  $('funds-line').hidden = !f;
+  if (f) $('funds-line').innerHTML = `<strong>AI funds:</strong> ${esc(f.line)} <a href="#fund">Open the AI funds</a>`;
+}
+
 function render() {
   redirectOldHash();
   const view = currentView();
   const focused = focusKey();
   for (const v of document.querySelectorAll('.view')) v.hidden = v.dataset.view !== view;
-  for (const a of $('tabs').children) a.setAttribute('aria-selected', a.getAttribute('href') === `#${view}`);
+  renderAreaHead(view);
   // On a phone the tab strip scrolls sideways: keep the current tab in sight.
   const tabs = $('tabs'), sel = tabs.querySelector('[aria-selected="true"]');
   if (sel && tabs.scrollWidth > tabs.clientWidth) {
@@ -470,9 +535,7 @@ function render() {
   }
   const sub = portfolioSub();
   for (const s of document.querySelectorAll('[data-view="portfolio"] .sub')) s.hidden = s.dataset.sub !== sub;
-  for (const a of $('portfolio-tabs').children) {
-    if (a.dataset.sub === sub) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-  }
+  for (const s of document.querySelectorAll('[data-view="ideas"] .sub')) s.hidden = s.dataset.sub !== ideasSub();
   if (view !== 'stock') state.stockFrom = location.hash || '#portfolio'; // where the stock page's Back goes
 
   const { accounts, positions } = summarize(state.portfolio, state.prices.quotes);
@@ -482,7 +545,9 @@ function render() {
     if (sub === 'holdings') renderHoldings(positions, accounts);
     if (sub === 'activity') renderTrades();
   }
-  if (view === 'ideas') { renderPicks(); renderScorecard(); renderReading(); }
+  if (view === 'ideas' && ideasSub() === 'picks') { renderPicks(); renderScorecard(); }
+  if (view === 'ideas' && ideasSub() === 'reading') { renderReading(); $('reading-empty').hidden = !$('reading-panel').hidden; }
+  if (view === 'auto') renderFundsLine();
   if (view === 'markets') renderMarkets();
   if (view === 'auto') renderRules();
   if (view === 'strategist') renderStrategist();
@@ -953,7 +1018,7 @@ function renderOverview() {
 // Ranked by value in SGD (US dollars at today's rate) when the rate is known.
 function renderTopHoldings(positions, accounts = {}) {
   const el = $('top-holdings');
-  if (!positions.length) { el.innerHTML = '<p class="muted small">No holdings yet. Pick a stock under <a href="#markets">Markets</a> or from the AI picks on <a href="#ideas">Ideas</a>.</p>'; return; }
+  if (!positions.length) { el.innerHTML = '<p class="muted small">No holdings yet. Pick a stock under <a href="#markets">Stocks</a> or from the AI picks on <a href="#ideas">Ideas</a>.</p>'; return; }
   const fx = state.prices.fx?.USDSGD;
   const size = (p) => Math.abs(p.marketValue) * (p.currency === 'USD' && fx ? fx : 1);
   const top = positions.slice().sort((a, b) => size(b) - size(a)).slice(0, 5);
@@ -978,7 +1043,7 @@ function renderHoldings(positions, accounts = {}) {
   $('holding-charts').innerHTML = positions.length ? `${allocs ? `<div class="chart-grid">${allocs}</div>` : ''}${pnlChart(positions, 'Profit or loss by holding')}` : '';
   flushCharts();
   if (!positions.length) {
-    $('holdings').innerHTML = '<tr><td class="empty">No holdings yet. Pick a stock under Markets or from the AI picks on Ideas.</td></tr>';
+    $('holdings').innerHTML = '<tr><td class="empty">No holdings yet. Pick a stock under Stocks or from the AI picks on Ideas.</td></tr>';
     return;
   }
   positions.sort((a, b) => a.symbol.localeCompare(b.symbol));
@@ -1271,7 +1336,7 @@ function drawBacktestCharts(root) {
 function renderRules() {
   const rules = state.portfolio.rules;
   if (!rules.length) {
-    $('rules').innerHTML = '<p class="empty">No rules yet. Add one with <strong>New rule</strong>, or let the AI strategist propose some.</p>';
+    $('rules').innerHTML = '<p class="empty">No rules yet. Add one with <strong>New rule</strong>, or press <strong>Suggest rules with AI</strong>.</p>';
     return;
   }
   $('rules').innerHTML = rules.map((r) => {
@@ -1479,7 +1544,7 @@ function adoptStrategy(i) {
   saveRules((rules) => {
     for (const r of s.rules) rules.push({ ...structuredClone(r), id: newRule(r).id, enabled: false, state: freshState() });
   });
-  notify(`Added ${s.rules.length} paused rule${s.rules.length > 1 ? 's' : ''} from "${s.title}". Review them under Rule-based and switch them on.`);
+  notify(`Added ${s.rules.length} paused rule${s.rules.length > 1 ? 's' : ''} from "${s.title}". Review them under Automate › Rules and switch them on.`);
 }
 
 // ---------- AI fund ----------
@@ -3686,7 +3751,7 @@ function renderStockPage() {
         ${panel(fund ? 'The fund\'s position' : 'Your position', position)}
         ${panel('AI pick today', pick ? pickCard(pick, { onPage: true }) : `<p class="small muted">${currentPicks() ? 'Not among today\'s picks.' : 'No AI picks yet.'} <a href="#ideas">All picks</a></p>`)}
         ${panel('What sites said', calls.length ? `<ul class="orders reading-list">${calls.map((c) => `<li>${esc(shortDay(c.createdAt))} ${callChip(c.pick)}<span class="muted small">${esc(siteLabel(c.source))}${c.pick.target ? ` · target ${price(c.pick.target)}` : ''}</span>
-          <br><a class="small" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">${esc(c.headline)}</a></li>`).join('')}</ul><p class="muted small">What the sites wrote, not advice. <a href="#ideas">The reading guide</a> grades each site.</p>`
+          <br><a class="small" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">${esc(c.headline)}</a></li>`).join('')}</ul><p class="muted small">What the sites wrote, not advice. <a href="#ideas/reading">The reading guide</a> grades each site.</p>`
           : '<p class="small muted">No calls on it from the investing sites yet.</p>')}
         ${panel('Rules on it', rules.length ? `<ul class="stock-rules small">${rules.map((r) => `<li>${r.enabled ? '' : '<span class="chip">off</span> '}${esc(describeRule(r, { currency: q?.currency, name: q?.name }))}</li>`).join('')}</ul><p class="small"><a href="#auto">Edit or test them</a></p>`
           : '<p class="small muted">None. <a href="#auto">Add a stop-loss or a limit order</a></p>')}
