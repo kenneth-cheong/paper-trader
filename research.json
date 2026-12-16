@@ -1,0 +1,5476 @@
+{
+ "items": {
+  "D05.SI": {
+   "symbol": "D05.SI",
+   "name": "DBS Group",
+   "market": "SGX",
+   "kind": "bank",
+   "peerNote": "Singapore and regional banks",
+   "currency": "SGD",
+   "price": 60.8,
+   "marketCap": 172915228672,
+   "consensus": {
+    "mean": 77.79294,
+    "median": 78.9,
+    "high": 88,
+    "low": 64.3,
+    "n": 17
+   },
+   "standing": {
+    "rows": [
+     {
+      "key": "pe",
+      "label": "P/E, last 12 months",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 15.62982,
+      "peers": 11.193182,
+      "peerCount": 5,
+      "index": 9.842408,
+      "vsPeers": "dearer",
+      "vsIndex": "dearer"
+     },
+     {
+      "key": "forwardPE",
+      "label": "P/E, next 12 months",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 13.95209,
+      "peers": 10.738249,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "dearer",
+      "vsIndex": null
+     },
+     {
+      "key": "pb",
+      "label": "Price to book",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 2.4643319,
+      "peers": 1.4921331,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "dearer",
+      "vsIndex": null
+     },
+     {
+      "key": "yield",
+      "label": "Dividend yield",
+      "unit": "%",
+      "group": "Valuation",
+      "value": 0.0531,
+      "peers": 0.051999997,
+      "peerCount": 5,
+      "index": 0.035,
+      "vsPeers": "in line",
+      "vsIndex": "better"
+     },
+     {
+      "key": "roe",
+      "label": "Return on equity",
+      "unit": "%",
+      "group": "Profitability",
+      "value": null,
+      "peers": 0.14219,
+      "peerCount": 3,
+      "index": null,
+      "vsPeers": null,
+      "vsIndex": null
+     },
+     {
+      "key": "netMargin",
+      "label": "Net profit margin",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.49179,
+      "peers": 0.43210998,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "revenueGrowth",
+      "label": "Revenue growth, year on year",
+      "unit": "%",
+      "group": "Growth",
+      "value": -0.024,
+      "peers": 0.06,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "worse",
+      "vsIndex": null
+     },
+     {
+      "key": "earningsGrowth",
+      "label": "Earnings growth, year on year",
+      "unit": "%",
+      "group": "Growth",
+      "value": null,
+      "peers": 0.095,
+      "peerCount": 3,
+      "index": null,
+      "vsPeers": null,
+      "vsIndex": null
+     },
+     {
+      "key": "beta",
+      "label": "Beta: how much it swings with the market",
+      "unit": "x",
+      "group": "Risk",
+      "value": 0.311,
+      "peers": 0.214,
+      "peerCount": 5,
+      "index": 1,
+      "vsPeers": null,
+      "vsIndex": null
+     }
+    ],
+    "peers": [
+     {
+      "symbol": "O39.SI",
+      "name": "OCBC Bank",
+      "values": {
+       "pe": 14.142858,
+       "forwardPE": 12.845665,
+       "pb": 1.8026221,
+       "yield": 0.0382,
+       "roe": null,
+       "netMargin": 0.54210997,
+       "opMargin": 0.5815,
+       "revenueGrowth": 0.007,
+       "earningsGrowth": null,
+       "debtToEquity": null,
+       "currentRatio": null,
+       "fcfYield": null,
+       "beta": 0.214
+      }
+     },
+     {
+      "symbol": "U11.SI",
+      "name": "UOB",
+      "values": {
+       "pe": 8.629441,
+       "forwardPE": 9.751649,
+       "pb": 1.1338625,
+       "yield": 0.051999997,
+       "roe": null,
+       "netMargin": 0.43210998,
+       "opMargin": 0.51558,
+       "revenueGrowth": 0.533,
+       "earningsGrowth": null,
+       "debtToEquity": null,
+       "currentRatio": null,
+       "fcfYield": null,
+       "beta": 0.4
+      }
+     },
+     {
+      "symbol": "0005.HK",
+      "name": "HSBC HOLDINGS",
+      "values": {
+       "pe": 9.924748,
+       "forwardPE": 62.76969,
+       "pb": 1.4921331,
+       "yield": 0.0255,
+       "roe": 0.14219,
+       "netMargin": 0.41155,
+       "opMargin": 0.49039,
+       "revenueGrowth": 0.06,
+       "earningsGrowth": 0.464,
+       "debtToEquity": null,
+       "currentRatio": null,
+       "fcfYield": null,
+       "beta": 0.571
+      }
+     },
+     {
+      "symbol": "1155.KL",
+      "name": "MAYBANK",
+      "values": {
+       "pe": 11.193182,
+       "forwardPE": 10.717239,
+       "pb": 1.351166,
+       "yield": 0.0625,
+       "roe": 0.117819995,
+       "netMargin": 0.36841,
+       "opMargin": 0.49820998,
+       "revenueGrowth": 0.025,
+       "earningsGrowth": 0.046,
+       "debtToEquity": null,
+       "currentRatio": null,
+       "fcfYield": null,
+       "beta": 0.087
+      }
+     },
+     {
+      "symbol": "BBCA.JK",
+      "name": "Bank Central Asia Tbk",
+      "values": {
+       "pe": 11.6512,
+       "forwardPE": 10.738249,
+       "pb": 2.4705367,
+       "yield": 0.0636,
+       "roe": 0.21199,
+       "netMargin": 0.53305,
+       "opMargin": 0.65801,
+       "revenueGrowth": 0.077,
+       "earningsGrowth": 0.095,
+       "debtToEquity": null,
+       "currentRatio": null,
+       "fcfYield": null,
+       "beta": 0.027
+      }
+     }
+    ],
+    "missingPeers": []
+   },
+   "history": [
+    {
+     "key": "netIncome",
+     "label": "Net income",
+     "unit": "money",
+     "from": "2022",
+     "to": "2025",
+     "first": 8193000000,
+     "last": 10934000000,
+     "years": 3,
+     "change": 0.10097816228215328,
+     "dir": "rising",
+     "good": true,
+     "points": [
+      [
+       "2022",
+       8193000000
+      ],
+      [
+       "2023",
+       10062000000
+      ],
+      [
+       "2024",
+       11290000000
+      ],
+      [
+       "2025",
+       10934000000
+      ]
+     ]
+    },
+    {
+     "key": "roe",
+     "label": "Return on equity",
+     "unit": "%",
+     "from": "2022",
+     "to": "2025",
+     "first": 0.14402236011742578,
+     "last": 0.15876980266310425,
+     "years": 3,
+     "change": 0.014747442545678474,
+     "dir": "rising",
+     "good": true,
+     "points": [
+      [
+       "2022",
+       0.14402236011742578
+      ],
+      [
+       "2023",
+       0.16212035768951905
+      ],
+      [
+       "2024",
+       0.16413223621085685
+      ],
+      [
+       "2025",
+       0.15876980266310425
+      ]
+     ]
+    },
+    {
+     "key": "fcf",
+     "label": "Free cash flow",
+     "unit": "money",
+     "from": "2022",
+     "to": "2025",
+     "first": 2100000000,
+     "last": 10499000000,
+     "years": 3,
+     "change": 0.7099216600025859,
+     "dir": "rising",
+     "good": true,
+     "points": [
+      [
+       "2022",
+       2100000000
+      ],
+      [
+       "2023",
+       4691000000
+      ],
+      [
+       "2024",
+       14425000000
+      ],
+      [
+       "2025",
+       10499000000
+      ]
+     ]
+    }
+   ],
+   "fundamentalsAt": "2026-12-16T10:41:50.469Z",
+   "fundamentalsError": null,
+   "targets": [
+    {
+     "firm": "Phillip Securities Research",
+     "rating": "Accumulate",
+     "target": 76,
+     "date": "2026-11-14",
+     "url": "https://www.poems.com.sg/stocks/articles/dbs-q3-2026-results-net-interest-margin-wealth-growth-accumulate-rating-target-price/",
+     "site": "poems.com.sg",
+     "quote": "lower target price of S$76.00, reduced from the previous S$85.00",
+     "upside": 0.25,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Maybank Securities",
+     "rating": "Buy",
+     "target": 85.86,
+     "date": "2026-10-15",
+     "url": "https://www.theedgesingapore.com/capital/brokers-calls/have-singapore-banks-fallen-enough-maybank-securities-weighs",
+     "site": "theedgesingapore.com",
+     "quote": "'buy' calls on DBS and OCBC with target prices of $85.86 and $37.23",
+     "upside": 0.41217105263157894,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "CGS International (CGSI)",
+     "rating": "Add",
+     "target": 79.5,
+     "date": "2026-10-12",
+     "url": "https://www.theedgesingapore.com/capital/brokers-calls/cgsi-upgrades-dbs-add-best-class-roe-superior-fy2027-yield-48",
+     "site": "theedgesingapore.com",
+     "quote": "raising its target price to S$79.50 from S$77.10",
+     "upside": 0.3075657894736843,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "RHB",
+     "rating": "Buy",
+     "target": 75.7,
+     "date": "2026-07-14",
+     "url": "https://www.theedgesingapore.com/capital/brokers-calls/rhb-sees-dbs-core-holding-investors-despite-premium-valuation-ups-tp-7570",
+     "site": "theedgesingapore.com",
+     "quote": "maintained its \"buy\" call with a higher target price of $75.70 from $66.10 previously",
+     "upside": 0.2450657894736843,
+     "flags": [],
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "UOB Kay Hian",
+     "rating": "Buy",
+     "target": 72.5,
+     "date": "2026-06-23",
+     "url": "https://sginvestors.io/analysts/research/2026/06/singapore-banks-uob-kay-hian-2026-06-23",
+     "site": "sginvestors.io",
+     "quote": "Factoring In Resiliency Premium; Up DBS TP To 72.50, OCBC TP To 29.70",
+     "upside": 0.19243421052631593,
+     "flags": [],
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "Citi",
+     "rating": "Buy",
+     "target": 63.6,
+     "date": "2026-05-04",
+     "url": "https://www.theedgesingapore.com/capital/brokers-calls/analysts-mostly-issue-upgrades-dbs-after-sterling-first-quarter",
+     "site": "theedgesingapore.com",
+     "quote": "Tan Yong Hong kept a \"buy\" call and an unchanged target of $63.60",
+     "upside": 0.046052631578947345,
+     "flags": [],
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "Macquarie",
+     "rating": "Neutral",
+     "target": 52.38,
+     "date": "2026-05-04",
+     "url": "https://www.theedgesingapore.com/capital/brokers-calls/analysts-mostly-issue-upgrades-dbs-after-sterling-first-quarter",
+     "site": "theedgesingapore.com",
+     "quote": "Macquarie's Jayden Vantarakis raised his target price to $52.38 from $48.56",
+     "upside": -0.13848684210526307,
+     "flags": [
+      "outside the range of Yahoo's 17 analysts"
+     ],
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    }
+   ],
+   "figures": [
+    {
+     "symbol": "1155.KL",
+     "metric": "nim",
+     "value": 0.0207,
+     "period": "3Q FY2026",
+     "date": "2026-11-23",
+     "url": "https://www.maybank.com/en/news/2026/11/23/maybank-3q-fy2026-net-profit-rm2-74-billion-9m-rm7-92-billion.page",
+     "site": "maybank.com",
+     "quote": "NIM improved 5 bps to 2.07%",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "1155.KL",
+     "metric": "cet1",
+     "value": 0.1309,
+     "period": "3Q FY2026",
+     "date": "2026-11-23",
+     "url": "https://www.maybank.com/en/news/2026/11/23/maybank-3q-fy2026-net-profit-rm2-74-billion-9m-rm7-92-billion.page",
+     "site": "maybank.com",
+     "quote": "16.91% Total Capital Ratio & 13.09% CET1 ratio",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "1155.KL",
+     "metric": "npl",
+     "value": 0.0127,
+     "period": "3Q FY2026",
+     "date": "2026-11-23",
+     "url": "https://www.maybank.com/en/news/2026/11/23/maybank-3q-fy2026-net-profit-rm2-74-billion-9m-rm7-92-billion.page",
+     "site": "maybank.com",
+     "quote": "The Group's GIL ratio improved to 1.27% from 1.32%",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "1155.KL",
+     "metric": "costIncome",
+     "value": 0.499,
+     "period": "9M FY2026",
+     "date": "2026-11-23",
+     "url": "https://www.maybank.com/iwov-resources/documents/pdf/quarterly-report/2026/maybank-group-analyst-presentation-fy2026-3q.pdf",
+     "site": "maybank.com",
+     "quote": "the Group's cost-to-income ratio (CIR) closed at 49.9%",
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "symbol": "O39.SI",
+     "metric": "nim",
+     "value": 0.0171,
+     "period": "9M 2026",
+     "date": "2026-11-06",
+     "url": "https://www.ocbc.com/group/media/release/2026/ocbc-group-third-quarter-2026-results",
+     "site": "ocbc.com",
+     "quote": "NIM was 1.71%, down 22 basis points from 1.93% in 9M25",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "O39.SI",
+     "metric": "cet1",
+     "value": 0.155,
+     "period": "3Q 2026",
+     "date": "2026-11-06",
+     "url": "https://www.ocbc.com/group/media/release/2026/ocbc-group-third-quarter-2026-results",
+     "site": "ocbc.com",
+     "quote": "Group CET1 CAR as at 30 September 2026 was 15.5%",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "O39.SI",
+     "metric": "npl",
+     "value": 0.008,
+     "period": "3Q 2026",
+     "date": "2026-11-06",
+     "url": "https://www.ocbc.com/group/media/release/2026/ocbc-group-third-quarter-2026-results",
+     "site": "ocbc.com",
+     "quote": "NPL ratio was lower at 0.8%, and total NPA coverage was at 168%",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "O39.SI",
+     "metric": "costIncome",
+     "value": 0.408,
+     "period": "3Q 2026",
+     "date": "2026-11-06",
+     "url": "https://www.ocbc.com/group/media/release/2026/ocbc-group-third-quarter-2026-results",
+     "site": "ocbc.com",
+     "quote": "cost-to-income (\"CIR\") was 40.8% compared to 37.8% in the previous quarter",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "D05.SI",
+     "metric": "nim",
+     "value": 0.0187,
+     "period": "3Q 2026",
+     "date": "2026-11-05",
+     "url": "https://www.dbs.com/newsroom/DBS_third_quarter_net_profit_at_SGD_2_81_billion",
+     "site": "dbs.com",
+     "quote": "Group net interest margin declined nine basis points to 1.87%",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "D05.SI",
+     "metric": "cet1",
+     "value": 0.159,
+     "period": "3Q 2026",
+     "date": "2026-11-05",
+     "url": "https://www.dbs.com/newsroom/DBS_third_quarter_net_profit_at_SGD_2_81_billion",
+     "site": "dbs.com",
+     "quote": "The reported Common Equity Tier-1 ratio was 15.9%",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "D05.SI",
+     "metric": "npl",
+     "value": 0.009000000000000001,
+     "period": "3Q 2026",
+     "date": "2026-11-05",
+     "url": "https://www.dbs.com/newsroom/DBS_third_quarter_net_profit_at_SGD_2_81_billion",
+     "site": "dbs.com",
+     "quote": "The NPL ratio fell from 1.0% to 0.9%",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "D05.SI",
+     "metric": "costIncome",
+     "value": 0.41,
+     "period": "3Q 2026",
+     "date": "2026-11-05",
+     "url": "https://www.dbs.com/newsroom/DBS_third_quarter_net_profit_at_SGD_2_81_billion",
+     "site": "dbs.com",
+     "quote": "Expenses declined 1% to SGD 2.37 billion, and the cost-income ratio was 41%",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "U11.SI",
+     "metric": "cet1",
+     "value": 0.146,
+     "period": "3Q 2026",
+     "date": "2026-11-04",
+     "url": "https://www.uobgroup.com/investor-relations/financial/financial-highlights.html",
+     "site": "uobgroup.com",
+     "quote": "Common Equity Tier 1 14.6",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "U11.SI",
+     "metric": "npl",
+     "value": 0.015,
+     "period": "3Q 2026",
+     "date": "2026-11-04",
+     "url": "https://www.uobgroup.com/investor-relations/financial/financial-highlights.html",
+     "site": "uobgroup.com",
+     "quote": "Non-performing loan ratio 1.5",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "U11.SI",
+     "metric": "costIncome",
+     "value": 0.46399999999999997,
+     "period": "3Q 2026",
+     "date": "2026-11-04",
+     "url": "https://www.uobgroup.com/investor-relations/financial/financial-highlights.html",
+     "site": "uobgroup.com",
+     "quote": "Cost/Income ratio 46.4",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "U11.SI",
+     "metric": "nim",
+     "value": 0.0168,
+     "period": "3Q 2026",
+     "date": "2026-11-04",
+     "url": "https://www.uobgroup.com/investor-relations/financial/financial-highlights.html",
+     "site": "uobgroup.com",
+     "quote": "Net Interest Margin (%); 3Q26: 1.68; 2Q26: 1.74",
+     "check": "not-found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "symbol": "1155.KL",
+     "metric": "payout",
+     "value": 0.725,
+     "period": "1H FY2026",
+     "date": "2026-08-27",
+     "url": "https://www.maybank.com/en/news/2026/08/27/maybank-2q-1h-fy2026-financial-results-press-release.page",
+     "site": "maybank.com",
+     "quote": "total dividend payout of approximately RM3.75 billion, 72.5% of net profit for 1H FY26",
+     "check": "found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "symbol": "O39.SI",
+     "metric": "payout",
+     "value": 0.5,
+     "period": "1H 2026",
+     "date": "2026-08-07",
+     "url": "https://www.ocbc.com/group/media/release/2026/ocbc-group-first-half-2026-net-profit-grew-13percent.page",
+     "site": "ocbc.com",
+     "quote": "The interim dividend payout will amount to S$2.11 billion, representing a payout ratio of 50%",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "U11.SI",
+     "metric": "payout",
+     "value": 0.5,
+     "period": "1H 2026",
+     "date": "2026-08-07",
+     "url": "https://www.uobgroup.com/uobgroup/newsroom/news-releases/2026/uobgroup-1h26-financial-results.page",
+     "site": "uobgroup.com",
+     "quote": "representing a payout ratio of approximately 50%",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    }
+   ],
+   "dropped": [],
+   "notes": "Could not find a dividend payout ratio disclosed on dbs.com, uobgroup.com or maybank.com for the latest quarter (only OCBC's was found, from its 1H2026 release); UOB's net interest margin for 3Q2026 and Maybank's cost-to-income ratio for 3Q FY2026 were reported widely by news outlets (e.g. ~1.68% an",
+   "researchedAt": "2026-12-16T10:52:37.568Z",
+   "researchError": null,
+   "model": "claude-sonnet-5",
+   "sites": 22,
+   "sectorRows": [
+    {
+     "key": "nim",
+     "label": "Net interest margin",
+     "unit": "%",
+     "value": 0.0187,
+     "source": {
+      "symbol": "D05.SI",
+      "metric": "nim",
+      "value": 0.0187,
+      "period": "3Q 2026",
+      "date": "2026-11-05",
+      "url": "https://www.dbs.com/newsroom/DBS_third_quarter_net_profit_at_SGD_2_81_billion",
+      "site": "dbs.com",
+      "quote": "Group net interest margin declined nine basis points to 1.87%",
+      "foundAt": "2026-12-16",
+      "check": "found"
+     },
+     "peers": 0.0189,
+     "peerCount": 2,
+     "vsPeers": "in line"
+    },
+    {
+     "key": "cet1",
+     "label": "CET1 capital ratio",
+     "unit": "%",
+     "value": 0.159,
+     "source": {
+      "symbol": "D05.SI",
+      "metric": "cet1",
+      "value": 0.159,
+      "period": "3Q 2026",
+      "date": "2026-11-05",
+      "url": "https://www.dbs.com/newsroom/DBS_third_quarter_net_profit_at_SGD_2_81_billion",
+      "site": "dbs.com",
+      "quote": "The reported Common Equity Tier-1 ratio was 15.9%",
+      "foundAt": "2026-12-16",
+      "check": "found"
+     },
+     "peers": 0.146,
+     "peerCount": 3,
+     "vsPeers": "better"
+    },
+    {
+     "key": "npl",
+     "label": "Non-performing loan ratio",
+     "unit": "%",
+     "value": 0.009000000000000001,
+     "source": {
+      "symbol": "D05.SI",
+      "metric": "npl",
+      "value": 0.009000000000000001,
+      "period": "3Q 2026",
+      "date": "2026-11-05",
+      "url": "https://www.dbs.com/newsroom/DBS_third_quarter_net_profit_at_SGD_2_81_billion",
+      "site": "dbs.com",
+      "quote": "The NPL ratio fell from 1.0% to 0.9%",
+      "foundAt": "2026-12-16",
+      "check": "found"
+     },
+     "peers": 0.0127,
+     "peerCount": 3,
+     "vsPeers": "better"
+    },
+    {
+     "key": "costIncome",
+     "label": "Cost-to-income ratio",
+     "unit": "%",
+     "value": 0.41,
+     "source": {
+      "symbol": "D05.SI",
+      "metric": "costIncome",
+      "value": 0.41,
+      "period": "3Q 2026",
+      "date": "2026-11-05",
+      "url": "https://www.dbs.com/newsroom/DBS_third_quarter_net_profit_at_SGD_2_81_billion",
+      "site": "dbs.com",
+      "quote": "Expenses declined 1% to SGD 2.37 billion, and the cost-income ratio was 41%",
+      "foundAt": "2026-12-16",
+      "check": "found"
+     },
+     "peers": 0.46399999999999997,
+     "peerCount": 3,
+     "vsPeers": "better"
+    },
+    {
+     "key": "payout",
+     "label": "Dividend payout ratio",
+     "unit": "%",
+     "value": null,
+     "source": null,
+     "peers": 0.5,
+     "peerCount": 3,
+     "vsPeers": null
+    }
+   ],
+   "summary": [
+    "Stronger than its peers on net profit margin (49.2% vs 43.2%) and cost-to-income ratio (41.0% vs 46.4%).",
+    "Weaker than its peers on revenue growth, year on year (−2.4% vs 6.0%).",
+    "Priced dearer than its peers: P/E, last 12 months 15.6× vs 11.2×; P/E, next 12 months 14.0× vs 10.7×; Price to book 2.5× vs 1.5×.",
+    "7 published targets found, averaging S$72.22: +18.8% from today's price. Yahoo's 17 analysts average S$77.79."
+   ],
+   "researchTriedAt": "2026-12-16T07:40:47.538Z"
+  },
+  "C38U.SI": {
+   "symbol": "C38U.SI",
+   "name": "CapitaLand Integrated Commercial Trust",
+   "market": "SGX",
+   "kind": "reit",
+   "peerNote": "Singapore REITs",
+   "currency": "SGD",
+   "price": 2.21,
+   "marketCap": 17429139456,
+   "consensus": {
+    "mean": 2.67188,
+    "median": 2.63,
+    "high": 3.11,
+    "low": 2.4,
+    "n": 16
+   },
+   "standing": {
+    "rows": [
+     {
+      "key": "pe",
+      "label": "P/E, last 12 months",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 13.812501,
+      "peers": 12.3,
+      "peerCount": 5,
+      "index": 9.842408,
+      "vsPeers": "dearer",
+      "vsIndex": "dearer"
+     },
+     {
+      "key": "forwardPE",
+      "label": "P/E, next 12 months",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 18.080667,
+      "peers": 14.336447,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "dearer",
+      "vsIndex": null
+     },
+     {
+      "key": "pb",
+      "label": "Price to book",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 1.0269517,
+      "peers": 0.89931154,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "dearer",
+      "vsIndex": null
+     },
+     {
+      "key": "yield",
+      "label": "Dividend yield",
+      "unit": "%",
+      "group": "Valuation",
+      "value": 0.027,
+      "peers": 0.0714,
+      "peerCount": 5,
+      "index": 0.035,
+      "vsPeers": "worse",
+      "vsIndex": "worse"
+     },
+     {
+      "key": "roe",
+      "label": "Return on equity",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.07571,
+      "peers": 0.05105,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "netMargin",
+      "label": "Net profit margin",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.73703,
+      "peers": 0.47252998,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "opMargin",
+      "label": "Operating margin",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.66906,
+      "peers": 0.64612,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "revenueGrowth",
+      "label": "Revenue growth, year on year",
+      "unit": "%",
+      "group": "Growth",
+      "value": 0.075,
+      "peers": 0.035,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "earningsGrowth",
+      "label": "Earnings growth, year on year",
+      "unit": "%",
+      "group": "Growth",
+      "value": 0.654,
+      "peers": -0.027499999999999997,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "debtToEquity",
+      "label": "Debt to equity",
+      "unit": "%",
+      "group": "Balance sheet",
+      "value": 0.58973,
+      "peers": 0.6293099999999999,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "in line",
+      "vsIndex": null
+     },
+     {
+      "key": "fcfYield",
+      "label": "Free cash flow yield",
+      "unit": "%",
+      "group": "Balance sheet",
+      "value": -0.10978102532430618,
+      "peers": 0.04973573928280817,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "worse",
+      "vsIndex": null
+     },
+     {
+      "key": "beta",
+      "label": "Beta: how much it swings with the market",
+      "unit": "x",
+      "group": "Risk",
+      "value": 0.5,
+      "peers": 0.366,
+      "peerCount": 5,
+      "index": 1,
+      "vsPeers": null,
+      "vsIndex": null
+     }
+    ],
+    "peers": [
+     {
+      "symbol": "N2IU.SI",
+      "name": "Mapletree PanAsia Com Tr",
+      "values": {
+       "pe": 21.800001,
+       "forwardPE": 14.336447,
+       "pb": 0.6293303,
+       "yield": 0.0714,
+       "roe": 0.027509999,
+       "netMargin": 0.30173,
+       "opMargin": 0.69512004,
+       "revenueGrowth": -0.064,
+       "earningsGrowth": 0.032,
+       "debtToEquity": 0.6293099999999999,
+       "currentRatio": 0.223,
+       "fcfYield": 0.06179959991087431,
+       "beta": 0.55
+      }
+     },
+     {
+      "symbol": "J69U.SI",
+      "name": "Frasers Cpt Tr",
+      "values": {
+       "pe": 11.61111,
+       "forwardPE": 16.975307,
+       "pb": 0.89931154,
+       "yield": 0.0598,
+       "roe": 0.07613,
+       "netMargin": 0.65198,
+       "opMargin": 0.69558996,
+       "revenueGrowth": 0.293,
+       "earningsGrowth": 1.279,
+       "debtToEquity": 0.5185799999999999,
+       "currentRatio": 1.859,
+       "fcfYield": 0.04691727712486713,
+       "beta": 0.318
+      }
+     },
+     {
+      "symbol": "A17U.SI",
+      "name": "CapLand Ascendas REIT",
+      "values": {
+       "pe": 13.0625,
+       "forwardPE": 13.329931,
+       "pb": 0.9190853,
+       "yield": 0.0715,
+       "roe": 0.06909,
+       "netMargin": 0.47252998,
+       "opMargin": 0.62992,
+       "revenueGrowth": 0.078,
+       "earningsGrowth": -0.13,
+       "debtToEquity": 0.72331,
+       "currentRatio": 0.13,
+       "fcfYield": 0.06103500601484659,
+       "beta": 0.539
+      }
+     },
+     {
+      "symbol": "T82U.SI",
+      "name": "Suntec Reit",
+      "values": {
+       "pe": 12.3,
+       "forwardPE": 17.606644,
+       "pb": 0.60442257,
+       "yield": 0.0656,
+       "roe": 0.05105,
+       "netMargin": 0.53988,
+       "opMargin": 0.62644,
+       "revenueGrowth": 0.035,
+       "earningsGrowth": null,
+       "debtToEquity": 0.6647700000000001,
+       "currentRatio": 0.275,
+       "fcfYield": 0.04973573928280817,
+       "beta": 0.281
+      }
+     },
+     {
+      "symbol": "ME8U.SI",
+      "name": "Mapletree Ind Tr",
+      "values": {
+       "pe": 0.27164686,
+       "forwardPE": 13.59966,
+       "pb": 0.98643655,
+       "yield": 0.0766,
+       "roe": 0.040570002,
+       "netMargin": 0.31094998,
+       "opMargin": 0.64612,
+       "revenueGrowth": -0.016,
+       "earningsGrowth": -0.087,
+       "debtToEquity": 0.5427000000000001,
+       "currentRatio": 0.33,
+       "fcfYield": 0.04667310776450209,
+       "beta": 0.366
+      }
+     }
+    ],
+    "missingPeers": []
+   },
+   "history": [
+    {
+     "key": "netIncome",
+     "label": "Net income",
+     "unit": "money",
+     "from": "2022",
+     "to": "2025",
+     "first": 723369000,
+     "last": 937287000,
+     "years": 3,
+     "change": 0.090195119432668,
+     "dir": "rising",
+     "good": true,
+     "points": [
+      [
+       "2022",
+       723369000
+      ],
+      [
+       "2023",
+       862570000
+      ],
+      [
+       "2024",
+       933683000
+      ],
+      [
+       "2025",
+       937287000
+      ]
+     ]
+    },
+    {
+     "key": "roe",
+     "label": "Return on equity",
+     "unit": "%",
+     "from": "2022",
+     "to": "2025",
+     "first": 0.05139956117360587,
+     "last": 0.0575302833042077,
+     "years": 3,
+     "change": 0.006130722130601833,
+     "dir": "flat",
+     "good": null,
+     "points": [
+      [
+       "2022",
+       0.05139956117360587
+      ],
+      [
+       "2023",
+       0.06074516615113171
+      ],
+      [
+       "2024",
+       0.060142719332645214
+      ],
+      [
+       "2025",
+       0.0575302833042077
+      ]
+     ]
+    },
+    {
+     "key": "debtToEquity",
+     "label": "Debt to equity",
+     "unit": "%",
+     "from": "2022",
+     "to": "2025",
+     "first": 0.6829358862828702,
+     "last": 0.6145704813441981,
+     "years": 3,
+     "change": -0.06836540493867205,
+     "dir": "falling",
+     "good": true,
+     "points": [
+      [
+       "2022",
+       0.6829358862828702
+      ],
+      [
+       "2023",
+       0.66925233452018
+      ],
+      [
+       "2024",
+       0.5779447601899866
+      ],
+      [
+       "2025",
+       0.6145704813441981
+      ]
+     ]
+    },
+    {
+     "key": "fcf",
+     "label": "Free cash flow",
+     "unit": "money",
+     "from": "2022",
+     "to": "2025",
+     "first": 896151000,
+     "last": 811352000,
+     "years": 3,
+     "change": -0.032592672811099566,
+     "dir": "falling",
+     "good": false,
+     "points": [
+      [
+       "2022",
+       896151000
+      ],
+      [
+       "2023",
+       961211000
+      ],
+      [
+       "2024",
+       865493000
+      ],
+      [
+       "2025",
+       811352000
+      ]
+     ]
+    }
+   ],
+   "fundamentalsAt": "2026-12-16T10:41:50.469Z",
+   "fundamentalsError": null,
+   "targets": [
+    {
+     "firm": "DBS",
+     "rating": "BUY",
+     "target": 2.5,
+     "date": "2026-11-01",
+     "url": "https://www.dbs.com.sg/treasures/aics/stock-coverage/buy-hold-sell.page",
+     "site": "dbs.com.sg",
+     "quote": "CICT_SP_EQUITY ... BUY ... Target Price: SGD2.5",
+     "upside": 0.13122171945701355,
+     "flags": [],
+     "check": "not-found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "RHB (Vijay Natarajan)",
+     "rating": "Buy",
+     "target": 2.75,
+     "date": "2026-06-30",
+     "url": "https://www.theedgesingapore.com/capital/brokers-calls/rhbs-natarajan-raises-target-price-cict-275",
+     "site": "theedgesingapore.com",
+     "quote": "kept his 'buy' call ... and nudged his target up to $2.75 from $2.73",
+     "upside": 0.24434389140271495,
+     "flags": [],
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "UOB Kay Hian",
+     "rating": "Buy",
+     "target": 3.06,
+     "date": "2026-05-19",
+     "url": "https://sginvestors.io/analysts/research/2026/05/capitaland-integrated-commercial-trust-uob-kay-hian-2026-05-19",
+     "site": "sginvestors.io",
+     "quote": "Jonathan Koh of UOB Kay Hian has raised his target price for CapitaLand Integrated Commercial Trust from $2.95 to $3.06",
+     "upside": 0.3846153846153846,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Maybank Research",
+     "rating": "Buy",
+     "target": 2.6,
+     "date": "2026-04-20",
+     "url": "https://sginvestors.io/analysts/research/2026/04/capitaland-integrated-commercial-trust-maybank-research-2026-04-20",
+     "site": "sginvestors.io",
+     "quote": "Target Price: SGD 2.60 (9% upside from current price SGD 2.39)",
+     "upside": 0.17647058823529416,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "JP Morgan",
+     "rating": "Overweight",
+     "target": 2.75,
+     "date": "2026-02-20",
+     "url": "https://www.theedgesingapore.com/capital/brokers-calls/jp-morgan-raises-cicts-target-price-275-following-surprise-dpu-growth",
+     "site": "theedgesingapore.com",
+     "quote": "JP Morgan raises CICT's target price to $2.75 following surprise DPU growth",
+     "upside": 0.24434389140271495,
+     "flags": [],
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "J.P. Morgan",
+     "rating": "Overweight",
+     "target": 2.75,
+     "date": "2026-02-20",
+     "url": "https://alfi.dev.theedgesingapore.com/capital/brokers-calls/jp-morgan-raises-cicts-target-price-275-following-surprise-dpu-growth",
+     "site": "alfi.dev.theedgesingapore.com",
+     "quote": "JP Morgan maintains an overweight rating with a higher price target of $2.75",
+     "upside": 0.24434389140271495,
+     "flags": [],
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "OCBC (Andy Wong)",
+     "rating": "Buy",
+     "target": 2.67,
+     "date": "2026-02-05",
+     "url": "https://www.theedgesingapore.com/capital/investing-ideas/might-and-mighty-cict-sees-more-upgrades-after-fy2025-beat",
+     "site": "theedgesingapore.com",
+     "quote": "Wong has raised his fair value from $2.55 to $2.67",
+     "upside": 0.20814479638009042,
+     "flags": [],
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    }
+   ],
+   "figures": [
+    {
+     "symbol": "J69U.SI",
+     "metric": "occupancy",
+     "value": 0.997,
+     "period": "FY2026 (ended 30 Sep 2026)",
+     "date": "2026-12-07",
+     "url": "https://thesmartinvestor.com.sg/2026-year-in-review-top-3-sgx-blue-chip-reits-that-hiked-their-dpu/",
+     "site": "thesmartinvestor.com.sg",
+     "quote": "Retail committed occupancy stood at 99.7% as at 30 September 2026",
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "symbol": "J69U.SI",
+     "metric": "gearing",
+     "value": 0.387,
+     "period": "FY2026 (ended 30 Sep 2026)",
+     "date": "2026-12-07",
+     "url": "https://thesmartinvestor.com.sg/2026-year-in-review-top-3-sgx-blue-chip-reits-that-hiked-their-dpu/",
+     "site": "thesmartinvestor.com.sg",
+     "quote": "Repaying borrowings with the proceeds will cut aggregate leverage from 38.7% to 36.8%",
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "symbol": "C38U.SI",
+     "metric": "gearing",
+     "value": 0.397,
+     "period": "3Q 2026",
+     "date": "2026-10-30",
+     "url": "https://thesmartinvestor.com.sg/capitaland-reits-q3-2026-updates-what-singapore-investors-need-to-know/",
+     "site": "thesmartinvestor.com.sg",
+     "quote": "Aggregate leverage stood at 39.7%, with the average cost of debt easing to 2.8%.",
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "symbol": "C38U.SI",
+     "metric": "occupancy",
+     "value": 0.961,
+     "period": "3Q 2026",
+     "date": "2026-10-30",
+     "url": "https://thesmartinvestor.com.sg/capitaland-reits-q3-2026-updates-what-singapore-investors-need-to-know/",
+     "site": "thesmartinvestor.com.sg",
+     "quote": "Portfolio committed occupancy improved to 96.1%",
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "symbol": "A17U.SI",
+     "metric": "gearing",
+     "value": 0.418,
+     "period": "3Q 2026",
+     "date": "2026-10-30",
+     "url": "https://thesmartinvestor.com.sg/capitaland-reits-q3-2026-updates-what-singapore-investors-need-to-know/",
+     "site": "thesmartinvestor.com.sg",
+     "quote": "If the proceeds are used to repay debt, aggregate leverage would fall from 41.8% to about 41%.",
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "symbol": "A17U.SI",
+     "metric": "occupancy",
+     "value": 0.9009999999999999,
+     "period": "3Q 2026",
+     "date": "2026-10-30",
+     "url": "https://thesmartinvestor.com.sg/capitaland-reits-q3-2026-updates-what-singapore-investors-need-to-know/",
+     "site": "thesmartinvestor.com.sg",
+     "quote": "Portfolio occupancy improved to 90.1%, up from 89.1% in the prior quarter.",
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "symbol": "C38U.SI",
+     "metric": "interestCover",
+     "value": 3.9,
+     "period": "1H 2026",
+     "date": "2026-09-30",
+     "url": "https://thesmartinvestor.com.sg/unlocking-cicts-growth-engine-from-aeis-to-a-s1-1b-hougang-expansion/",
+     "site": "thesmartinvestor.com.sg",
+     "quote": "Interest cover rose to 3.9 times from 3.3 times",
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "symbol": "C38U.SI",
+     "metric": "wale",
+     "value": 3,
+     "period": "30 Jun 2026",
+     "date": "2026-09-18",
+     "url": "https://thesmartinvestor.com.sg/cict-fct-or-mapletree-industrial-trust-which-reit-is-the-best-buy-today/",
+     "site": "thesmartinvestor.com.sg",
+     "quote": "CICT (3.0 years) and FCT (1.7 years) maintain shorter WALEs to capture market rent resets.",
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "symbol": "J69U.SI",
+     "metric": "wale",
+     "value": 1.7,
+     "period": "30 Jun 2026",
+     "date": "2026-09-18",
+     "url": "https://thesmartinvestor.com.sg/cict-fct-or-mapletree-industrial-trust-which-reit-is-the-best-buy-today/",
+     "site": "thesmartinvestor.com.sg",
+     "quote": "CICT (3.0 years) and FCT (1.7 years) maintain shorter WALEs to capture market rent resets.",
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "symbol": "J69U.SI",
+     "metric": "distYield",
+     "value": 0.057999999999999996,
+     "period": "30 Jun 2026",
+     "date": "2026-09-18",
+     "url": "https://thesmartinvestor.com.sg/cict-fct-or-mapletree-industrial-trust-which-reit-is-the-best-buy-today/",
+     "site": "thesmartinvestor.com.sg",
+     "quote": "MIT leads on headline yield at about 6.6%, followed by FCT at 5.8%, and CICT at 4.7%.",
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "symbol": "J69U.SI",
+     "metric": "interestCover",
+     "value": 3.7,
+     "period": "3Q FY2026 (as at 30 Jun 2026)",
+     "date": "2026-09-18",
+     "url": "https://thesmartinvestor.com.sg/cict-fct-or-mapletree-industrial-trust-which-reit-is-the-best-buy-today/",
+     "site": "thesmartinvestor.com.sg",
+     "quote": "Interest Coverage Ratio (ICR) ... 3.7x",
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "symbol": "C38U.SI",
+     "metric": "distYield",
+     "value": 0.051,
+     "period": "1H 2026",
+     "date": "2026-08-12",
+     "url": "https://www.capitaland.com/en/about-capitaland/newsroom/news-releases/international/2026/august/cict-delivers-7-1--growth-in-1h-2026-distribution-per-unit-to-6-.html",
+     "site": "capitaland.com",
+     "quote": "Based on the closing price of S$2.37 per unit on 30 June 2026, CICT's annualised distribution yield is 5.1%.",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "A17U.SI",
+     "metric": "distYield",
+     "value": 0.06,
+     "period": "1H 2026",
+     "date": "2026-08-10",
+     "url": "https://www.capitaland.com/en/about-capitaland/newsroom/news-releases/international/2026/august/CLARs_1H2026_distributable_income_increases_by_8-6pc_yoy_to_SGD359-4_million.html",
+     "site": "capitaland.com",
+     "quote": "CLAR's annualised distribution yield will be approximately 6.0%.",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "A17U.SI",
+     "metric": "wale",
+     "value": 4,
+     "period": "1H 2026",
+     "date": "2026-08-10",
+     "url": "https://www.capitaland.com/en/about-capitaland/newsroom/news-releases/international/2026/august/CLARs_1H2026_distributable_income_increases_by_8-6pc_yoy_to_SGD359-4_million.html",
+     "site": "capitaland.com",
+     "quote": "As at 30 June 2026, the weighted average lease expiry (WALE) by gross rental income of CLAR's portfolio was 4.0 years.",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "symbol": "N2IU.SI",
+     "metric": "occupancy",
+     "value": 0.8440000000000001,
+     "period": "1Q FY26/27",
+     "date": "2026-07-30",
+     "url": "https://links.sgx.com/1.0.0/corporate-announcements/NZ0OD71RR7EL9DQB/897935_20260630_MPACT%201Q%20FY2627%20Results%20Presentation.pdf",
+     "site": "links.sgx.com",
+     "quote": "portfolio committed occupancy of 84.4%",
+     "check": "not-found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "symbol": "N2IU.SI",
+     "metric": "wale",
+     "value": 2.3,
+     "period": "1Q FY26/27",
+     "date": "2026-07-30",
+     "url": "https://links.sgx.com/1.0.0/corporate-announcements/NZ0OD71RR7EL9DQB/897935_20260630_MPACT%201Q%20FY2627%20Results%20Presentation.pdf",
+     "site": "links.sgx.com",
+     "quote": "WALE of 2.3 years",
+     "check": "not-found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "symbol": "N2IU.SI",
+     "metric": "gearing",
+     "value": 0.365,
+     "period": "FY2025/26 (ended 31 Mar 2026)",
+     "date": "2026-04-29",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/mapletree-pan-asia-commercial-trust-071056086.html",
+     "site": "finance.yahoo.com",
+     "quote": "MPCMF maintained a strong capital management position with a gearing ratio of 36.5%",
+     "check": "found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "symbol": "N2IU.SI",
+     "metric": "interestCover",
+     "value": 3.2,
+     "period": "FY2025/26 (ended 31 Mar 2026)",
+     "date": "2026-04-29",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/mapletree-pan-asia-commercial-trust-071056086.html",
+     "site": "finance.yahoo.com",
+     "quote": "Interest Coverage Ratio: 3.2 times",
+     "check": "found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "symbol": "N2IU.SI",
+     "metric": "distYield",
+     "value": 0.059000000000000004,
+     "period": "as of Feb 2026",
+     "date": "2026-02-19",
+     "url": "https://thesmartinvestor.com.sg/are-your-dividends-safe-a-closer-look-at-cict-fct-and-mpact/",
+     "site": "thesmartinvestor.com.sg",
+     "quote": "At S$1.44, the REIT offers the highest yield among the trio at 5.9%",
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    }
+   ],
+   "dropped": [],
+   "notes": "I could verify only one broker's CICT target (DBS) with a direct quote from an allowed site; sginvestors.io rendered blank on fetch, theedgesingapore.com and uobkayhian.com/uobkh.com blocked the fetch (403/permission-denied), and cgsi.com, maybank.com, ocbcsecurities.com and phillip.com.sg/poems.com",
+   "researchedAt": "2026-12-16T10:55:28.909Z",
+   "researchError": null,
+   "model": "claude-sonnet-5",
+   "sites": 26,
+   "sectorRows": [
+    {
+     "key": "gearing",
+     "label": "Gearing, aggregate leverage",
+     "unit": "%",
+     "value": 0.397,
+     "source": {
+      "symbol": "C38U.SI",
+      "metric": "gearing",
+      "value": 0.397,
+      "period": "3Q 2026",
+      "date": "2026-10-30",
+      "url": "https://thesmartinvestor.com.sg/capitaland-reits-q3-2026-updates-what-singapore-investors-need-to-know/",
+      "site": "thesmartinvestor.com.sg",
+      "quote": "Aggregate leverage stood at 39.7%, with the average cost of debt easing to 2.8%.",
+      "foundAt": "2026-12-16",
+      "check": "blocked"
+     },
+     "peers": 0.387,
+     "peerCount": 3,
+     "vsPeers": "in line"
+    },
+    {
+     "key": "distYield",
+     "label": "Distribution yield",
+     "unit": "%",
+     "value": 0.051,
+     "source": {
+      "symbol": "C38U.SI",
+      "metric": "distYield",
+      "value": 0.051,
+      "period": "1H 2026",
+      "date": "2026-08-12",
+      "url": "https://www.capitaland.com/en/about-capitaland/newsroom/news-releases/international/2026/august/cict-delivers-7-1--growth-in-1h-2026-distribution-per-unit-to-6-.html",
+      "site": "capitaland.com",
+      "quote": "Based on the closing price of S$2.37 per unit on 30 June 2026, CICT's annualised distribution yield is 5.1%.",
+      "foundAt": "2026-12-16",
+      "check": "found"
+     },
+     "peers": 0.059000000000000004,
+     "peerCount": 3,
+     "vsPeers": "worse"
+    },
+    {
+     "key": "occupancy",
+     "label": "Portfolio occupancy",
+     "unit": "%",
+     "value": 0.961,
+     "source": {
+      "symbol": "C38U.SI",
+      "metric": "occupancy",
+      "value": 0.961,
+      "period": "3Q 2026",
+      "date": "2026-10-30",
+      "url": "https://thesmartinvestor.com.sg/capitaland-reits-q3-2026-updates-what-singapore-investors-need-to-know/",
+      "site": "thesmartinvestor.com.sg",
+      "quote": "Portfolio committed occupancy improved to 96.1%",
+      "foundAt": "2026-12-16",
+      "check": "blocked"
+     },
+     "peers": 0.949,
+     "peerCount": 2,
+     "vsPeers": "better"
+    },
+    {
+     "key": "wale",
+     "label": "Weighted average lease expiry",
+     "unit": "years",
+     "value": 3,
+     "source": {
+      "symbol": "C38U.SI",
+      "metric": "wale",
+      "value": 3,
+      "period": "30 Jun 2026",
+      "date": "2026-09-18",
+      "url": "https://thesmartinvestor.com.sg/cict-fct-or-mapletree-industrial-trust-which-reit-is-the-best-buy-today/",
+      "site": "thesmartinvestor.com.sg",
+      "quote": "CICT (3.0 years) and FCT (1.7 years) maintain shorter WALEs to capture market rent resets.",
+      "foundAt": "2026-12-16",
+      "check": "blocked"
+     },
+     "peers": 2.85,
+     "peerCount": 2,
+     "vsPeers": "in line"
+    },
+    {
+     "key": "interestCover",
+     "label": "Interest coverage",
+     "unit": "x",
+     "value": 3.9,
+     "source": {
+      "symbol": "C38U.SI",
+      "metric": "interestCover",
+      "value": 3.9,
+      "period": "1H 2026",
+      "date": "2026-09-30",
+      "url": "https://thesmartinvestor.com.sg/unlocking-cicts-growth-engine-from-aeis-to-a-s1-1b-hougang-expansion/",
+      "site": "thesmartinvestor.com.sg",
+      "quote": "Interest cover rose to 3.9 times from 3.3 times",
+      "check": "blocked",
+      "foundAt": "2026-12-16"
+     },
+     "peers": 3.45,
+     "peerCount": 2,
+     "vsPeers": "better"
+    }
+   ],
+   "summary": [
+    "Stronger than its peers on earnings growth, year on year (65.4% vs −2.7%) and net profit margin (73.7% vs 47.3%).",
+    "Weaker than its peers on free cash flow yield (−11.0% vs 5.0%) and dividend yield (2.7% vs 7.1%).",
+    "Priced dearer than its peers: P/E, last 12 months 13.8× vs 12.3×; P/E, next 12 months 18.1× vs 14.3×; Price to book 1.0× vs 0.9×.",
+    "6 published targets found, averaging S$2.76: +25.0% from today's price. Yahoo's 16 analysts average S$2.67."
+   ],
+   "researchTriedAt": "2026-12-16T07:43:56.227Z"
+  },
+  "C6L.SI": {
+   "symbol": "C6L.SI",
+   "name": "Singapore Airlines",
+   "market": "SGX",
+   "kind": "airline",
+   "peerNote": "Asia-Pacific airlines",
+   "currency": "SGD",
+   "price": 6.92,
+   "marketCap": 21819926528,
+   "consensus": {
+    "mean": 6.994,
+    "median": 7.06,
+    "high": 8.2,
+    "low": 5.8,
+    "n": 15
+   },
+   "standing": {
+    "rows": [
+     {
+      "key": "pe",
+      "label": "P/E, last 12 months",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 20.352942,
+      "peers": 11.649231499999999,
+      "peerCount": 4,
+      "index": 9.842408,
+      "vsPeers": "dearer",
+      "vsIndex": "dearer"
+     },
+     {
+      "key": "forwardPE",
+      "label": "P/E, next 12 months",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 18.70776,
+      "peers": 7.8071475,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "dearer",
+      "vsIndex": null
+     },
+     {
+      "key": "pb",
+      "label": "Price to book",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 1.3266871,
+      "peers": 1.30925475,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "in line",
+      "vsIndex": null
+     },
+     {
+      "key": "yield",
+      "label": "Dividend yield",
+      "unit": "%",
+      "group": "Valuation",
+      "value": 0.035099998,
+      "peers": 0.033049999,
+      "peerCount": 4,
+      "index": 0.035,
+      "vsPeers": "in line",
+      "vsIndex": "in line"
+     },
+     {
+      "key": "roe",
+      "label": "Return on equity",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.06831,
+      "peers": 0.184420005,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "worse",
+      "vsIndex": null
+     },
+     {
+      "key": "netMargin",
+      "label": "Net profit margin",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.04875,
+      "peers": 0.05475,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "in line",
+      "vsIndex": null
+     },
+     {
+      "key": "opMargin",
+      "label": "Operating margin",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.09651,
+      "peers": 0.0817,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "in line",
+      "vsIndex": null
+     },
+     {
+      "key": "revenueGrowth",
+      "label": "Revenue growth, year on year",
+      "unit": "%",
+      "group": "Growth",
+      "value": 0.168,
+      "peers": 0.131,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "earningsGrowth",
+      "label": "Earnings growth, year on year",
+      "unit": "%",
+      "group": "Growth",
+      "value": -0.468,
+      "peers": -0.079,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "worse",
+      "vsIndex": null
+     },
+     {
+      "key": "debtToEquity",
+      "label": "Debt to equity",
+      "unit": "%",
+      "group": "Balance sheet",
+      "value": 0.59338,
+      "peers": 0.9635849999999999,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "currentRatio",
+      "label": "Current ratio",
+      "unit": "x",
+      "group": "Balance sheet",
+      "value": 0.883,
+      "peers": 0.9515,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "in line",
+      "vsIndex": null
+     },
+     {
+      "key": "fcfYield",
+      "label": "Free cash flow yield",
+      "unit": "%",
+      "group": "Balance sheet",
+      "value": 0.040235011372445256,
+      "peers": 0.005101733604035923,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "beta",
+      "label": "Beta: how much it swings with the market",
+      "unit": "x",
+      "group": "Risk",
+      "value": 0.463,
+      "peers": 0.389,
+      "peerCount": 4,
+      "index": 1,
+      "vsPeers": null,
+      "vsIndex": null
+     }
+    ],
+    "peers": [
+     {
+      "symbol": "0293.HK",
+      "name": "CATHAY PAC AIR",
+      "values": {
+       "pe": 7.149759,
+       "forwardPE": 7.318581,
+       "pb": 1.5512,
+       "yield": 0.060599998,
+       "roe": 0.24471001,
+       "netMargin": 0.102819994,
+       "opMargin": 0.11295,
+       "revenueGrowth": 0.253,
+       "earningsGrowth": 0.815,
+       "debtToEquity": 1.09425,
+       "currentRatio": 0.437,
+       "fcfYield": 0.17180145603483138,
+       "beta": 0.353
+      }
+     },
+     {
+      "symbol": "QAN.AX",
+      "name": "QANTAS FPO [QAN]",
+      "values": {
+       "pe": 11.588236,
+       "forwardPE": 8.295714,
+       "pb": 9.899498,
+       "yield": 0.0399,
+       "roe": 1.12724,
+       "netMargin": 0.05052,
+       "opMargin": 0.08771,
+       "revenueGrowth": 0.079,
+       "earningsGrowth": -0.464,
+       "debtToEquity": 6.88298,
+       "currentRatio": 0.432,
+       "fcfYield": -0.029394471827040403,
+       "beta": 0.593
+      }
+     },
+     {
+      "symbol": "9201.T",
+      "name": "JAPAN AIRLINES CO LTD",
+      "values": {
+       "pe": 15.803583,
+       "forwardPE": 14.906084,
+       "pb": 1.0673095,
+       "yield": 0.026199998,
+       "roe": 0.08314,
+       "netMargin": 0.05124,
+       "opMargin": 0.06914,
+       "revenueGrowth": 0.131,
+       "earningsGrowth": -0.156,
+       "debtToEquity": 0.47814,
+       "currentRatio": 1.466,
+       "fcfYield": 0.0361176972242159,
+       "beta": 0.364
+      }
+     },
+     {
+      "symbol": "9202.T",
+      "name": "ANA HOLDINGS INC",
+      "values": {
+       "pe": 11.710227,
+       "forwardPE": 7.295987,
+       "pb": 1.0617647,
+       "yield": 0.0173,
+       "roe": 0.12413,
+       "netMargin": 0.05826,
+       "opMargin": 0.07569,
+       "revenueGrowth": 0.131,
+       "earningsGrowth": -0.002,
+       "debtToEquity": 0.83292,
+       "currentRatio": 1.535,
+       "fcfYield": -0.025914230016144055,
+       "beta": 0.414
+      }
+     }
+    ],
+    "missingPeers": []
+   },
+   "history": [
+    {
+     "key": "netIncome",
+     "label": "Net income",
+     "unit": "money",
+     "from": "2023",
+     "to": "2026",
+     "first": 2156800000,
+     "last": 1184000000,
+     "years": 3,
+     "change": -0.18119476776640842,
+     "dir": "falling",
+     "good": false,
+     "points": [
+      [
+       "2023",
+       2156800000
+      ],
+      [
+       "2024",
+       2674800000
+      ],
+      [
+       "2025",
+       2778000000
+      ],
+      [
+       "2026",
+       1184000000
+      ]
+     ]
+    },
+    {
+     "key": "roe",
+     "label": "Return on equity",
+     "unit": "%",
+     "from": "2023",
+     "to": "2026",
+     "first": 0.10860949829542307,
+     "last": 0.06859115846063829,
+     "years": 3,
+     "change": -0.04001833983478478,
+     "dir": "falling",
+     "good": false,
+     "points": [
+      [
+       "2023",
+       0.10860949829542307
+      ],
+      [
+       "2024",
+       0.1637174912320433
+      ],
+      [
+       "2025",
+       0.17743769241578417
+      ],
+      [
+       "2026",
+       0.06859115846063829
+      ]
+     ]
+    },
+    {
+     "key": "debtToEquity",
+     "label": "Debt to equity",
+     "unit": "%",
+     "from": "2023",
+     "to": "2026",
+     "first": 0.7724377212550924,
+     "last": 0.6166657976908416,
+     "years": 3,
+     "change": -0.15577192356425074,
+     "dir": "falling",
+     "good": true,
+     "points": [
+      [
+       "2023",
+       0.7724377212550924
+      ],
+      [
+       "2024",
+       0.8231168020369815
+      ],
+      [
+       "2025",
+       0.8248681033711884
+      ],
+      [
+       "2026",
+       0.6166657976908416
+      ]
+     ]
+    },
+    {
+     "key": "fcf",
+     "label": "Free cash flow",
+     "unit": "money",
+     "from": "2023",
+     "to": "2026",
+     "first": 7442300000,
+     "last": 2354100000,
+     "years": 3,
+     "change": -0.3186463633250436,
+     "dir": "falling",
+     "good": false,
+     "points": [
+      [
+       "2023",
+       7442300000
+      ],
+      [
+       "2024",
+       3714800000
+      ],
+      [
+       "2025",
+       2834000000
+      ],
+      [
+       "2026",
+       2354100000
+      ]
+     ]
+    }
+   ],
+   "fundamentalsAt": "2026-12-16T10:41:50.469Z",
+   "fundamentalsError": null,
+   "targets": [
+    {
+     "firm": "Phillip Securities (PhillipCapital)",
+     "rating": "Neutral",
+     "target": 6.74,
+     "date": "2026-12-07",
+     "url": "https://www.poems.com.sg/stock-research/sector-report/singapore-air-transport-nov26-long-haul-and-cargo-to-soften-domestic-weakness/",
+     "site": "poems.com.sg",
+     "quote": "We lower our TP for SIA to S$6.74 (prev. S$7.02), and cut FY28e net profit by 12.2%.",
+     "upside": -0.026011560693641522,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "DBS Group Research",
+     "rating": "Hold",
+     "target": 7.3,
+     "date": "2026-12-02",
+     "url": "https://www.theedgesingapore.com/capital/brokers-calls/sum-dbs-maintains-hold-and-730-target-price-sia-following-121-bil-new",
+     "site": "theedgesingapore.com",
+     "quote": "DBS maintains 'hold' and $7.30 target price on SIA following $1.21 bil new investment in Air India",
+     "upside": 0.054913294797687806,
+     "flags": [],
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "Citi",
+     "rating": "Sell",
+     "target": 6.38,
+     "date": "2026-02-10",
+     "url": "https://www.theedgesingapore.com/capital/brokers-calls/citi-keeps-sell-sia-higher-tp-638-stabilising-yield-and-encouraging-outlook",
+     "site": "theedgesingapore.com",
+     "quote": "Citi keeps 'sell' on SIA at higher TP of $6.38 on stabilising yield",
+     "upside": -0.0780346820809249,
+     "flags": [],
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    }
+   ],
+   "figures": [
+    {
+     "symbol": "C6L.SI",
+     "metric": "loadFactor",
+     "value": 0.878,
+     "period": "October 2026",
+     "date": "2026-11-16",
+     "url": "https://www.singaporeair.com/en_UK/au/about-us/information-for-investors/operating-statistics/operating-statistics-oct26/",
+     "site": "singaporeair.com",
+     "quote": "The resulting PLF of 87.8% compares with 87.3% in October 2025.",
+     "foundAt": "2026-12-16",
+     "check": "not-found"
+    },
+    {
+     "symbol": "0293.HK",
+     "metric": "loadFactor",
+     "value": 0.875,
+     "period": "H1 2026",
+     "date": "2026-08-05",
+     "url": "https://finance.yahoo.com/quote/0293.HK/earnings/0293.HK-H1-2026-earnings_call-594469.html",
+     "site": "finance.yahoo.com",
+     "quote": "The passenger numbers come through in the load factor at 87.5%, and the executive said that is actually our record since 2025.",
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "symbol": "QAN.AX",
+     "metric": "loadFactor",
+     "value": 0.85,
+     "period": "1H FY2026 (Jul-Dec 2025)",
+     "date": "2026-02-26",
+     "url": "https://finance.yahoo.com/news/qantas-first-half-net-profit-074335114.html",
+     "site": "finance.yahoo.com",
+     "quote": "the group's seat factor slipped 0.8 percentage points to 85%",
+     "check": "found",
+     "foundAt": "2026-12-16"
+    }
+   ],
+   "dropped": [],
+   "notes": "I could only verify two brokers' latest targets (DBS and Phillip Securities) directly on the approved sites with a verbatim quote; other brokers' recent SIA calls (e.g. UOB Kay Hian, OCBC, Maybank, CGS International) were reported only on sites outside the approved list (uobkh.com.sg, ocbc.com, long",
+   "researchedAt": "2026-12-16T10:52:36.116Z",
+   "researchError": null,
+   "model": "claude-sonnet-5",
+   "sites": 21,
+   "sectorRows": [
+    {
+     "key": "loadFactor",
+     "label": "Passenger load factor",
+     "unit": "%",
+     "value": null,
+     "source": null,
+     "peers": 0.8625,
+     "peerCount": 2,
+     "vsPeers": null
+    }
+   ],
+   "summary": [
+    "Stronger than its peers on debt to equity (59.3% vs 96.4%) and revenue growth, year on year (16.8% vs 13.1%).",
+    "Weaker than its peers on earnings growth, year on year (−46.8% vs −7.9%) and return on equity (6.8% vs 18.4%).",
+    "Priced dearer than its peers: P/E, last 12 months 20.4× vs 11.6×; P/E, next 12 months 18.7× vs 7.8×.",
+    "3 published targets found, averaging S$6.81: −1.6% from today's price. Yahoo's 15 analysts average S$6.99."
+   ]
+  },
+  "BN4.SI": {
+   "symbol": "BN4.SI",
+   "name": "Keppel",
+   "market": "SGX",
+   "kind": "general",
+   "peerNote": "No close match: Singapore groups with infrastructure, real estate or asset management arms",
+   "currency": "SGD",
+   "price": 8.33,
+   "marketCap": 14893207552,
+   "consensus": {
+    "mean": 11.96071,
+    "median": 12.3,
+    "high": 14.46,
+    "low": 6.94,
+    "n": 14
+   },
+   "standing": {
+    "rows": [
+     {
+      "key": "pe",
+      "label": "P/E, last 12 months",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 18.931818,
+      "peers": 34.61111,
+      "peerCount": 4,
+      "index": 9.842408,
+      "vsPeers": "cheaper",
+      "vsIndex": "dearer"
+     },
+     {
+      "key": "forwardPE",
+      "label": "P/E, next 12 months",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 14.189591,
+      "peers": 13.616033,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "in line",
+      "vsIndex": null
+     },
+     {
+      "key": "pb",
+      "label": "Price to book",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 1.4875,
+      "peers": 1.45327145,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "in line",
+      "vsIndex": null
+     },
+     {
+      "key": "yield",
+      "label": "Dividend yield",
+      "unit": "%",
+      "group": "Valuation",
+      "value": 0.0404,
+      "peers": 0.03905,
+      "peerCount": 4,
+      "index": 0.035,
+      "vsPeers": "in line",
+      "vsIndex": "better"
+     },
+     {
+      "key": "roe",
+      "label": "Return on equity",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.071440004,
+      "peers": 0.08871000000000001,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "in line",
+      "vsIndex": null
+     },
+     {
+      "key": "netMargin",
+      "label": "Net profit margin",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.0858,
+      "peers": 0.065815,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "in line",
+      "vsIndex": null
+     },
+     {
+      "key": "opMargin",
+      "label": "Operating margin",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.11376,
+      "peers": 0.11112,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "in line",
+      "vsIndex": null
+     },
+     {
+      "key": "revenueGrowth",
+      "label": "Revenue growth, year on year",
+      "unit": "%",
+      "group": "Growth",
+      "value": 0.246,
+      "peers": 0.045,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "earningsGrowth",
+      "label": "Earnings growth, year on year",
+      "unit": "%",
+      "group": "Growth",
+      "value": -0.587,
+      "peers": 0.07700000000000001,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "worse",
+      "vsIndex": null
+     },
+     {
+      "key": "debtToEquity",
+      "label": "Debt to equity",
+      "unit": "%",
+      "group": "Balance sheet",
+      "value": 1.03652,
+      "peers": 1.12702,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "in line",
+      "vsIndex": null
+     },
+     {
+      "key": "currentRatio",
+      "label": "Current ratio",
+      "unit": "x",
+      "group": "Balance sheet",
+      "value": 1.188,
+      "peers": 1.0675,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "fcfYield",
+      "label": "Free cash flow yield",
+      "unit": "%",
+      "group": "Balance sheet",
+      "value": 0.023462666909055106,
+      "peers": 0.03326674559330683,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "in line",
+      "vsIndex": null
+     },
+     {
+      "key": "beta",
+      "label": "Beta: how much it swings with the market",
+      "unit": "x",
+      "group": "Risk",
+      "value": 0.581,
+      "peers": 0.3085,
+      "peerCount": 4,
+      "index": 1,
+      "vsPeers": null,
+      "vsIndex": null
+     }
+    ],
+    "peers": [
+     {
+      "symbol": "U96.SI",
+      "name": "Sembcorp Ind",
+      "values": {
+       "pe": 19,
+       "forwardPE": 10.170976,
+       "pb": 2.0423453,
+       "yield": 0.0357,
+       "roe": 0.11178,
+       "netMargin": 0.090220004,
+       "opMargin": 0.12357,
+       "revenueGrowth": 0.282,
+       "earningsGrowth": -0.719,
+       "debtToEquity": 2.67426,
+       "currentRatio": 1.156,
+       "fcfYield": -0.056502624945179866,
+       "beta": 0.034
+      }
+     },
+     {
+      "symbol": "S63.SI",
+      "name": "ST Engineering",
+      "values": {
+       "pe": 50.22222,
+       "forwardPE": 23.200903,
+       "pb": 11.174289,
+       "yield": 0.0223,
+       "roe": 0.20747,
+       "netMargin": 0.04399,
+       "opMargin": 0.09867,
+       "revenueGrowth": 0.111,
+       "earningsGrowth": 0.272,
+       "debtToEquity": 1.64553,
+       "currentRatio": 0.954,
+       "fcfYield": 0.03119215185646393,
+       "beta": 0.212
+      }
+     },
+     {
+      "symbol": "9CI.SI",
+      "name": "CapitaLandInvest",
+      "values": {
+       "pe": 54.250004,
+       "forwardPE": 17.06109,
+       "pb": 0.8641976,
+       "yield": 0.0548,
+       "roe": 0.0159,
+       "netMargin": 0.08764,
+       "opMargin": 0.28612,
+       "revenueGrowth": -0.021,
+       "earningsGrowth": 0.14,
+       "debtToEquity": 0.60851,
+       "currentRatio": 0.979,
+       "fcfYield": 0.035341339330149726,
+       "beta": 0.618
+      }
+     },
+     {
+      "symbol": "J36.SI",
+      "name": "JMH USD",
+      "values": {
+       "pe": 14.944591,
+       "forwardPE": 9.528712,
+       "pb": 0.5839597,
+       "yield": 0.0424,
+       "roe": 0.06564,
+       "netMargin": 0.033970002,
+       "opMargin": 0.08457,
+       "revenueGrowth": -0.068,
+       "earningsGrowth": 0.014,
+       "debtToEquity": 0.33283999999999997,
+       "currentRatio": 1.254,
+       "fcfYield": 0.22606004916385514,
+       "beta": 0.405
+      }
+     }
+    ],
+    "missingPeers": []
+   },
+   "history": [
+    {
+     "key": "netIncome",
+     "label": "Net income",
+     "unit": "money",
+     "from": "2022",
+     "to": "2025",
+     "first": 938217000,
+     "last": 800108000,
+     "years": 3,
+     "change": -0.05169413117455579,
+     "dir": "falling",
+     "good": false,
+     "points": [
+      [
+       "2022",
+       938217000
+      ],
+      [
+       "2023",
+       4078252000
+      ],
+      [
+       "2024",
+       951720000
+      ],
+      [
+       "2025",
+       800108000
+      ]
+     ]
+    },
+    {
+     "key": "roe",
+     "label": "Return on equity",
+     "unit": "%",
+     "from": "2022",
+     "to": "2025",
+     "first": 0.08102200559941554,
+     "last": 0.0736468775683758,
+     "years": 3,
+     "change": -0.007375128031039735,
+     "dir": "flat",
+     "good": null,
+     "points": [
+      [
+       "2022",
+       0.08102200559941554
+      ],
+      [
+       "2023",
+       0.3808260781950669
+      ],
+      [
+       "2024",
+       0.08531230352004236
+      ],
+      [
+       "2025",
+       0.0736468775683758
+      ]
+     ]
+    },
+    {
+     "key": "debtToEquity",
+     "label": "Debt to equity",
+     "unit": "%",
+     "from": "2022",
+     "to": "2025",
+     "first": 0.8963877552077846,
+     "last": 1.0526364186381345,
+     "years": 3,
+     "change": 0.15624866343034993,
+     "dir": "rising",
+     "good": false,
+     "points": [
+      [
+       "2022",
+       0.8963877552077846
+      ],
+      [
+       "2023",
+       1.0401662644801615
+      ],
+      [
+       "2024",
+       1.0821489033695546
+      ],
+      [
+       "2025",
+       1.0526364186381345
+      ]
+     ]
+    },
+    {
+     "key": "fcf",
+     "label": "Free cash flow",
+     "unit": "money",
+     "from": "2022",
+     "to": "2025",
+     "first": -436624000,
+     "last": 147669000,
+     "years": 3,
+     "change": null,
+     "dir": "rising",
+     "good": true,
+     "points": [
+      [
+       "2022",
+       -436624000
+      ],
+      [
+       "2023",
+       -862661000
+      ],
+      [
+       "2024",
+       -411075000
+      ],
+      [
+       "2025",
+       147669000
+      ]
+     ]
+    }
+   ],
+   "fundamentalsAt": "2026-12-16T10:41:50.469Z",
+   "fundamentalsError": null,
+   "targets": [
+    {
+     "firm": "Phillip Securities Research",
+     "rating": "BUY",
+     "target": 13.8,
+     "date": "2026-12-03",
+     "url": "https://www.poems.com.sg/market-journal/keppels-starhub-deal-brings-liquidity-in-and-debt-and-losses-out/",
+     "site": "poems.com.sg",
+     "quote": "Phillip Securities Research maintains its BUY recommendation with an unchanged target price of S$13.80.",
+     "upside": 0.6566626650660266,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Macquarie (Equity Research)",
+     "rating": "Underperform",
+     "target": 6.94,
+     "date": "2026-11-25",
+     "url": "https://www.theedgesingapore.com/capital/brokers-calls/macquarie-downgrades-keppel-slashes-target-price-m1-sale-not-deal-we-had",
+     "site": "theedgesingapore.com",
+     "quote": "downgraded Keppel to \"underperform\" ... and slashed his target price to $6.94 from $12.87",
+     "upside": -0.1668667466986794,
+     "flags": [
+      "far from the analysts' average"
+     ],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "UOB Kay Hian",
+     "rating": "Buy",
+     "target": 11.7,
+     "date": "2026-11-25",
+     "url": "https://www.theedgesingapore.com/capital/brokers-calls/macquarie-downgrades-keppel-slashes-target-price-m1-sale-not-deal-we-had",
+     "site": "theedgesingapore.com",
+     "quote": "Roy Chen, who maintained his \"buy\" call, but trimmed Keppel's target price to S$11.70, from S$11.90",
+     "upside": 0.4045618247298919,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "CGS International",
+     "rating": "Add",
+     "target": 13.52,
+     "date": "2026-10-26",
+     "url": "https://www.theedgesingapore.com/capital/brokers-calls/keppels-500-mil-contract-award-seatrium-win-win-cgsi",
+     "site": "theedgesingapore.com",
+     "quote": "Keppel Ltd (KPLM.SI): Add, target price S$13.52 (last close S$10.00).",
+     "upside": 0.6230492196878752,
+     "flags": [],
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "DBS Group Research",
+     "rating": "BUY",
+     "target": 13.3,
+     "date": "2026-07-28",
+     "url": "https://www.dbs.com.sg/treasures/aics/stock-coverage/templatedata/article/equity/data/en/DBSV/012014/KEP_SP.xml",
+     "site": "dbs.com.sg",
+     "quote": "BUY with a 12-month target price of SGD 13.30, implying 17% upside",
+     "upside": 0.596638655462185,
+     "flags": [],
+     "check": "not-found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "J.P. Morgan",
+     "rating": "Overweight",
+     "target": 12.05,
+     "date": "2026-05-21",
+     "url": "https://www.theedgesingapore.com/capital/brokers-calls/jp-morgan-upgrades-keppel-after-failed-m1-sale",
+     "site": "theedgesingapore.com",
+     "quote": "raised the price target by five cents to $12.05 for end-June 2027",
+     "upside": 0.44657863145258103,
+     "flags": [],
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    }
+   ],
+   "figures": [],
+   "dropped": [
+    {
+     "firm": "Phillip Securities Research",
+     "why": "an older target from the same firm"
+    }
+   ],
+   "notes": "I could only confirm figures, dates and verbatim-quotable text on the permitted sites for Phillip Securities (poems.com.sg, verified directly), and for Macquarie/UOB Kay Hian via a theedgesingapore.com broker-call article (not directly fetchable due to a site block, so the quotes are as indexed/repo",
+   "researchedAt": "2026-12-16T11:00:49.057Z",
+   "researchError": null,
+   "model": "claude-sonnet-5",
+   "sites": 21,
+   "sectorRows": [],
+   "summary": [
+    "Stronger than its peers on revenue growth, year on year (24.6% vs 4.5%) and current ratio (1.2× vs 1.1×).",
+    "Weaker than its peers on earnings growth, year on year (−58.7% vs 7.7%).",
+    "Priced cheaper than its peers: P/E, last 12 months 18.9× vs 34.6×.",
+    "5 published targets found, averaging S$11.60: +39.3% from today's price. Yahoo's 14 analysts average S$11.96."
+   ]
+  },
+  "NVDA": {
+   "symbol": "NVDA",
+   "name": "Nvidia",
+   "market": "US",
+   "kind": "general",
+   "peerNote": "Large chipmakers",
+   "currency": "USD",
+   "price": 119.22,
+   "marketCap": 2861280002048,
+   "consensus": {
+    "mean": 232.0731,
+    "median": 230,
+    "high": 350,
+    "low": 135,
+    "n": 58
+   },
+   "standing": {
+    "rows": [
+     {
+      "key": "pe",
+      "label": "P/E, last 12 months",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 13.27617,
+      "peers": 29.262975499999996,
+      "peerCount": 4,
+      "index": 23.531952,
+      "vsPeers": "cheaper",
+      "vsIndex": "cheaper"
+     },
+     {
+      "key": "forwardPE",
+      "label": "P/E, next 12 months",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 7.1722364,
+      "peers": 13.550325,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "cheaper",
+      "vsIndex": null
+     },
+     {
+      "key": "pb",
+      "label": "Price to book",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 10.757986,
+      "peers": 9.970744,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "in line",
+      "vsIndex": null
+     },
+     {
+      "key": "yield",
+      "label": "Dividend yield",
+      "unit": "%",
+      "group": "Valuation",
+      "value": 0.0081,
+      "peers": 0.0083,
+      "peerCount": 5,
+      "index": 0.0047,
+      "vsPeers": "in line",
+      "vsIndex": "in line"
+     },
+     {
+      "key": "roe",
+      "label": "Return on equity",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 1.17364,
+      "peers": 0.4186,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "netMargin",
+      "label": "Net profit margin",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.62535,
+      "peers": 0.31605,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "opMargin",
+      "label": "Operating margin",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.66082,
+      "peers": 0.20849001,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "revenueGrowth",
+      "label": "Revenue growth, year on year",
+      "unit": "%",
+      "group": "Growth",
+      "value": 1.032,
+      "peers": 0.447,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "earningsGrowth",
+      "label": "Earnings growth, year on year",
+      "unit": "%",
+      "group": "Growth",
+      "value": 1.077,
+      "peers": 0.7665,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "debtToEquity",
+      "label": "Debt to equity",
+      "unit": "%",
+      "group": "Balance sheet",
+      "value": 0.14517,
+      "peers": 0.38108,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "currentRatio",
+      "label": "Current ratio",
+      "unit": "x",
+      "group": "Balance sheet",
+      "value": 4.084,
+      "peers": 2.584,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "fcfYield",
+      "label": "Free cash flow yield",
+      "unit": "%",
+      "group": "Balance sheet",
+      "value": 0.02702903054599499,
+      "peers": 0.019387836650687513,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "in line",
+      "vsIndex": null
+     },
+     {
+      "key": "beta",
+      "label": "Beta: how much it swings with the market",
+      "unit": "x",
+      "group": "Risk",
+      "value": 2.318,
+      "peers": 1.728,
+      "peerCount": 5,
+      "index": 1,
+      "vsPeers": null,
+      "vsIndex": null
+     }
+    ],
+    "peers": [
+     {
+      "symbol": "AMD",
+      "name": "Advanced Micro Devices, Inc.",
+      "values": {
+       "pe": 88.844025,
+       "forwardPE": 23.570007,
+       "pb": 9.970744,
+       "yield": 0,
+       "roe": 0.1196,
+       "netMargin": 0.16769,
+       "opMargin": 0.17820999,
+       "revenueGrowth": 0.447,
+       "earningsGrowth": 0.938,
+       "debtToEquity": 0.13469,
+       "currentRatio": 2.725,
+       "fcfYield": 0.010691013891597758,
+       "beta": 2.573
+      }
+     },
+     {
+      "symbol": "AVGO",
+      "name": "Broadcom Inc.",
+      "values": {
+       "pe": 37.588615,
+       "forwardPE": 11.403831,
+       "pb": 14.867449,
+       "yield": 0.0083,
+       "roe": 0.46925,
+       "netMargin": 0.42679,
+       "opMargin": 0.51745,
+       "revenueGrowth": 0.967,
+       "earningsGrowth": 0.846,
+       "debtToEquity": 0.5086999999999999,
+       "currentRatio": 2.937,
+       "fcfYield": 0.019387836650687513,
+       "beta": 1.503
+      }
+     },
+     {
+      "symbol": "QCOM",
+      "name": "QUALCOMM Incorporated",
+      "values": {
+       "pe": 11.494488,
+       "forwardPE": 12.02171,
+       "pb": 5.147572,
+       "yield": 0.0248,
+       "roe": 0.52814996,
+       "netMargin": 0.31605,
+       "opMargin": 0.20849001,
+       "revenueGrowth": -0.084,
+       "earningsGrowth": null,
+       "debtToEquity": 0.52604,
+       "currentRatio": 1.859,
+       "fcfYield": 0.05830478126534703,
+       "beta": 1.728
+      }
+     },
+     {
+      "symbol": "INTC",
+      "name": "Intel Corporation",
+      "values": {
+       "pe": null,
+       "forwardPE": 28.606306,
+       "pb": 2.3714244,
+       "yield": 0,
+       "roe": -0.0962,
+       "netMargin": -0.20089,
+       "opMargin": 0.10317001,
+       "revenueGrowth": 0.209,
+       "earningsGrowth": -0.327,
+       "debtToEquity": 0.38108,
+       "currentRatio": 2.208,
+       "fcfYield": 0.0029567488988216997,
+       "beta": 2.437
+      }
+     },
+     {
+      "symbol": "TSM",
+      "name": "Taiwan Semiconductor Manufactur",
+      "values": {
+       "pe": 20.937336,
+       "forwardPE": 13.550325,
+       "pb": 60.968636,
+       "yield": 0.0125,
+       "roe": 0.4186,
+       "netMargin": 0.51116,
+       "opMargin": 0.57961,
+       "revenueGrowth": 0.509,
+       "earningsGrowth": 0.687,
+       "debtToEquity": 0.15188000000000001,
+       "currentRatio": 2.584,
+       "fcfYield": 0.633319418570452,
+       "beta": 1.236
+      }
+     }
+    ],
+    "missingPeers": []
+   },
+   "history": [
+    {
+     "key": "netIncome",
+     "label": "Net income",
+     "unit": "money",
+     "from": "2023",
+     "to": "2026",
+     "first": 4368000000,
+     "last": 120067000000,
+     "years": 3,
+     "change": 2.0179613706779187,
+     "dir": "rising",
+     "good": true,
+     "points": [
+      [
+       "2023",
+       4368000000
+      ],
+      [
+       "2024",
+       29760000000
+      ],
+      [
+       "2025",
+       72880000000
+      ],
+      [
+       "2026",
+       120067000000
+      ]
+     ]
+    },
+    {
+     "key": "roe",
+     "label": "Return on equity",
+     "unit": "%",
+     "from": "2023",
+     "to": "2026",
+     "first": 0.19763811592235644,
+     "last": 0.7633333969089534,
+     "years": 3,
+     "change": 0.5656952809865969,
+     "dir": "rising",
+     "good": true,
+     "points": [
+      [
+       "2023",
+       0.19763811592235644
+      ],
+      [
+       "2024",
+       0.6924472986178976
+      ],
+      [
+       "2025",
+       0.9187288060811577
+      ],
+      [
+       "2026",
+       0.7633333969089534
+      ]
+     ]
+    },
+    {
+     "key": "debtToEquity",
+     "label": "Debt to equity",
+     "unit": "%",
+     "from": "2023",
+     "to": "2026",
+     "first": 0.5443645083932853,
+     "last": 0.07018748450344262,
+     "years": 3,
+     "change": -0.47417702388984273,
+     "dir": "falling",
+     "good": true,
+     "points": [
+      [
+       "2023",
+       0.5443645083932853
+      ],
+      [
+       "2024",
+       0.25724789427148775
+      ],
+      [
+       "2025",
+       0.12583357494926065
+      ],
+      [
+       "2026",
+       0.07018748450344262
+      ]
+     ]
+    },
+    {
+     "key": "fcf",
+     "label": "Free cash flow",
+     "unit": "money",
+     "from": "2023",
+     "to": "2026",
+     "first": 3808000000,
+     "last": 96676000000,
+     "years": 3,
+     "change": 1.9390518269164572,
+     "dir": "rising",
+     "good": true,
+     "points": [
+      [
+       "2023",
+       3808000000
+      ],
+      [
+       "2024",
+       27021000000
+      ],
+      [
+       "2025",
+       60853000000
+      ],
+      [
+       "2026",
+       96676000000
+      ]
+     ]
+    }
+   ],
+   "fundamentalsAt": "2026-12-16T10:41:50.469Z",
+   "fundamentalsError": null,
+   "targets": [
+    {
+     "firm": "Bank of America Securities",
+     "rating": "Buy",
+     "target": 180,
+     "date": "2026-12-14",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/bank-america-sends-chilling-warning-162621427.html",
+     "site": "finance.yahoo.com",
+     "quote": "Bank of America Securities lowered its price target on NVIDIA to $180 from $280",
+     "upside": 0.509813789632612,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Evercore ISI",
+     "rating": "In-Line",
+     "target": 151,
+     "date": "2026-12-14",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/evercore-lowers-nvidia-price-target-105753913.html",
+     "site": "finance.yahoo.com",
+     "quote": "Evercore ISI has reduced its price target on Nvidia (NASDAQ:NVDA) from $184 to $151.",
+     "upside": 0.26656601241402456,
+     "flags": [
+      "far from the analysts' average"
+     ],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Morgan Stanley",
+     "rating": "Buy",
+     "target": 260,
+     "date": "2026-12-14",
+     "url": "https://www.tipranks.com/stocks/NVDA/forecast",
+     "site": "tipranks.com",
+     "quote": "Buy $260 +118.08% Reiterated 12/14/26",
+     "upside": 1.1808421405804395,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Melius Research",
+     "rating": "Buy",
+     "target": 210,
+     "date": "2026-12-14",
+     "url": "https://www.tipranks.com/stocks/NVDA/forecast",
+     "site": "tipranks.com",
+     "quote": "Buy $220→$210 +76.14% Reiterated 12/14/26",
+     "upside": 0.7614494212380474,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "StoneX",
+     "rating": "Buy",
+     "target": 200,
+     "date": "2026-12-11",
+     "url": "https://www.tipranks.com/stocks/NVDA/forecast",
+     "site": "tipranks.com",
+     "quote": "Buy $270→$200 +67.76% Reiterated 12/11/26",
+     "upside": 0.6775708773695688,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Rosenblatt Securities",
+     "rating": "Buy",
+     "target": 250,
+     "date": "2026-12-10",
+     "url": "https://www.marketbeat.com/instant-alerts/analyst-rosenblatt-securities-issues-pessimistic-forecast-for-nvidia-nasdaq-nvda-stock-price-2026-12-10/",
+     "site": "marketbeat.com",
+     "quote": "decreased their target price on shares of NVIDIA from $300.00 to $250.00",
+     "upside": 1.0969635967119613,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "UBS",
+     "rating": "Buy",
+     "target": 170,
+     "date": "2026-12-10",
+     "url": "https://www.tipranks.com/stocks/NVDA/forecast",
+     "site": "tipranks.com",
+     "quote": "Buy $170 +42.59% Reiterated 12/10/26",
+     "upside": 0.42593524576413344,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Stifel Nicolaus",
+     "rating": "Buy",
+     "target": 205,
+     "date": "2026-12-10",
+     "url": "https://www.tipranks.com/stocks/NVDA/forecast",
+     "site": "tipranks.com",
+     "quote": "Buy $205 +71.95% Reiterated 12/10/26",
+     "upside": 0.7195101493038081,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Citi",
+     "rating": "Buy",
+     "target": 190,
+     "date": "2026-12-09",
+     "url": "https://www.tipranks.com/stocks/NVDA/forecast",
+     "site": "tipranks.com",
+     "quote": "Buy $190 +59.37% Reiterated 12/09/26",
+     "upside": 0.5936923335010904,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Cantor Fitzgerald",
+     "rating": "Buy",
+     "target": 250,
+     "date": "2026-12-09",
+     "url": "https://www.tipranks.com/stocks/NVDA/forecast",
+     "site": "tipranks.com",
+     "quote": "Buy $250 +109.70% Reiterated 12/09/26",
+     "upside": 1.0969635967119613,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Canaccord Genuity",
+     "rating": "Buy",
+     "target": 180,
+     "date": "2026-12-09",
+     "url": "https://www.marketbeat.com/instant-alerts/analyst-nvidia-nasdaq-nvda-coverage-initiated-by-analysts-at-canaccord-genuity-group-2026-12-09/",
+     "site": "marketbeat.com",
+     "quote": "Canaccord Genuity initiated coverage on NVIDIA with a Buy rating and a $180 price target",
+     "upside": 0.509813789632612,
+     "flags": [],
+     "check": "found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "Argus",
+     "rating": "Buy",
+     "target": 175,
+     "date": "2026-12-08",
+     "url": "https://www.marketbeat.com/instant-alerts/analyst-nvidia-nasdaq-nvda-stock-price-target-cut-by-argus-2026-12-08/",
+     "site": "marketbeat.com",
+     "quote": "Argus cut its NVDA target from $220 to $175 in a note on Tuesday and kept its buy rating",
+     "upside": 0.46787451769837274,
+     "flags": [],
+     "check": "found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "Citigroup",
+     "rating": "Buy",
+     "target": 190,
+     "date": "2026-12-07",
+     "url": "https://finance.yahoo.com/markets/stocks/article/nvidia-stock-warning-citi-cuts-price-target-20-on-governance-worries-and-ai-chip-curbs-095636674.html",
+     "site": "finance.yahoo.com",
+     "quote": "cut his price target on the AI chipmaker to $190 from $240 on Monday",
+     "upside": 0.5936923335010904,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Baird",
+     "rating": "Neutral",
+     "target": 154,
+     "date": "2026-12-07",
+     "url": "https://fool.com/investing/2026/12/07/why-nvidia-stock-dropped-on-monday",
+     "site": "fool.com",
+     "quote": "cut their price targets on Nvidia stock to $170, $190, and $154, respectively",
+     "upside": 0.29172957557456813,
+     "flags": [
+      "far from the analysts' average"
+     ],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Bernstein SocGen",
+     "rating": "Outperform",
+     "target": 200,
+     "date": "2026-12-07",
+     "url": "https://fool.com/investing/2026/12/07/why-nvidia-stock-dropped-on-monday",
+     "site": "fool.com",
+     "quote": "$200 price target and outperform rating",
+     "upside": 0.6775708773695688,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Robert W. Baird",
+     "rating": "Hold",
+     "target": 154,
+     "date": "2026-12-07",
+     "url": "https://www.tipranks.com/stocks/NVDA/forecast",
+     "site": "tipranks.com",
+     "quote": "Hold $200→$154 +29.17% Reiterated 12/07/26",
+     "upside": 0.29172957557456813,
+     "flags": [
+      "far from the analysts' average"
+     ],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Bernstein",
+     "rating": "Buy",
+     "target": 200,
+     "date": "2026-12-07",
+     "url": "https://www.tipranks.com/stocks/NVDA/forecast",
+     "site": "tipranks.com",
+     "quote": "Buy $200 +67.76% Reiterated 12/07/26",
+     "upside": 0.6775708773695688,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    }
+   ],
+   "figures": [],
+   "dropped": [],
+   "notes": "Several firms with reportedly more recent Nvidia target changes in December 2026 (e.g., Cantor Fitzgerald ~$250, Goldman Sachs ~$220, Morgan Stanley ~$260-267, Wedbush, Argus ~$175) were widely reported by non-allowed sites (cryptobriefing, TIKR, roic.ai, defenseworld, etc.) but I could not locate a",
+   "researchedAt": "2026-12-16T10:58:32.735Z",
+   "researchError": null,
+   "model": "claude-sonnet-5",
+   "sites": 17,
+   "sectorRows": [],
+   "summary": [
+    "Stronger than its peers on return on equity (117.4% vs 41.9%) and revenue growth, year on year (103.2% vs 44.7%).",
+    "Priced cheaper than its peers: P/E, last 12 months 13.3× vs 29.3×; P/E, next 12 months 7.2× vs 13.6×.",
+    "17 published targets found, averaging US$195.24: +63.8% from today's price. Yahoo's 58 analysts average US$232.07."
+   ]
+  },
+  "TSLA": {
+   "symbol": "TSLA",
+   "name": "Tesla",
+   "market": "US",
+   "kind": "general",
+   "peerNote": "Carmakers, though the market also prices Tesla as a tech company",
+   "currency": "USD",
+   "price": 366.18,
+   "marketCap": 1447420887040,
+   "consensus": {
+    "mean": 406.72208,
+    "median": 430,
+    "high": 600,
+    "low": 128.11,
+    "n": 43
+   },
+   "standing": {
+    "rows": [
+     {
+      "key": "pe",
+      "label": "P/E, last 12 months",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 406.86667,
+      "peers": 14.098985,
+      "peerCount": 3,
+      "index": 23.531952,
+      "vsPeers": "dearer",
+      "vsIndex": "dearer"
+     },
+     {
+      "key": "forwardPE",
+      "label": "P/E, next 12 months",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 168.87651,
+      "peers": 9.097445500000001,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "dearer",
+      "vsIndex": null
+     },
+     {
+      "key": "pb",
+      "label": "Price to book",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 16.211264,
+      "peers": 1.7251333,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "dearer",
+      "vsIndex": null
+     },
+     {
+      "key": "yield",
+      "label": "Dividend yield",
+      "unit": "%",
+      "group": "Valuation",
+      "value": 0,
+      "peers": 0.0087,
+      "peerCount": 5,
+      "index": 0.0047,
+      "vsPeers": null,
+      "vsIndex": null
+     },
+     {
+      "key": "roe",
+      "label": "Return on equity",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.03844,
+      "peers": 0.06282,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "worse",
+      "vsIndex": null
+     },
+     {
+      "key": "netMargin",
+      "label": "Net profit margin",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.031070001,
+      "peers": 0.021170001,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "in line",
+      "vsIndex": null
+     },
+     {
+      "key": "opMargin",
+      "label": "Operating margin",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.03403,
+      "peers": 0.055320002,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "worse",
+      "vsIndex": null
+     },
+     {
+      "key": "revenueGrowth",
+      "label": "Revenue growth, year on year",
+      "unit": "%",
+      "group": "Growth",
+      "value": -0.002,
+      "peers": 0.086,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "worse",
+      "vsIndex": null
+     },
+     {
+      "key": "earningsGrowth",
+      "label": "Earnings growth, year on year",
+      "unit": "%",
+      "group": "Growth",
+      "value": -0.436,
+      "peers": 0.09299999999999999,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "worse",
+      "vsIndex": null
+     },
+     {
+      "key": "debtToEquity",
+      "label": "Debt to equity",
+      "unit": "%",
+      "group": "Balance sheet",
+      "value": 0.18295000000000003,
+      "peers": 1.12774,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "currentRatio",
+      "label": "Current ratio",
+      "unit": "x",
+      "group": "Balance sheet",
+      "value": 1.739,
+      "peers": 1.09,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "fcfYield",
+      "label": "Free cash flow yield",
+      "unit": "%",
+      "group": "Balance sheet",
+      "value": 0.003600196635725343,
+      "peers": -0.1364368239322568,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "beta",
+      "label": "Beta: how much it swings with the market",
+      "unit": "x",
+      "group": "Risk",
+      "value": 1.713,
+      "peers": 1.415,
+      "peerCount": 5,
+      "index": 1,
+      "vsPeers": null,
+      "vsIndex": null
+     }
+    ],
+    "peers": [
+     {
+      "symbol": "TM",
+      "name": "Toyota Motor Corporation",
+      "values": {
+       "pe": 9.57398,
+       "forwardPE": 13.244614,
+       "pb": 16.63437,
+       "yield": 0.0298,
+       "roe": 0.115839995,
+       "netMargin": 0.08132,
+       "opMargin": 0.074640006,
+       "revenueGrowth": 0.086,
+       "earningsGrowth": -0.101,
+       "debtToEquity": 1.12774,
+       "currentRatio": 1.193,
+       "fcfYield": -12.406315486207825,
+       "beta": 0.335
+      }
+     },
+     {
+      "symbol": "GM",
+      "name": "General Motors Company",
+      "values": {
+       "pe": 17.700218,
+       "forwardPE": 5.4337893,
+       "pb": 1.0934628,
+       "yield": 0.0087,
+       "roe": 0.06282,
+       "netMargin": 0.021170001,
+       "opMargin": 0.0683,
+       "revenueGrowth": 0.029,
+       "earningsGrowth": 1.763,
+       "debtToEquity": 2.02592,
+       "currentRatio": 1.09,
+       "fcfYield": 0.4179434242402814,
+       "beta": 1.415
+      }
+     },
+     {
+      "symbol": "F",
+      "name": "Ford Motor Company",
+      "values": {
+       "pe": null,
+       "forwardPE": 6.143588,
+       "pb": 1.229721,
+       "yield": 0.051799998,
+       "roe": -0.18431999,
+       "netMargin": -0.041690003,
+       "opMargin": 0.0093,
+       "revenueGrowth": -0.02,
+       "earningsGrowth": -0.167,
+       "debtToEquity": 4.476,
+       "currentRatio": 1.083,
+       "fcfYield": -0.1364368239322568,
+       "beta": 1.883
+      }
+     },
+     {
+      "symbol": "1211.HK",
+      "name": "BYD COMPANY",
+      "values": {
+       "pe": 14.098985,
+       "forwardPE": 12.051303,
+       "pb": 1.7251333,
+       "yield": 0.0070999996,
+       "roe": 0.11941,
+       "netMargin": 0.03934,
+       "opMargin": 0.055320002,
+       "revenueGrowth": 0.136,
+       "earningsGrowth": 0.287,
+       "debtToEquity": 0.3789,
+       "currentRatio": 0.836,
+       "fcfYield": -0.21204154039915524,
+       "beta": 0.387
+      }
+     },
+     {
+      "symbol": "RIVN",
+      "name": "Rivian Automotive, Inc.",
+      "values": {
+       "pe": null,
+       "forwardPE": null,
+       "pb": 2.9784503,
+       "yield": 0,
+       "roe": -0.54879004,
+       "netMargin": -0.45880002,
+       "opMargin": -0.52948004,
+       "revenueGrowth": 0.383,
+       "earningsGrowth": null,
+       "debtToEquity": 0.9498099999999999,
+       "currentRatio": 2.175,
+       "fcfYield": -0.1276224082553443,
+       "beta": 1.614
+      }
+     }
+    ],
+    "missingPeers": []
+   },
+   "history": [
+    {
+     "key": "netIncome",
+     "label": "Net income",
+     "unit": "money",
+     "from": "2022",
+     "to": "2025",
+     "first": 12583000000,
+     "last": 3794000000,
+     "years": 3,
+     "change": -0.32943989733298273,
+     "dir": "falling",
+     "good": false,
+     "points": [
+      [
+       "2022",
+       12583000000
+      ],
+      [
+       "2023",
+       14999000000
+      ],
+      [
+       "2024",
+       7130000000
+      ],
+      [
+       "2025",
+       3794000000
+      ]
+     ]
+    },
+    {
+     "key": "roe",
+     "label": "Return on equity",
+     "unit": "%",
+     "from": "2022",
+     "to": "2025",
+     "first": 0.28147369362920543,
+     "last": 0.04619111971462313,
+     "years": 3,
+     "change": -0.2352825739145823,
+     "dir": "falling",
+     "good": false,
+     "points": [
+      [
+       "2022",
+       0.28147369362920543
+      ],
+      [
+       "2023",
+       0.23947057508701344
+      ],
+      [
+       "2024",
+       0.09778777447094482
+      ],
+      [
+       "2025",
+       0.04619111971462313
+      ]
+     ]
+    },
+    {
+     "key": "debtToEquity",
+     "label": "Debt to equity",
+     "unit": "%",
+     "from": "2022",
+     "to": "2025",
+     "first": 0.12857909806728704,
+     "last": 0.17920060386914546,
+     "years": 3,
+     "change": 0.050621505801858424,
+     "dir": "rising",
+     "good": false,
+     "points": [
+      [
+       "2022",
+       0.12857909806728704
+      ],
+      [
+       "2023",
+       0.15284031037455695
+      ],
+      [
+       "2024",
+       0.18683910962379824
+      ],
+      [
+       "2025",
+       0.17920060386914546
+      ]
+     ]
+    },
+    {
+     "key": "fcf",
+     "label": "Free cash flow",
+     "unit": "money",
+     "from": "2022",
+     "to": "2025",
+     "first": 7552000000,
+     "last": 6220000000,
+     "years": 3,
+     "change": -0.062633415093298,
+     "dir": "falling",
+     "good": false,
+     "points": [
+      [
+       "2022",
+       7552000000
+      ],
+      [
+       "2023",
+       4357000000
+      ],
+      [
+       "2024",
+       3581000000
+      ],
+      [
+       "2025",
+       6220000000
+      ]
+     ]
+    }
+   ],
+   "fundamentalsAt": "2026-12-16T10:41:50.469Z",
+   "fundamentalsError": null,
+   "targets": [
+    {
+     "firm": "Morgan Stanley",
+     "rating": "Hold",
+     "target": 440,
+     "date": "2026-12-14",
+     "url": "https://www.tipranks.com/stocks/tsla/forecast",
+     "site": "tipranks.com",
+     "quote": "Andrew Percoco | Morgan Stanley | hold | $440",
+     "upside": 0.20159484406576,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Stifel Nicolaus",
+     "rating": "Buy",
+     "target": 426,
+     "date": "2026-12-14",
+     "url": "https://www.tipranks.com/stocks/tsla/forecast",
+     "site": "tipranks.com",
+     "quote": "Stephen Gengaro | Stifel Nicolaus | buy | $491→$426",
+     "upside": 0.16336228084548576,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Stifel",
+     "rating": "Buy (maintained)",
+     "target": 426,
+     "date": "2026-12-14",
+     "url": "https://www.marketbeat.com/instant-alerts/price-tesla-nasdaq-tsla-shares-climb-38-still-a-buy-2026-12-14/",
+     "site": "marketbeat.com",
+     "quote": "Stifel cut its price target to $426 from $491 but maintained a Buy rating",
+     "upside": 0.16336228084548576,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Wells Fargo",
+     "rating": "Hold",
+     "target": 345,
+     "date": "2026-12-11",
+     "url": "https://www.tipranks.com/stocks/tsla/forecast",
+     "site": "tipranks.com",
+     "quote": "Ken Gawrelski | Wells Fargo | hold | $345",
+     "upside": -0.05784040635752907,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Robert W. Baird",
+     "rating": "Hold",
+     "target": 375,
+     "date": "2026-12-08",
+     "url": "https://www.tipranks.com/stocks/tsla/forecast",
+     "site": "tipranks.com",
+     "quote": "Ben Kallo | Robert W. Baird | hold | $475→$375",
+     "upside": 0.024086514828772776,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Exane BNP Paribas",
+     "rating": "Sell",
+     "target": 268,
+     "date": "2026-12-08",
+     "url": "https://www.tipranks.com/stocks/tsla/forecast",
+     "site": "tipranks.com",
+     "quote": "James Picariello | Exane BNP Paribas | sell | $268",
+     "upside": -0.26811950406903706,
+     "flags": [
+      "far from the analysts' average"
+     ],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "UBS",
+     "rating": "Hold",
+     "target": 430,
+     "date": "2026-12-08",
+     "url": "https://www.tipranks.com/stocks/tsla/forecast",
+     "site": "tipranks.com",
+     "quote": "Joseph Spak | UBS | hold | $430",
+     "upside": 0.17428587033699272,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Deutsche Bank",
+     "rating": "Buy",
+     "target": 420,
+     "date": "2026-12-08",
+     "url": "https://www.tipranks.com/stocks/tsla/forecast",
+     "site": "tipranks.com",
+     "quote": "Edison Yu | Deutsche Bank | buy | $420",
+     "upside": 0.14697689660822544,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "BNP Paribas Exane",
+     "rating": "Underperform (downgraded from Neutral)",
+     "target": 268,
+     "date": "2026-12-08",
+     "url": "https://www.marketbeat.com/instant-alerts/price-tesla-nasdaq-tsla-shares-climb-38-still-a-buy-2026-12-14/",
+     "site": "marketbeat.com",
+     "quote": "lowered their price objective for the company from $420.00 to $268.00",
+     "upside": -0.26811950406903706,
+     "flags": [
+      "far from the analysts' average"
+     ],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Jefferies",
+     "rating": "Hold",
+     "target": 435,
+     "date": "2026-12-07",
+     "url": "https://www.tipranks.com/stocks/tsla/forecast",
+     "site": "tipranks.com",
+     "quote": "Philippe Houchois | Jefferies | hold | $375→$435",
+     "upside": 0.18794035720137625,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Barclays",
+     "rating": "Buy",
+     "target": 450,
+     "date": "2026-12-07",
+     "url": "https://www.tipranks.com/stocks/tsla/forecast",
+     "site": "tipranks.com",
+     "quote": "Dan Levy | Barclays | buy | $450",
+     "upside": 0.2289038177945273,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "RBC Capital",
+     "rating": "Buy",
+     "target": 480,
+     "date": "2026-12-07",
+     "url": "https://www.tipranks.com/stocks/tsla/forecast",
+     "site": "tipranks.com",
+     "quote": "Tom Narayan | RBC Capital | buy | $480",
+     "upside": 0.31083073898082914,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "CLSA",
+     "rating": "Outperform (upgraded from Underperform)",
+     "target": 520,
+     "date": "2026-11-30",
+     "url": "https://www.marketbeat.com/instant-alerts/price-tesla-nasdaq-tsla-shares-climb-38-still-a-buy-2026-12-14/",
+     "site": "marketbeat.com",
+     "quote": "boosted their price target for the stock from $400.00 to $520.00",
+     "upside": 0.42006663389589827,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Seaport Research Partners",
+     "rating": "Buy (initiated coverage)",
+     "target": 475,
+     "date": "2026-11-24",
+     "url": "https://www.marketbeat.com/instant-alerts/price-tesla-nasdaq-tsla-shares-climb-26-whats-next-2026-12-01/",
+     "site": "marketbeat.com",
+     "quote": "They issued a \"buy\" rating and a $475.00 price objective for the company.",
+     "upside": 0.2971762521164454,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Mizuho",
+     "rating": "Outperform",
+     "target": 460,
+     "date": "2026-10-22",
+     "url": "https://www.marketbeat.com/instant-alerts/price-tesla-nasdaq-tsla-shares-climb-26-whats-next-2026-12-01/",
+     "site": "marketbeat.com",
+     "quote": "increased their price target on shares of Tesla from $450.00 to $460.00",
+     "upside": 0.25621279152329457,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Cantor Fitzgerald",
+     "rating": "Overweight (reaffirmed)",
+     "target": 485,
+     "date": "2026-10-19",
+     "url": "https://www.marketbeat.com/instant-alerts/price-tesla-nasdaq-tsla-shares-climb-38-still-a-buy-2026-12-14/",
+     "site": "marketbeat.com",
+     "quote": "reaffirmed an \"overweight\" rating and set a $485.00 target price on shares of Tesla",
+     "upside": 0.32448522584521267,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Wedbush",
+     "rating": "Buy",
+     "target": 600,
+     "date": "2026-04-04",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/veteran-analyst-sends-message-tesla-180300715.html",
+     "site": "finance.yahoo.com",
+     "quote": "The veteran Wedbush analyst doubled down on his Buy rating for the stock, standing by a $600 price target",
+     "upside": 0.6385384237260363,
+     "flags": [
+      "far from the analysts' average"
+     ],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Canaccord Genuity",
+     "rating": "Buy",
+     "target": 551,
+     "date": "2025-12-24",
+     "url": "https://finance.yahoo.com/news/tesla-price-target-raised-551-115009807.html",
+     "site": "finance.yahoo.com",
+     "quote": "Canaccord raised the firm's price target on Tesla (TSLA) to $551 from $482 and keeps a Buy rating on the shares.",
+     "upside": 0.5047244524550767,
+     "flags": [
+      "far from the analysts' average"
+     ],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    }
+   ],
+   "figures": [],
+   "dropped": [],
+   "notes": "Ratings are shown as classified on the cited pages (Buy/Hold/Sell, e.g. TipRanks' forecast table); individual firms may use different in-house labels (e.g. Equal-weight, Neutral, Outperform, Underperform) that weren't independently verified with a verbatim quote on an approved site for every firm, s",
+   "researchedAt": "2026-12-16T11:01:23.560Z",
+   "researchError": null,
+   "model": "claude-sonnet-5",
+   "sites": 17,
+   "sectorRows": [],
+   "summary": [
+    "Stronger than its peers on debt to equity (18.3% vs 112.8%) and free cash flow yield (0.4% vs −13.6%).",
+    "Weaker than its peers on earnings growth, year on year (−43.6% vs 9.3%) and revenue growth, year on year (−0.2% vs 8.6%).",
+    "Priced dearer than its peers: P/E, last 12 months 407× vs 14.1×; P/E, next 12 months 169× vs 9.1×; Price to book 16.2× vs 1.7×.",
+    "18 published targets found, averaging US$436.33: +19.2% from today's price. Yahoo's 43 analysts average US$406.72."
+   ]
+  },
+  "MSFT": {
+   "symbol": "MSFT",
+   "name": "Microsoft",
+   "market": "US",
+   "kind": "general",
+   "peerNote": "Large software and cloud companies",
+   "currency": "USD",
+   "price": 422.28,
+   "marketCap": 3135933251584,
+   "consensus": {
+    "mean": 634.695,
+    "median": 630,
+    "high": 870,
+    "low": 440,
+    "n": 54
+   },
+   "standing": {
+    "rows": [
+     {
+      "key": "pe",
+      "label": "P/E, last 12 months",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 22.039665,
+      "peers": 14.358289,
+      "peerCount": 5,
+      "index": 23.531952,
+      "vsPeers": "dearer",
+      "vsIndex": "in line"
+     },
+     {
+      "key": "forwardPE",
+      "label": "P/E, next 12 months",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 17.403934,
+      "peers": 10.004404,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "dearer",
+      "vsIndex": null
+     },
+     {
+      "key": "pb",
+      "label": "Price to book",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 6.6657195,
+      "peers": 4.8944936,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "dearer",
+      "vsIndex": null
+     },
+     {
+      "key": "yield",
+      "label": "Dividend yield",
+      "unit": "%",
+      "group": "Valuation",
+      "value": 0.0092,
+      "peers": 0.0107,
+      "peerCount": 5,
+      "index": 0.0047,
+      "vsPeers": "in line",
+      "vsIndex": "in line"
+     },
+     {
+      "key": "roe",
+      "label": "Return on equity",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.34221,
+      "peers": 0.31636,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "netMargin",
+      "label": "Net profit margin",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.41169998,
+      "peers": 0.22804001,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "opMargin",
+      "label": "Operating margin",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.47104,
+      "peers": 0.33321,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "revenueGrowth",
+      "label": "Revenue growth, year on year",
+      "unit": "%",
+      "group": "Growth",
+      "value": 0.188,
+      "peers": 0.134,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "earningsGrowth",
+      "label": "Earnings growth, year on year",
+      "unit": "%",
+      "group": "Growth",
+      "value": 0.323,
+      "peers": 0.078,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "debtToEquity",
+      "label": "Debt to equity",
+      "unit": "%",
+      "group": "Balance sheet",
+      "value": 0.28465,
+      "peers": 0.53803,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "currentRatio",
+      "label": "Current ratio",
+      "unit": "x",
+      "group": "Balance sheet",
+      "value": 1.225,
+      "peers": 0.965,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "fcfYield",
+      "label": "Free cash flow yield",
+      "unit": "%",
+      "group": "Balance sheet",
+      "value": 0.0009547795873804486,
+      "peers": 0.022084810979947692,
+      "peerCount": 4,
+      "index": null,
+      "vsPeers": "worse",
+      "vsIndex": null
+     },
+     {
+      "key": "beta",
+      "label": "Beta: how much it swings with the market",
+      "unit": "x",
+      "group": "Risk",
+      "value": 1.057,
+      "peers": 1.271,
+      "peerCount": 5,
+      "index": 1,
+      "vsPeers": null,
+      "vsIndex": null
+     }
+    ],
+    "peers": [
+     {
+      "symbol": "GOOGL",
+      "name": "Alphabet Inc.",
+      "values": {
+       "pe": 13.711227,
+       "forwardPE": 17.039831,
+       "pb": 4.8944936,
+       "yield": 0.0033000002,
+       "roe": 0.44286,
+       "netMargin": 0.50031,
+       "opMargin": 0.33321,
+       "revenueGrowth": 0.247,
+       "earningsGrowth": -0.262,
+       "debtToEquity": 0.22187,
+       "currentRatio": 2.786,
+       "fcfYield": -0.00036012614682426347,
+       "beta": 1.197
+      }
+     },
+     {
+      "symbol": "ORCL",
+      "name": "Oracle Corporation",
+      "values": {
+       "pe": 16.819876,
+       "forwardPE": 9.973823,
+       "pb": 4.0723333,
+       "yield": 0.020299999,
+       "roe": 0.31636,
+       "netMargin": 0.22804001,
+       "opMargin": 0.35181,
+       "revenueGrowth": 0.376,
+       "earningsGrowth": -0.248,
+       "debtToEquity": 2.1128299999999998,
+       "currentRatio": 0.965,
+       "fcfYield": -0.14327228208162257,
+       "beta": 1.813
+      }
+     },
+     {
+      "symbol": "CRM",
+      "name": "Salesforce, Inc.",
+      "values": {
+       "pe": 14.358289,
+       "forwardPE": 10.004404,
+       "pb": 3.1305263,
+       "yield": 0.0107,
+       "roe": 0.19033001,
+       "netMargin": 0.21209998,
+       "opMargin": 0.21486,
+       "revenueGrowth": 0.134,
+       "earningsGrowth": 0.128,
+       "debtToEquity": 1.03174,
+       "currentRatio": 0.73,
+       "fcfYield": 0.13379961906915655,
+       "beta": 1.271
+      }
+     },
+     {
+      "symbol": "ADBE",
+      "name": "Adobe Inc.",
+      "values": {
+       "pe": 10.844006,
+       "forwardPE": 6.431267,
+       "pb": 6.304735,
+       "yield": 0,
+       "roe": 0.61327,
+       "netMargin": 0.27374,
+       "opMargin": 0.35388002,
+       "revenueGrowth": 0.108,
+       "earningsGrowth": 0.078,
+       "debtToEquity": 0.53803,
+       "currentRatio": 0.801,
+       "fcfYield": null,
+       "beta": 1.394
+      }
+     },
+     {
+      "symbol": "SAP",
+      "name": "SAP  SE",
+      "values": {
+       "pe": 24.323788,
+       "forwardPE": 20.61488,
+       "pb": 61.28795,
+       "yield": 0.0149,
+       "roe": 0.18178,
+       "netMargin": 0.20413,
+       "opMargin": 0.29121,
+       "revenueGrowth": 0.132,
+       "earningsGrowth": 0.134,
+       "debtToEquity": 0.22789,
+       "currentRatio": 1.157,
+       "fcfYield": 0.04452974810671965,
+       "beta": 0.728
+      }
+     }
+    ],
+    "missingPeers": []
+   },
+   "history": [
+    {
+     "key": "netIncome",
+     "label": "Net income",
+     "unit": "money",
+     "from": "2023",
+     "to": "2026",
+     "first": 72361000000,
+     "last": 133749000000,
+     "years": 3,
+     "change": 0.22723762407374193,
+     "dir": "rising",
+     "good": true,
+     "points": [
+      [
+       "2023",
+       72361000000
+      ],
+      [
+       "2024",
+       88136000000
+      ],
+      [
+       "2025",
+       101832000000
+      ],
+      [
+       "2026",
+       133749000000
+      ]
+     ]
+    },
+    {
+     "key": "roe",
+     "label": "Return on equity",
+     "unit": "%",
+     "from": "2023",
+     "to": "2026",
+     "first": 0.35088714643856406,
+     "last": 0.30233483352811,
+     "years": 3,
+     "change": -0.04855231291045403,
+     "dir": "falling",
+     "good": false,
+     "points": [
+      [
+       "2023",
+       0.35088714643856406
+      ],
+      [
+       "2024",
+       0.32828137978299815
+      ],
+      [
+       "2025",
+       0.2964722734140952
+      ],
+      [
+       "2026",
+       0.30233483352811
+      ]
+     ]
+    },
+    {
+     "key": "debtToEquity",
+     "label": "Debt to equity",
+     "unit": "%",
+     "from": "2023",
+     "to": "2026",
+     "first": 0.2907774593522546,
+     "last": 0.12845314170624364,
+     "years": 3,
+     "change": -0.16232431764601093,
+     "dir": "falling",
+     "good": true,
+     "points": [
+      [
+       "2023",
+       0.2907774593522546
+      ],
+      [
+       "2024",
+       0.25002886653232864
+      ],
+      [
+       "2025",
+       0.17639506345366093
+      ],
+      [
+       "2026",
+       0.12845314170624364
+      ]
+     ]
+    },
+    {
+     "key": "fcf",
+     "label": "Free cash flow",
+     "unit": "money",
+     "from": "2023",
+     "to": "2026",
+     "first": 59475000000,
+     "last": 66987000000,
+     "years": 3,
+     "change": 0.040443958087982956,
+     "dir": "rising",
+     "good": true,
+     "points": [
+      [
+       "2023",
+       59475000000
+      ],
+      [
+       "2024",
+       74071000000
+      ],
+      [
+       "2025",
+       71611000000
+      ],
+      [
+       "2026",
+       66987000000
+      ]
+     ]
+    }
+   ],
+   "fundamentalsAt": "2026-12-16T10:41:50.469Z",
+   "fundamentalsError": null,
+   "targets": [
+    {
+     "firm": "JPMorgan",
+     "rating": "Overweight",
+     "target": 625,
+     "date": "2026-12-15",
+     "url": "https://www.tipranks.com/news/the-fly/microsoft-added-to-analyst-focus-list-at-jpmorgan-thefly-news",
+     "site": "tipranks.com",
+     "quote": "It keeps an Overweight rating on Microsoft with a $625 price target",
+     "upside": 0.4800606232831297,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Tigress Financial",
+     "rating": "Buy",
+     "target": 710,
+     "date": "2026-12-08",
+     "url": "https://www.marketbeat.com/instant-alerts/analyst-tigress-financial-issues-positive-forecast-for-microsoft-nasdaq-msft-stock-price-2026-12-08/",
+     "site": "marketbeat.com",
+     "quote": "raised their target price on shares of Microsoft from $690.00 to $710.00",
+     "upside": 0.6813488680496353,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Stifel Nicolaus",
+     "rating": "Buy",
+     "target": 650,
+     "date": "2026-12-07",
+     "url": "https://www.tipranks.com/news/buy-microsoft-stock-msft-as-it-falls-says-stifel",
+     "site": "tipranks.com",
+     "quote": "Stifel rates MSFT stock a Buy with a $650 price target, implying 40% upside from current levels.",
+     "upside": 0.5392630482144549,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Mizuho",
+     "rating": "Buy",
+     "target": 625,
+     "date": "2026-11-18",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-stock-msft-forecast-mizuho-210000261.html",
+     "site": "finance.yahoo.com",
+     "quote": "price target of $625",
+     "upside": 0.4800606232831297,
+     "flags": [],
+     "check": "found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "Morgan Stanley",
+     "rating": "Overweight (no explicit label in article",
+     "target": 650,
+     "date": "2026-11-15",
+     "url": "https://finance.yahoo.com/technology/ai/articles/morgan-stanley-doubles-down-microsoft-173300820.html",
+     "site": "finance.yahoo.com",
+     "quote": "Morgan Stanley's base case price target on Microsoft is $650.",
+     "upside": 0.5392630482144549,
+     "flags": [],
+     "check": "found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "Barclays",
+     "rating": "Overweight",
+     "target": 610,
+     "date": "2026-10-29",
+     "url": "https://www.tipranks.com/news/the-fly/microsoft-price-target-raised-to-610-from-600-at-barclays-thefly-news",
+     "site": "tipranks.com",
+     "quote": "Barclays raised the firm's price target on Microsoft (MSFT) to $610 from $600",
+     "upside": 0.4445391683243347,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Raymond James",
+     "rating": "Outperform",
+     "target": 650,
+     "date": "2026-10-29",
+     "url": "https://www.tipranks.com/news/the-fly/microsoft-price-target-raised-to-650-from-630-at-raymond-james-thefly-news",
+     "site": "tipranks.com",
+     "quote": "raised the firm's price target on Microsoft (MSFT) to $650 from $630",
+     "upside": 0.5392630482144549,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "BofA",
+     "rating": "Buy",
+     "target": 630,
+     "date": "2026-10-29",
+     "url": "https://www.tipranks.com/news/the-fly/microsoft-price-target-raised-to-630-from-600-at-bofa-thefly-news",
+     "site": "tipranks.com",
+     "quote": "BofA analyst Tal Liani raised the firm's price target on Microsoft (MSFT) to $630 from $600",
+     "upside": 0.4919011082693947,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Oppenheimer",
+     "rating": "Outperform",
+     "target": 625,
+     "date": "2026-10-26",
+     "url": "https://www.tipranks.com/news/the-fly/microsoft-price-target-raised-to-625-from-570-at-oppenheimer-thefly-news",
+     "site": "tipranks.com",
+     "quote": "Oppenheimer raised the firm's price target on Microsoft (MSFT) to $625 from $570",
+     "upside": 0.4800606232831297,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "BMO Capital",
+     "rating": "Outperform",
+     "target": 600,
+     "date": "2026-10-20",
+     "url": "https://www.tipranks.com/news/the-fly/microsoft-price-target-raised-to-600-from-515-at-bmo-capital-thefly-news",
+     "site": "tipranks.com",
+     "quote": "raised the firm's price target on Microsoft (MSFT) to $600 from $515",
+     "upside": 0.4208581983518045,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "StoneX",
+     "rating": "Buy",
+     "target": 600,
+     "date": "2026-10-16",
+     "url": "https://www.tipranks.com/news/the-fly/microsoft-price-target-raised-to-600-from-525-at-stonex-thefly-news",
+     "site": "tipranks.com",
+     "quote": "raised the firm's price target on Microsoft (MSFT) to $600 from $525",
+     "upside": 0.4208581983518045,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "UBS",
+     "rating": "Buy",
+     "target": 675,
+     "date": "2026-10-15",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/msft-stock-gets-slew-price-151332826.html",
+     "site": "finance.yahoo.com",
+     "quote": "raised the price target on the stock to $675 from $525 and maintained a 'Buy' rating.",
+     "upside": 0.5984654731457801,
+     "flags": [],
+     "check": "found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "Citi",
+     "rating": "Buy",
+     "target": 636,
+     "date": "2026-10-15",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/msft-stock-gets-slew-price-151332826.html",
+     "site": "finance.yahoo.com",
+     "quote": "raised the firm's price target to $636 from $600 and maintained a 'Buy' rating.",
+     "upside": 0.5061096902529127,
+     "flags": [],
+     "check": "found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "TD Cowen",
+     "rating": "Buy",
+     "target": 625,
+     "date": "2026-10-15",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/msft-stock-gets-slew-price-151332826.html",
+     "site": "finance.yahoo.com",
+     "quote": "raised its price target on Microsoft to $625 from $540 and maintained a 'Buy' rating.",
+     "upside": 0.4800606232831297,
+     "flags": [],
+     "check": "found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "Jefferies",
+     "rating": "Buy",
+     "target": 650,
+     "date": "2026-10-14",
+     "url": "https://www.tipranks.com/news/the-fly/microsoft-price-target-raised-to-650-from-575-at-jefferies-thefly-news",
+     "site": "tipranks.com",
+     "quote": "Jefferies raised the firm's price target on Microsoft (MSFT) to $650 from $575",
+     "upside": 0.5392630482144549,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Scotiabank",
+     "rating": "Outperform",
+     "target": 615,
+     "date": "2026-10-05",
+     "url": "https://www.tipranks.com/news/the-fly/microsoft-price-target-raised-to-615-from-510-at-scotiabank-thefly-news",
+     "site": "tipranks.com",
+     "quote": "raised the firm's price target on Microsoft (MSFT) to $615 from $510",
+     "upside": 0.4563796533105997,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Wells Fargo",
+     "rating": "Overweight",
+     "target": 725,
+     "date": "2026-10-01",
+     "url": "https://finance.yahoo.com/technology/ai/articles/microsoft-just-got-725-price-152718229.html",
+     "site": "finance.yahoo.com",
+     "quote": "increased his price objective from $700 to $725 while maintaining an Overweight rating.",
+     "upside": 0.7168703230084306,
+     "flags": [],
+     "check": "found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "Cantor Fitzgerald",
+     "rating": "Overweight",
+     "target": 608,
+     "date": "2026-09-21",
+     "url": "https://www.tipranks.com/news/the-fly/microsoft-price-target-raised-to-608-from-522-at-cantor-fitzgerald-thefly-news",
+     "site": "tipranks.com",
+     "quote": "Cantor Fitzgerald raised the firm's price target on Microsoft (MSFT) to $608 from $522",
+     "upside": 0.4398029743298286,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Bank of America",
+     "rating": "Buy",
+     "target": 600,
+     "date": "2026-09-02",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/bank-america-resets-microsoft-stock-003700188.html",
+     "site": "finance.yahoo.com",
+     "quote": "Bank of America analyst Tal Liani bumped his Microsoft price target to $600 from $500 and reiterated a Buy rating.",
+     "upside": 0.4208581983518045,
+     "flags": [],
+     "check": "found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "Bernstein",
+     "rating": "Buy (maintained)",
+     "target": 660,
+     "date": "2026-08-10",
+     "url": "https://www.tipranks.com/news/bernstein-raises-microsoft-stock-msft-price-target-to-660-addresses-ai-buildout-concerns",
+     "site": "tipranks.com",
+     "quote": "Bernstein on Monday lifted the price target on Microsoft from $647 to $660, implying about 32% upside",
+     "upside": 0.5629440181869851,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Wedbush",
+     "rating": "Outperform",
+     "target": 575,
+     "date": "2026-05-20",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/wedbush-views-microsoft-msft-restructured-170754822.html",
+     "site": "finance.yahoo.com",
+     "quote": "Outperform\" rating and a $575 price target",
+     "upside": 0.3616557734204795,
+     "flags": [],
+     "check": "found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "Goldman Sachs",
+     "rating": "Buy",
+     "target": 655,
+     "date": "2026-01-17",
+     "url": "https://finance.yahoo.com/news/goldman-sachs-revamps-microsoft-stock-191700556.html",
+     "site": "finance.yahoo.com",
+     "quote": "The firm slapped the software giant with a buy rating and an eye-popping $655 price target",
+     "upside": 0.5511035332007199,
+     "flags": [],
+     "check": "found",
+     "foundAt": "2026-12-16"
+    }
+   ],
+   "figures": [],
+   "dropped": [],
+   "notes": "I could not obtain a usable verbatim quote from an allowed site for a few additional recent targets I found evidence of (e.g., J.P. Morgan $625 on 2026-12-15, KeyBanc $630 on 2026-12-15, Wells Fargo $750 and Tigress Financial $710 on 2026-12-08, Evercore ISI $635 on 2026-12-02, per TipRanks' MSFT fo",
+   "researchedAt": "2026-12-16T11:04:32.738Z",
+   "researchError": null,
+   "model": "claude-sonnet-5",
+   "sites": 17,
+   "sectorRows": [],
+   "summary": [
+    "Stronger than its peers on debt to equity (28.5% vs 53.8%) and earnings growth, year on year (32.3% vs 7.8%).",
+    "Weaker than its peers on free cash flow yield (0.1% vs 2.2%).",
+    "Priced dearer than its peers: P/E, last 12 months 22.0× vs 14.4×; P/E, next 12 months 17.4× vs 10.0×; Price to book 6.7× vs 4.9×.",
+    "22 published targets found, averaging US$636.32: +50.7% from today's price. Yahoo's 54 analysts average US$634.70."
+   ]
+  },
+  "AMZN": {
+   "symbol": "AMZN",
+   "name": "Amazon",
+   "market": "US",
+   "kind": "general",
+   "peerNote": "Two businesses: big retailers, and big cloud companies",
+   "currency": "USD",
+   "price": 250.87,
+   "marketCap": 2712691802112,
+   "consensus": {
+    "mean": 327.2036,
+    "median": 330,
+    "high": 405,
+    "low": 230,
+    "n": 61
+   },
+   "standing": {
+    "rows": [
+     {
+      "key": "pe",
+      "label": "P/E, last 12 months",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 20.280518,
+      "peers": 22.039665,
+      "peerCount": 5,
+      "index": 23.531952,
+      "vsPeers": "in line",
+      "vsIndex": "cheaper"
+     },
+     {
+      "key": "forwardPE",
+      "label": "P/E, next 12 months",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 22.94959,
+      "peers": 17.403934,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "dearer",
+      "vsIndex": null
+     },
+     {
+      "key": "pb",
+      "label": "Price to book",
+      "unit": "x",
+      "group": "Valuation",
+      "value": 4.4200716,
+      "peers": 6.6657195,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "cheaper",
+      "vsIndex": null
+     },
+     {
+      "key": "yield",
+      "label": "Dividend yield",
+      "unit": "%",
+      "group": "Valuation",
+      "value": 0,
+      "peers": 0.0081,
+      "peerCount": 5,
+      "index": 0.0047,
+      "vsPeers": null,
+      "vsIndex": null
+     },
+     {
+      "key": "roe",
+      "label": "Return on equity",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.27416,
+      "peers": 0.34221,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "worse",
+      "vsIndex": null
+     },
+     {
+      "key": "netMargin",
+      "label": "Net profit margin",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.16900998,
+      "peers": 0.109589994,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "opMargin",
+      "label": "Operating margin",
+      "unit": "%",
+      "group": "Profitability",
+      "value": 0.13087,
+      "peers": 0.06678,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "better",
+      "vsIndex": null
+     },
+     {
+      "key": "revenueGrowth",
+      "label": "Revenue growth, year on year",
+      "unit": "%",
+      "group": "Growth",
+      "value": 0.121,
+      "peers": 0.126,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "in line",
+      "vsIndex": null
+     },
+     {
+      "key": "earningsGrowth",
+      "label": "Earnings growth, year on year",
+      "unit": "%",
+      "group": "Growth",
+      "value": -0.031,
+      "peers": 0.258,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "worse",
+      "vsIndex": null
+     },
+     {
+      "key": "debtToEquity",
+      "label": "Debt to equity",
+      "unit": "%",
+      "group": "Balance sheet",
+      "value": 0.49681,
+      "peers": 0.28465,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "worse",
+      "vsIndex": null
+     },
+     {
+      "key": "currentRatio",
+      "label": "Current ratio",
+      "unit": "x",
+      "group": "Balance sheet",
+      "value": 0.989,
+      "peers": 1.225,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "worse",
+      "vsIndex": null
+     },
+     {
+      "key": "fcfYield",
+      "label": "Free cash flow yield",
+      "unit": "%",
+      "group": "Balance sheet",
+      "value": -0.012803426231081307,
+      "peers": 0.0009547795873804486,
+      "peerCount": 5,
+      "index": null,
+      "vsPeers": "worse",
+      "vsIndex": null
+     },
+     {
+      "key": "beta",
+      "label": "Beta: how much it swings with the market",
+      "unit": "x",
+      "group": "Risk",
+      "value": 1.46,
+      "peers": 0.823,
+      "peerCount": 5,
+      "index": 1,
+      "vsPeers": null,
+      "vsIndex": null
+     }
+    ],
+    "peers": [
+     {
+      "symbol": "WMT",
+      "name": "Walmart Inc.",
+      "values": {
+       "pe": 45.764256,
+       "forwardPE": 37.304157,
+       "pb": 9.513872,
+       "yield": 0.0081,
+       "roe": 0.20552999,
+       "netMargin": 0.02802,
+       "opMargin": 0.04073,
+       "revenueGrowth": 0.052,
+       "earningsGrowth": -0.195,
+       "debtToEquity": 0.77307,
+       "currentRatio": 0.814,
+       "fcfYield": 0.0048256048897969,
+       "beta": 0.508
+      }
+     },
+     {
+      "symbol": "COST",
+      "name": "Costco Wholesale Corporation",
+      "values": {
+       "pe": 46.159214,
+       "forwardPE": 40.36859,
+       "pb": 18.81527,
+       "yield": 0.0057,
+       "roe": 0.35958,
+       "netMargin": 0.03125,
+       "opMargin": 0.03841,
+       "revenueGrowth": 0.126,
+       "earningsGrowth": 0.258,
+       "debtToEquity": 0.35619999999999996,
+       "currentRatio": 0.831,
+       "fcfYield": 0.04432015648639858,
+       "beta": 0.823
+      }
+     },
+     {
+      "symbol": "BABA",
+      "name": "Alibaba Group Holding Limited",
+      "values": {
+       "pe": 12.31798,
+       "forwardPE": 1.3681794,
+       "pb": 1.1265315,
+       "yield": 0.0123000005,
+       "roe": 0.096999995,
+       "netMargin": 0.109589994,
+       "opMargin": 0.06678,
+       "revenueGrowth": 0.096,
+       "earningsGrowth": 1.965,
+       "debtToEquity": 0.21571,
+       "currentRatio": 1.502,
+       "fcfYield": -0.3837824921347262,
+       "beta": 0.431
+      }
+     },
+     {
+      "symbol": "GOOGL",
+      "name": "Alphabet Inc.",
+      "values": {
+       "pe": 13.711227,
+       "forwardPE": 17.039831,
+       "pb": 4.8944936,
+       "yield": 0.0033000002,
+       "roe": 0.44286,
+       "netMargin": 0.50031,
+       "opMargin": 0.33321,
+       "revenueGrowth": 0.247,
+       "earningsGrowth": -0.262,
+       "debtToEquity": 0.22187,
+       "currentRatio": 2.786,
+       "fcfYield": -0.00036012614682426347,
+       "beta": 1.197
+      }
+     },
+     {
+      "symbol": "MSFT",
+      "name": "Microsoft Corporation",
+      "values": {
+       "pe": 22.039665,
+       "forwardPE": 17.403934,
+       "pb": 6.6657195,
+       "yield": 0.0092,
+       "roe": 0.34221,
+       "netMargin": 0.41169998,
+       "opMargin": 0.47104,
+       "revenueGrowth": 0.188,
+       "earningsGrowth": 0.323,
+       "debtToEquity": 0.28465,
+       "currentRatio": 1.225,
+       "fcfYield": 0.0009547795873804486,
+       "beta": 1.057
+      }
+     }
+    ],
+    "missingPeers": []
+   },
+   "history": [
+    {
+     "key": "netIncome",
+     "label": "Net income",
+     "unit": "money",
+     "from": "2022",
+     "to": "2025",
+     "first": -2722000000,
+     "last": 77670000000,
+     "years": 3,
+     "change": null,
+     "dir": "rising",
+     "good": true,
+     "points": [
+      [
+       "2022",
+       -2722000000
+      ],
+      [
+       "2023",
+       30425000000
+      ],
+      [
+       "2024",
+       59248000000
+      ],
+      [
+       "2025",
+       77670000000
+      ]
+     ]
+    },
+    {
+     "key": "roe",
+     "label": "Return on equity",
+     "unit": "%",
+     "from": "2022",
+     "to": "2025",
+     "first": -0.018638346240490815,
+     "last": 0.1889482198679041,
+     "years": 3,
+     "change": 0.20758656610839493,
+     "dir": "rising",
+     "good": true,
+     "points": [
+      [
+       "2022",
+       -0.018638346240490815
+      ],
+      [
+       "2023",
+       0.15071207430340558
+      ],
+      [
+       "2024",
+       0.2071825715984194
+      ],
+      [
+       "2025",
+       0.1889482198679041
+      ]
+     ]
+    },
+    {
+     "key": "debtToEquity",
+     "label": "Debt to equity",
+     "unit": "%",
+     "from": "2022",
+     "to": "2025",
+     "first": 0.9594297569893798,
+     "last": 0.37217228418863196,
+     "years": 3,
+     "change": -0.5872574728007478,
+     "dir": "falling",
+     "good": true,
+     "points": [
+      [
+       "2022",
+       0.9594297569893798
+      ],
+      [
+       "2023",
+       0.6717572755417957
+      ],
+      [
+       "2024",
+       0.45774032241144175
+      ],
+      [
+       "2025",
+       0.37217228418863196
+      ]
+     ]
+    },
+    {
+     "key": "fcf",
+     "label": "Free cash flow",
+     "unit": "money",
+     "from": "2022",
+     "to": "2025",
+     "first": -16893000000,
+     "last": 7695000000,
+     "years": 3,
+     "change": null,
+     "dir": "rising",
+     "good": true,
+     "points": [
+      [
+       "2022",
+       -16893000000
+      ],
+      [
+       "2023",
+       32217000000
+      ],
+      [
+       "2024",
+       32878000000
+      ],
+      [
+       "2025",
+       7695000000
+      ]
+     ]
+    }
+   ],
+   "fundamentalsAt": "2026-12-16T10:41:50.469Z",
+   "fundamentalsError": null,
+   "targets": [
+    {
+     "firm": "Wells Fargo",
+     "rating": "Overweight",
+     "target": 360,
+     "date": "2026-12-14",
+     "url": "https://www.tipranks.com/news/the-fly/amazon-com-price-target-raised-to-360-from-326-at-wells-fargo-thefly-news",
+     "site": "tipranks.com",
+     "quote": "raised the firm's price target on Amazon.com (AMZN) to $360 from $326",
+     "upside": 0.43500617849882417,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "J.P. Morgan",
+     "rating": "Buy (Overweight)",
+     "target": 365,
+     "date": "2026-12-11",
+     "url": "https://www.tipranks.com/news/blurbs/analysts-offer-insights-on-consumer-cyclical-companies-amazon-amzn-and-brinker-international-eat-blurbs-news",
+     "site": "tipranks.com",
+     "quote": "reiterated a Buy rating on Amazon, with a price target of $365.00",
+     "upside": 0.4549368198668633,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "TD Cowen",
+     "rating": "Buy",
+     "target": 360,
+     "date": "2026-12-07",
+     "url": "https://www.tipranks.com/news/td-cowen-names-amazon-stock-amzn-top-mega-cap-internet-pick-for-2027-raises-price-target-to-360",
+     "site": "tipranks.com",
+     "quote": "Raises Price Target to $360",
+     "upside": 0.43500617849882417,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Stifel Nicolaus",
+     "rating": "Buy",
+     "target": 325,
+     "date": "2026-12-07",
+     "url": "https://www.tipranks.com/news/the-fly/amazon-com-initiated-with-a-buy-at-stifel-thefly-news",
+     "site": "tipranks.com",
+     "quote": "initiated coverage of Amazon.com (AMZN) with a Buy rating and $325 price target",
+     "upside": 0.2954916889225494,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Deutsche Bank",
+     "rating": "Buy",
+     "target": 325,
+     "date": "2026-12-07",
+     "url": "https://www.tipranks.com/news/blurbs/analysts-offer-insights-on-consumer-cyclical-companies-amazon-amzn-and-draftkings-dkng-blurbs-news",
+     "site": "tipranks.com",
+     "quote": "maintained a Buy rating on Amazon, with a price target of $325.00",
+     "upside": 0.2954916889225494,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Jefferies",
+     "rating": "Buy",
+     "target": 330,
+     "date": "2026-12-07",
+     "url": "https://www.tipranks.com/news/blurbs/analysts-conflicted-on-these-consumer-cyclical-names-rh-rh-stitch-fix-sfix-and-amazon-amzn-blurbs-news",
+     "site": "tipranks.com",
+     "quote": "maintained a Buy rating on Amazon today and set a price target of $330.00",
+     "upside": 0.31542233029058875,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Wedbush",
+     "rating": "Buy (Outperform)",
+     "target": 298,
+     "date": "2026-12-07",
+     "url": "https://www.tipranks.com/news/blurbs/analysts-are-bullish-on-top-consumer-cyclical-stocks-amazon-amzn-tesla-tsla-blurbs-news",
+     "site": "tipranks.com",
+     "quote": "maintained a Buy rating on Amazon today and set a price target of $298.00",
+     "upside": 0.18786622553513777,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "BMO Capital",
+     "rating": "Buy",
+     "target": 390,
+     "date": "2026-12-04",
+     "url": "https://www.tipranks.com/news/blurbs/amazon-amzn-gets-a-buy-from-bmo-capital-blurbs-news",
+     "site": "tipranks.com",
+     "quote": "with a price target of $390.00",
+     "upside": 0.5545900267070594,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Rosenblatt Securities",
+     "rating": "Buy",
+     "target": 360,
+     "date": "2026-12-03",
+     "url": "https://www.tipranks.com/news/amazon-stock-amzn-slips-despite-a-price-target-increase-from-rosenblatt-securities",
+     "site": "tipranks.com",
+     "quote": "raised his price target for the shares to $360 from $310",
+     "upside": 0.43500617849882417,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Bank of America Securities",
+     "rating": "Buy",
+     "target": 317,
+     "date": "2026-12-03",
+     "url": "https://www.tipranks.com/news/ratings/amazon-buy-rating-maintained-as-aws-ai-momentum-builds-price-target-unchanged-at-317-ratings-news",
+     "site": "tipranks.com",
+     "quote": "maintained a Buy rating and kept the price target unchanged at $317",
+     "upside": 0.2636026627336867,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "KeyBanc",
+     "rating": "Buy (Overweight)",
+     "target": 345,
+     "date": "2026-12-02",
+     "url": "https://www.tipranks.com/news/amazons-ai-business-is-gaining-steam-heres-why-keybanc-sees-31-stock-upside",
+     "site": "tipranks.com",
+     "quote": "Buy rating and $345 price target",
+     "upside": 0.37521425439470635,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "RBC Capital",
+     "rating": "Buy (Outperform)",
+     "target": 330,
+     "date": "2026-12-02",
+     "url": "https://www.tipranks.com/news/amazons-ai-business-is-gaining-steam-heres-why-keybanc-sees-31-stock-upside",
+     "site": "tipranks.com",
+     "quote": "with a $330 price target",
+     "upside": 0.31542233029058875,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Morgan Stanley",
+     "rating": "Overweight (Top Pick)",
+     "target": 350,
+     "date": "2026-10-19",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-oct-19-213103695.html",
+     "site": "finance.yahoo.com",
+     "quote": "lifted its target to $350 from $335",
+     "upside": 0.3951448957627457,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Goldman Sachs",
+     "rating": "Buy",
+     "target": 325,
+     "date": "2026-05-06",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-com-amzn-price-target-185324957.html",
+     "site": "finance.yahoo.com",
+     "quote": "Goldman Sachs upped its price target on Amazon.com, Inc. (NASDAQ:AMZN) from $275 to $325",
+     "upside": 0.2954916889225494,
+     "flags": [],
+     "check": "found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "Truist",
+     "rating": "Buy",
+     "target": 285,
+     "date": "2026-04-17",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/truist-bullish-amazon-com-inc-185220242.html",
+     "site": "finance.yahoo.com",
+     "quote": "On April 17, 2026, Truist lifted its target price for Amazon.com, Inc. (NASDAQ:AMZN) to $285 from $280.",
+     "upside": 0.13604655797823573,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Tigress Financial Partners",
+     "rating": "Buy",
+     "target": 315,
+     "date": "2026-03-31",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-com-inc-amzn-upgraded-190034702.html",
+     "site": "finance.yahoo.com",
+     "quote": "raised the price target to $315.",
+     "upside": 0.25563040618647115,
+     "flags": [],
+     "check": "found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "Citi",
+     "rating": "Buy",
+     "target": 285,
+     "date": "2026-03-25",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/demand-aws-ai-surges-citi-163446463.html",
+     "site": "finance.yahoo.com",
+     "quote": "Citi raised its price target to $285 from $265, maintaining a Buy rating.",
+     "upside": 0.13604655797823573,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "JPMorgan",
+     "rating": "Overweight",
+     "target": 280,
+     "date": "2026-03-25",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/demand-aws-ai-surges-citi-163446463.html",
+     "site": "finance.yahoo.com",
+     "quote": "JPMorgan raised its target to $280 from $265, keeping an Overweight rating and naming Amazon its best idea.",
+     "upside": 0.1161159166101966,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Barclays",
+     "rating": "Overweight",
+     "target": 300,
+     "date": "2026-03-23",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-stock-rising-barclays-sees-172446969.html",
+     "site": "finance.yahoo.com",
+     "quote": "Barclays maintained its overweight rating and $300 price target",
+     "upside": 0.19583848208235333,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "UBS",
+     "rating": "Buy",
+     "target": 311,
+     "date": "2026-02-05",
+     "url": "https://finance.yahoo.com/news/amazon-com-amzn-set-report-065837712.html",
+     "site": "finance.yahoo.com",
+     "quote": "raised the price target on the stock to $311.00 (from $310.00)",
+     "upside": 0.23968589309203958,
+     "flags": [],
+     "check": "found",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "Oppenheimer",
+     "rating": "Outperform",
+     "target": 305,
+     "date": "2026-01-02",
+     "url": "https://www.fool.com/investing/2026/01/02/what-wall-street-thinks-amazon-will-be-worth-1-yea",
+     "site": "fool.com",
+     "quote": "raising their price target from $290 to $305 per share.",
+     "upside": 0.21576912345039267,
+     "flags": [],
+     "foundAt": "2026-12-16",
+     "check": "found"
+    }
+   ],
+   "figures": [],
+   "dropped": [],
+   "notes": "All 12 targets found are from TipRanks (an allowed domain) and all fall within the last two weeks of the 12-month window (Dec 2-14, 2026); I was unable to find verbatim, number-containing quotes for Amazon price targets from Citi, Morgan Stanley, Goldman Sachs, Barclays, Piper Sandler, Needham, Trui",
+   "researchedAt": "2026-12-16T11:07:19.735Z",
+   "researchError": null,
+   "model": "claude-sonnet-5",
+   "sites": 18,
+   "sectorRows": [],
+   "summary": [
+    "Stronger than its peers on operating margin (13.1% vs 6.7%) and net profit margin (16.9% vs 11.0%).",
+    "Weaker than its peers on earnings growth, year on year (−3.1% vs 25.8%) and debt to equity (49.7% vs 28.5%).",
+    "Priced cheaper than its peers on some measures and dearer on others: P/E, next 12 months 22.9× vs 17.4×; Price to book 4.4× vs 6.7×.",
+    "21 published targets found, averaging US$326.71: +30.2% from today's price. Yahoo's 61 analysts average US$327.20."
+   ]
+  }
+ },
+ "indexes": {
+  "STI": {
+   "id": "STI",
+   "name": "Straits Times Index",
+   "market": "SGX",
+   "symbol": "^STI",
+   "fund": "ES3.SI",
+   "level": 4754.8,
+   "fundValues": {
+    "pe": 9.842408,
+    "yield": 0.035,
+    "price": 4.846,
+    "currency": "SGD"
+   },
+   "fundamentalsAt": "2026-12-16T10:41:50.469Z",
+   "targets": [
+    {
+     "firm": "DBS Group Research",
+     "rating": "",
+     "target": 5550,
+     "date": "2026-12-15",
+     "url": "https://www.dbs.com/insightsdirect/landingpage?pid=sg-vickers-en-home-cardtile-access-award-winning-research",
+     "site": "dbs.com",
+     "quote": "STI 2027 YE target at 5,550",
+     "upside": 0.1672415243543366,
+     "flags": [],
+     "horizon": "end-2027",
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "UOB Kay Hian",
+     "rating": "",
+     "target": 6682,
+     "date": "2026-08-31",
+     "url": "https://www.theedgesingapore.com/capital/investing-strategies/dbs-uobkh-lift-respective-sti-targets-yzj-cdl-mpact-identified-laggards",
+     "site": "theedgesingapore.com",
+     "quote": "UOB Kay Hian, on the other hand, expects the index to go up to 6,682 points",
+     "upside": 0.4053167325649869,
+     "flags": [],
+     "horizon": "12-month target (from Aug 2026",
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "firm": "JPMorgan",
+     "rating": "",
+     "target": 7000,
+     "date": "2026-08-11",
+     "url": "https://sg.finance.yahoo.com/news/jpmorgan-boosts-target-singapore-stocks-212319170.html",
+     "site": "sg.finance.yahoo.com",
+     "quote": "The Straits Times Index (STI) may climb up to 7,000 over the next 12 months in a bull case scenario",
+     "upside": 0.47219651720366773,
+     "flags": [
+      "far from today's level"
+     ],
+     "horizon": "next 12 months (bull case)",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "firm": "Macquarie Equity Research",
+     "rating": "",
+     "target": 6000,
+     "date": "2026-07-15",
+     "url": "https://www.theedgesingapore.com/capital/stock-picks-2026/healthy-cocktail-gives-macquarie-buzz-upgrade-sti-target-33-6000-points",
+     "site": "theedgesingapore.com",
+     "quote": "Macquarie Equity Research analysts ... have upgraded their Straits Times Index (STI) target to 6,000 points",
+     "upside": 0.26188272903171517,
+     "flags": [
+      "far from today's level"
+     ],
+     "horizon": "12-month target (~mid-2027)",
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "firm": "Maybank (Maybank Research)",
+     "rating": "",
+     "target": 5900,
+     "date": "2026-06-30",
+     "url": "https://api2.sgx.com/sites/default/files/2026-07/30.%2030062026_Strategy_Maybank_Singapore%20Strategy%202H26%20Outlook_Cycle%203.pdf",
+     "site": "api2.sgx.com",
+     "quote": "At 2027E EPS, our base case STI target is 5,900 keeping the target multiple the same.",
+     "upside": 0.24085135021451998,
+     "flags": [],
+     "horizon": "2027E (base case)",
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    }
+   ],
+   "valuation": [
+    {
+     "measure": "pe_forward",
+     "label": "P/E, next 12 months",
+     "value": 16.7,
+     "date": "2026-08-31",
+     "url": "https://www.theedgesingapore.com/capital/investing-strategies/dbs-raises-sti-year-end-target-5850-points",
+     "site": "theedgesingapore.com",
+     "quote": "pegged to 16.7 times FY2027 earnings",
+     "check": "blocked",
+     "foundAt": "2026-12-16"
+    },
+    {
+     "measure": "pe_trailing",
+     "label": "P/E, last 12 months",
+     "value": 17.3,
+     "date": "2026-08-24",
+     "url": "https://thesmartinvestor.com.sg/singapore-stocks-keep-rising-should-you-buy-now-or-wait-for-a-pullback/",
+     "site": "thesmartinvestor.com.sg",
+     "quote": "SPDR STI ETF (SGX: ES3) ... P/E of 17.3x",
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    },
+    {
+     "measure": "pe_10y_avg",
+     "label": "10-year average P/E",
+     "value": 13.8,
+     "date": "2026-02-24",
+     "url": "https://thesmartinvestor.com.sg/straits-times-index-at-a-record-level-what-matters-more-than-the-number/",
+     "site": "thesmartinvestor.com.sg",
+     "quote": "a P/E of approximately 14.7x, which is only slightly above its 10-year average of 13.8x",
+     "foundAt": "2026-12-16",
+     "check": "blocked"
+    }
+   ],
+   "dropped": [],
+   "notes": "Coverage is thin relative to what was requested, for two reasons.\n\n1) Strategists' targets: Many brokers (JPMorgan, Citi, DBS, UOB Kay Hian, Maybank, RHB, CGS International) have published STI/SIMSCI targets in the past six months, but in each case I could only locate the figure via secondary/aggreg",
+   "researchedAt": "2026-12-16T11:07:41.992Z",
+   "researchError": null,
+   "model": "claude-sonnet-5"
+  },
+  "NDX": {
+   "id": "NDX",
+   "name": "Nasdaq-100",
+   "market": "US",
+   "symbol": "^NDX",
+   "fund": "QQQ",
+   "level": 25728.479,
+   "fundValues": {
+    "pe": 23.531952,
+    "yield": 0.0047,
+    "price": 626.53,
+    "currency": "USD"
+   },
+   "fundamentalsAt": "2026-12-16T10:41:50.469Z",
+   "targets": [],
+   "valuation": [
+    {
+     "measure": "pe_trailing",
+     "label": "P/E, last 12 months",
+     "value": 28,
+     "date": "2026-09-23",
+     "url": "https://www.fool.com/investing/2026/09/23/should-you-really-invest-in-a-tech-etf-in-2026/",
+     "site": "fool.com",
+     "quote": "The P/E ratio of the Nasdaq-100 is around 28",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    },
+    {
+     "measure": "pe_10y_avg",
+     "label": "10-year average P/E",
+     "value": 26,
+     "date": "2025-12-01",
+     "url": "https://www.fool.com/investing/2025/12/01/nasdaq-worst-month-stock-market-will-do-this-next",
+     "site": "fool.com",
+     "quote": "a substantial premium to the 10-year average of 26 times earnings",
+     "foundAt": "2026-12-16",
+     "check": "found"
+    }
+   ],
+   "dropped": [],
+   "notes": "Despite extensive site-restricted searches (reuters.com, cnbc.com, marketwatch.com, barrons.com, wsj.com, bloomberg.com, ft.com, investors.com, finance.yahoo.com, tipranks.com, marketbeat.com, nasdaq.com, sec.gov, businessinsider.com, fool.com, morningstar.com), I found no bank/broker research note ",
+   "researchedAt": "2026-12-16T11:10:40.453Z",
+   "researchError": null,
+   "model": "claude-sonnet-5"
+  }
+ },
+ "peersMissing": {
+  "D05.SI": [],
+  "C38U.SI": [],
+  "C6L.SI": [],
+  "BN4.SI": [],
+  "NVDA": [],
+  "TSLA": [],
+  "MSFT": [],
+  "AMZN": []
+ },
+ "updatedAt": "2026-12-16T11:11:38.078Z",
+ "order": {
+  "items": [
+   "D05.SI",
+   "C38U.SI",
+   "C6L.SI",
+   "BN4.SI",
+   "NVDA",
+   "TSLA",
+   "MSFT",
+   "AMZN"
+  ],
+  "indexes": [
+   "STI",
+   "NDX"
+  ]
+ }
+}
