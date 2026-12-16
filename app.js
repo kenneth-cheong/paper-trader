@@ -395,11 +395,22 @@ function showBanner(text) {
   $('banner').hidden = !text;
 }
 
-const VIEWS = ['home', 'markets', 'auto', 'strategist', 'fund', 'history', 'research'];
+const VIEWS = ['portfolio', 'markets', 'ideas', 'auto', 'strategist', 'fund', 'research'];
+// The Portfolio's own pages: #portfolio (its overview), #portfolio/holdings, #portfolio/activity.
+const PORTFOLIO_HASH = /^#portfolio(?:\/(holdings|activity))?\/?$/;
+const portfolioSub = () => PORTFOLIO_HASH.exec(location.hash)?.[1] ?? 'overview';
+// Addresses from before the Portfolio page keep working: Home was the money (its picks are on Ideas now),
+// History the activity.
+const OLD_HASHES = { '#home': '#portfolio', '#history': '#portfolio/activity' };
+function redirectOldHash() {
+  const to = OLD_HASHES[location.hash];
+  if (to) history.replaceState(null, '', `${location.pathname}${location.search}${to}`);
+}
 // A stock's own page is #stock/<symbol> (stockLink): a view of its own, with no tab.
 const STOCK_HASH = /^#stock\/([^/?#]+)\/?$/;
 const stockInHash = () => { const m = STOCK_HASH.exec(location.hash); if (!m) return null; try { return decodeURIComponent(m[1]); } catch { return null; } };
-const currentView = () => (stockInHash() ? 'stock' : VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
+const currentView = () => (stockInHash() ? 'stock' : PORTFOLIO_HASH.test(location.hash) ? 'portfolio'
+  : VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'portfolio');
 
 // A link from Telegram (alerts.js fundLink): #fund/<id> opens that fund's page at its weekly report, and
 // #fund/<id>/approve at its trades waiting for approval; #fund/all opens all the funds combined. The address becomes #fund, so the tabs work as
@@ -446,6 +457,7 @@ function resolveLinkedFund(c) {
 }
 
 function render() {
+  redirectOldHash();
   const view = currentView();
   const focused = focusKey();
   for (const v of document.querySelectorAll('.view')) v.hidden = v.dataset.view !== view;
@@ -456,17 +468,25 @@ function render() {
     const a = sel.getBoundingClientRect(), b = tabs.getBoundingClientRect();
     if (a.left < b.left || a.right > b.right) tabs.scrollLeft += a.left - b.left - 12;
   }
-  $('cards').hidden = view === 'fund' || view === 'research' || view === 'stock';
-  if (view !== 'stock') state.stockFrom = location.hash || '#home'; // where the stock page's Back goes
+  const sub = portfolioSub();
+  for (const s of document.querySelectorAll('[data-view="portfolio"] .sub')) s.hidden = s.dataset.sub !== sub;
+  for (const a of $('portfolio-tabs').children) {
+    if (a.dataset.sub === sub) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  }
+  if (view !== 'stock') state.stockFrom = location.hash || '#portfolio'; // where the stock page's Back goes
 
   const { accounts, positions } = summarize(state.portfolio, state.prices.quotes);
   renderCards(accounts);
-  if (view === 'home') { renderOverview(); renderPicks(); renderScorecard(); renderHoldings(positions, accounts); renderReading(); }
+  if (view === 'portfolio') {
+    if (sub === 'overview') { renderOverview(); renderTopHoldings(positions, accounts); }
+    if (sub === 'holdings') renderHoldings(positions, accounts);
+    if (sub === 'activity') renderTrades();
+  }
+  if (view === 'ideas') { renderPicks(); renderScorecard(); renderReading(); }
   if (view === 'markets') renderMarkets();
   if (view === 'auto') renderRules();
   if (view === 'strategist') renderStrategist();
   if (view === 'fund') { resolveLinkedFund(state.funds); renderFundControls(); renderFund(); }
-  if (view === 'history') renderTrades();
   if (view === 'research') renderResearch();
   if (view === 'stock') renderStockPage();
   if ($('trade-dialog').open) updateTradeDialog();
@@ -929,13 +949,36 @@ function renderOverview() {
   flushCharts();
 }
 
+// The Portfolio's overview: its five largest holdings, each with its share of its account (cash and holdings).
+// Ranked by value in SGD (US dollars at today's rate) when the rate is known.
+function renderTopHoldings(positions, accounts = {}) {
+  const el = $('top-holdings');
+  if (!positions.length) { el.innerHTML = '<p class="muted small">No holdings yet. Pick a stock under <a href="#markets">Markets</a> or from the AI picks on <a href="#ideas">Ideas</a>.</p>'; return; }
+  const fx = state.prices.fx?.USDSGD;
+  const size = (p) => Math.abs(p.marketValue) * (p.currency === 'USD' && fx ? fx : 1);
+  const top = positions.slice().sort((a, b) => size(b) - size(a)).slice(0, 5);
+  el.innerHTML = `<div class="table-wrap"><table class="top-holdings">
+    <thead><tr><th>Stock</th><th class="num">Value</th><th class="num">Profit / loss</th><th class="num">Share of its account</th></tr></thead>
+    <tbody>${top.map((p) => {
+      const equity = accounts[p.currency]?.equity;
+      const share = equity > 0 ? Math.abs(p.marketValue) / equity : null;
+      return `<tr>
+        <td>${stockLink(p.symbol)}${p.short ? '<span class="chip sell">short</span>' : ''}<span class="name">${esc(quote(p.symbol)?.name ?? '')}</span></td>
+        <td class="num">${money(p.marketValue, p.currency)}</td>
+        <td class="num ${tone(p.unrealized)}">${money(p.unrealized, p.currency, { sign: true })}<br><span class="small">${pct(p.unrealizedPct)}</span></td>
+        <td class="num">${share == null ? '–' : `${(share * 100).toFixed(1)}%`}</td>
+      </tr>`;
+    }).join('')}</tbody></table></div>
+    ${positions.length > top.length ? `<p class="muted small">${positions.length - top.length} more under <a href="#portfolio/holdings">Holdings</a>.</p>` : ''}`;
+}
+
 function renderHoldings(positions, accounts = {}) {
   renderPendingOrders();
   const allocs = positions.length ? Object.keys(accounts).map((ccy) => allocationChart(positions, accounts[ccy].buyingPower, ccy, `Where your ${ccy} is`, state.portfolio)).join('') : '';
   $('holding-charts').innerHTML = positions.length ? `${allocs ? `<div class="chart-grid">${allocs}</div>` : ''}${pnlChart(positions, 'Profit or loss by holding')}` : '';
   flushCharts();
   if (!positions.length) {
-    $('holdings').innerHTML = '<tr><td class="empty">No holdings yet. Pick a stock under Markets or from the AI picks above.</td></tr>';
+    $('holdings').innerHTML = '<tr><td class="empty">No holdings yet. Pick a stock under Markets or from the AI picks on Ideas.</td></tr>';
     return;
   }
   positions.sort((a, b) => a.symbol.localeCompare(b.symbol));
@@ -1747,7 +1790,7 @@ async function watchFundCommand(cmd) {
     } catch (err) {
       console.warn('Checking the fund request failed', err);
     }
-    if (['fund', 'home', 'strategist'].includes(currentView()) || currentView() === 'stock') render();
+    if (['fund', 'portfolio', 'ideas', 'strategist', 'stock'].includes(currentView())) render();
     if (['done', 'failed'].includes(cmd.phase)) return;
   }
   if (state.fundCmd === cmd && cmd.phase !== 'done') {
@@ -3396,7 +3439,7 @@ function stockLink(symbol, fundId = null) {
   return `<a class="stock-link" href="${stockHref(symbol)}" data-stock="${esc(symbol)}"${fundId ? ` data-stock-fund="${esc(fundId)}"` : ''} title="${esc(symbol)}'s page: price, research, its own history and risk">${esc(symbol)}</a>`;
 }
 
-// Where the fund it was opened from (or you, from the home page) stands in the stock: the position, its
+// Where the fund it was opened from (or you) stands in the stock: the position, its
 // share and risk, its stop in daily moves, and how far it has gone against and for the fund.
 function stockPosition(symbol, fund) {
   const quotes = state.prices.quotes ?? {};
@@ -3531,7 +3574,7 @@ function stockRecordsSection(symbol, d) {
   const rate = (x) => `${Math.round(x * 100)}%`;
   const after = (h, label) => (h ? `after ${label}, ${plural(h.n, 'pick')} scored: ${rate(h.right)} right${h.beat != null ? `, ${rate(h.beat)} beat the index` : ''}` : '');
   const items = [];
-  if (picks) items.push(`<li><strong>The home page's AI picks:</strong> ${esc([after(picks.week, 'a week'), after(picks.month, 'a month')].filter(Boolean).join('; '))}.</li>`);
+  if (picks) items.push(`<li><strong>The AI picks (Ideas):</strong> ${esc([after(picks.week, 'a week'), after(picks.month, 'a month')].filter(Boolean).join('; '))}.</li>`);
   const market = quotes[symbol]?.market ?? d?.market;
   for (const f of fundList()) {
     const rec = f.playbook?.stocks?.[symbol];
@@ -3611,7 +3654,7 @@ function renderStockPage() {
     : state.research || state.researchError ? `<p class="muted small">${esc(symbol)} isn't among the researched stocks yet (research.json on GitHub lists them).</p>`
       : '<p class="muted small">Loading research…</p>';
 
-  // your orders on it waiting for the market to open (renderPendingOrders lists them all on the home page)
+  // your orders on it waiting for the market to open (renderPendingOrders lists them all under Portfolio › Holdings)
   const waiting = fund ? [] : (state.portfolio.pendingOrders ?? []).filter((o) => o.symbol === symbol);
   const position = (stockPosition(symbol, fund) || `<p class="small muted">${fund ? `"${esc(fund.name)}" doesn't hold it.` : 'You don\'t hold it.'}</p>`)
     + (waiting.length ? `<ul class="orders">${waiting.map((o) => `<li><span class="chip ${o.side}">${o.side}</span> ${shares(o.qty)}
@@ -3641,9 +3684,9 @@ function renderStockPage() {
       </div>
       <div class="stock-side">
         ${panel(fund ? 'The fund\'s position' : 'Your position', position)}
-        ${panel('AI pick today', pick ? pickCard(pick, { onPage: true }) : `<p class="small muted">${currentPicks() ? 'Not among today\'s picks.' : 'No AI picks yet.'} <a href="#home">All picks</a></p>`)}
+        ${panel('AI pick today', pick ? pickCard(pick, { onPage: true }) : `<p class="small muted">${currentPicks() ? 'Not among today\'s picks.' : 'No AI picks yet.'} <a href="#ideas">All picks</a></p>`)}
         ${panel('What sites said', calls.length ? `<ul class="orders reading-list">${calls.map((c) => `<li>${esc(shortDay(c.createdAt))} ${callChip(c.pick)}<span class="muted small">${esc(siteLabel(c.source))}${c.pick.target ? ` · target ${price(c.pick.target)}` : ''}</span>
-          <br><a class="small" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">${esc(c.headline)}</a></li>`).join('')}</ul><p class="muted small">What the sites wrote, not advice. <a href="#home">The reading guide</a> grades each site.</p>`
+          <br><a class="small" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">${esc(c.headline)}</a></li>`).join('')}</ul><p class="muted small">What the sites wrote, not advice. <a href="#ideas">The reading guide</a> grades each site.</p>`
           : '<p class="small muted">No calls on it from the investing sites yet.</p>')}
         ${panel('Rules on it', rules.length ? `<ul class="stock-rules small">${rules.map((r) => `<li>${r.enabled ? '' : '<span class="chip">off</span> '}${esc(describeRule(r, { currency: q?.currency, name: q?.name }))}</li>`).join('')}</ul><p class="small"><a href="#auto">Edit or test them</a></p>`
           : '<p class="small muted">None. <a href="#auto">Add a stop-loss or a limit order</a></p>')}

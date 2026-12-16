@@ -40,12 +40,12 @@
     </div>
   </header>
   <nav class="tabs" role="tablist" id="tabs">
-    <a role="tab" href="#home">Home</a>
+    <a role="tab" href="#portfolio">Portfolio</a>
     <a role="tab" href="#markets">Markets</a>
+    <a role="tab" href="#ideas">Ideas</a>
     <a role="tab" href="#auto">Rule-based</a>
     <a role="tab" href="#strategist">AI strategist</a>
     <a role="tab" href="#fund">AI fund</a>
-    <a role="tab" href="#history">History</a>
     <a role="tab" href="#research">Research</a>
   </nav>
 
@@ -53,15 +53,57 @@
   <div id="notices" class="notices" aria-live="polite"></div>
 
   <main>
-    <section class="cards" id="cards" aria-label="Profit and loss"></section>
-
-    <!-- Home -->
-    <div class="view" data-view="home">
-      <section class="panel">
-        <div class="panel-head"><h2>Your money over time</h2></div>
-        <p class="muted small">Each account's value every trading day since it started, against the money put in (dashed) and the same money in an index fund (grey). Hover or tap for the numbers.</p>
-        <div class="chart-grid" id="overview"></div>
+    <!-- Portfolio: your own money. Overview (value, the money over time, the largest holdings), Holdings,
+         Activity (realized profit, trades, dividends and conversions). #portfolio, #portfolio/holdings, #portfolio/activity. -->
+    <div class="view" data-view="portfolio">
+      <section class="panel page-head">
+        <h2>Portfolio</h2>
+        <p class="muted small">Your own money: what it's worth, what you hold, and every trade.</p>
+        <nav class="page-tabs" id="portfolio-tabs" aria-label="Portfolio">
+          <a href="#portfolio" data-sub="overview">Overview</a>
+          <a href="#portfolio/holdings" data-sub="holdings">Holdings</a>
+          <a href="#portfolio/activity" data-sub="activity">Activity</a>
+        </nav>
       </section>
+      <div class="sub" data-sub="overview">
+        <section class="cards" id="cards" aria-label="Profit and loss"></section>
+        <section class="panel">
+          <div class="panel-head"><h2>Your money over time</h2></div>
+          <p class="muted small">Each account's value every trading day since it started, against the money put in (dashed) and the same money in an index fund (grey). Hover or tap for the numbers.</p>
+          <div class="chart-grid" id="overview"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Largest holdings</h2><a class="small" href="#portfolio/holdings">All holdings</a></div>
+          <div id="top-holdings"></div>
+        </section>
+      </div>
+      <div class="sub" data-sub="holdings" hidden>
+        <section class="panel">
+          <div class="panel-head"><h2>Holdings</h2></div>
+          <div id="holding-charts"></div>
+          <div class="table-wrap"><table id="holdings"></table></div>
+          <div id="pending" class="pending" hidden></div>
+        </section>
+      </div>
+      <div class="sub" data-sub="activity" hidden>
+        <section class="panel">
+          <div class="panel-head"><h2>Realized profit over time</h2></div>
+          <p class="muted small">Profit or loss locked in by selling (after fees), plus dividends, added up over time.</p>
+          <div class="chart-grid" id="realized-charts"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Trade history</h2></div>
+          <div class="table-wrap"><table id="trades"></table></div>
+        </section>
+        <section class="panel" id="cash-moves-panel" hidden>
+          <div class="panel-head"><h2>Dividends, splits and currency conversions</h2></div>
+          <ul class="orders" id="cash-moves"></ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- Ideas: what's worth a look. The AI picks with their record, and the reading guide. -->
+    <div class="view" data-view="ideas">
       <section class="panel">
         <div class="panel-head">
           <h2>AI picks: what to long and short</h2>
@@ -73,12 +115,6 @@
         <p class="error" id="picks-error" role="alert"></p>
         <div id="picks"></div>
         <div id="scorecard" class="scorecard"></div>
-      </section>
-      <section class="panel">
-        <div class="panel-head"><h2>Holdings</h2></div>
-        <div id="holding-charts"></div>
-        <div class="table-wrap"><table id="holdings"></table></div>
-        <div id="pending" class="pending" hidden></div>
       </section>
       <section class="panel" id="reading-panel" hidden>
         <div class="panel-head"><h2>Reading guide: what investing sites said</h2></div>
@@ -161,23 +197,6 @@
       </div>
       <!-- its Settings tab, kept apart so typing survives the page's re-renders (renderFundControls) -->
       <div id="fund-controls" role="tabpanel" aria-labelledby="fund-tab-settings" hidden></div>
-    </div>
-
-    <!-- History -->
-    <div class="view" data-view="history">
-      <section class="panel">
-        <div class="panel-head"><h2>Realized profit over time</h2></div>
-        <p class="muted small">Profit or loss locked in by selling (after fees), plus dividends, added up over time.</p>
-        <div class="chart-grid" id="realized-charts"></div>
-      </section>
-      <section class="panel">
-        <div class="panel-head"><h2>Trade history</h2></div>
-        <div class="table-wrap"><table id="trades"></table></div>
-      </section>
-      <section class="panel" id="cash-moves-panel" hidden>
-        <div class="panel-head"><h2>Dividends, splits and currency conversions</h2></div>
-        <ul class="orders" id="cash-moves"></ul>
-      </section>
     </div>
 
     <!-- Research (research-view.js): published targets and financial standing, from the Research workflow -->

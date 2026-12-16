@@ -547,6 +547,14 @@ textarea { font: inherit; width: 100%; padding: 7px 10px; border: 1px solid var(
 .chip.ok { background: var(--up-bg); color: var(--up-text); font-weight: 600; }
 .fund-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .fund-actions button { min-height: 44px; padding: 0 18px; font-weight: 600; }
+/* a page with pages of its own (Portfolio): its title, then links to each, like the fund's tabs */
+.page-head h2 { margin: 0 0 2px; }
+.page-head p { margin: 0; }
+.page-tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin: 12px -16px -14px; padding: 0 10px; border-top: 1px solid var(--border); }
+.page-tabs a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-bottom: 3px solid transparent; color: var(--muted); text-decoration: none; white-space: nowrap; font-size: 14px; }
+.page-tabs a:hover { color: var(--text); background: var(--surface-2); }
+.page-tabs a[aria-current="page"] { color: var(--text); font-weight: 700; border-bottom-color: var(--accent); }
+.page-tabs a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .fund-tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin: 14px -16px 0; padding: 0 10px; border-top: 1px solid var(--border); }
 .fund-tabs [role="tab"] { flex: none; min-height: 44px; padding: 0 12px; border: 0; border-radius: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); white-space: nowrap; font-size: 14px; }
 .fund-tabs [role="tab"]:hover { color: var(--text); background: var(--surface-2); }
