@@ -414,6 +414,13 @@ body.locked { overflow: hidden; }
 .stock-box .panel-head h2 { font-size: 17px; }
 .stock-side .pick { margin: 0; }
 .stock-rules { margin: 0; padding-left: 18px; }
+/* "At Tiger" on a stock's page: your own orders at Tiger (mine.js) */
+.my-orders { margin: 6px 0 10px; }
+.my-order-form { display: grid; gap: 8px; margin-top: 8px; }
+.my-order-form .seg.wide { margin-bottom: 0; }
+.my-order-form label { display: grid; gap: 4px; font-size: 14px; }
+.my-order-form p { margin: 0; }
+.my-order-form button[type="submit"] { min-height: 44px; }
 @media (max-width: 900px) { .stock-grid { grid-template-columns: minmax(0, 1fr); } }
 .stock-sub { margin: 0 0 8px; }
 .stock-sub .chip.results { margin-left: 6px; }

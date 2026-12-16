@@ -10,6 +10,7 @@
 //   - whether Tiger holds what the funds think is checked for all of them together (reconcileAll).
 
 import { newFund, applySettings, reconcile, tigerSymbol, decisionsPerDayOf } from './fund.js';
+import { myTigerHoldings } from './mine.js';
 
 export const MAX_ACTIVE_FUNDS = 10;
 const OPEN = ['queued', 'sent', 'partial'];
@@ -122,9 +123,10 @@ export function removeFund(c, id, now = new Date()) {
   c.archived = c.archived.slice(-50);
 }
 
-// Shares of each stock held (or about to be, through open orders) by the other Tiger funds, signed.
-export function otherTigerHoldings(c, fundId) {
-  const out = {};
+// Shares of each stock held (or about to be, through open orders) by the other Tiger funds, signed, and by
+// the owner's own orders at Tiger (c.mine, mine.js) unless `withMine` is false: they share the one account.
+export function otherTigerHoldings(c, fundId, { withMine = true } = {}) {
+  const out = withMine ? myTigerHoldings(c.mine) : {};
   for (const f of c.funds) {
     if (f.id === fundId || f.settings?.broker !== 'tiger') continue;
     for (const [s, p] of Object.entries(f.portfolio.positions)) out[s] = (out[s] ?? 0) + p.qty;
@@ -137,14 +139,16 @@ export function otherTigerHoldings(c, fundId) {
   return out;
 }
 
-// Tiger's account against every Tiger fund together (Tiger may hold more, never less or the other side).
+// Tiger's account against every Tiger fund and the owner's own orders together (Tiger may hold more, never
+// less or the other side).
 export function reconcileAll(c) {
   const tigerFunds = c.funds.filter((f) => f.settings?.broker === 'tiger' && f.broker);
-  const snap = tigerFunds.map((f) => f.broker).sort((a, b) => String(b.time).localeCompare(String(a.time)))[0];
+  const snap = [...tigerFunds.map((f) => f.broker), c.mine?.broker].filter(Boolean).sort((a, b) => String(b.time).localeCompare(String(a.time)))[0];
   if (!snap || !Array.isArray(snap.positions) || snap.error) return tigerFunds.length === 1 ? reconcile(tigerFunds[0]) : null;
   const held = Object.fromEntries(snap.positions.map((p) => [p.symbol, Number(p.qty) || 0]));
   const want = {};
   for (const f of tigerFunds) for (const [s, p] of Object.entries(f.portfolio.positions)) want[s] = (want[s] ?? 0) + p.qty;
+  for (const [s, p] of Object.entries(c.mine?.positions ?? {})) want[s] = (want[s] ?? 0) + p.qty;
   const mismatches = [];
   for (const [symbol, qty] of Object.entries(want)) {
     if (!qty) continue;

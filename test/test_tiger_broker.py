@@ -142,6 +142,23 @@ class FileTests(unittest.TestCase):
         self.assertEqual(tb.tiger_funds(tiger), [tiger])
         self.assertEqual(tb.tiger_funds({'version': 2, 'funds': []}), [])
 
+    def test_your_orders_go_with_the_funds_and_keep_to_their_own_book(self):
+        tiger = {'settings': {'broker': 'tiger'}, 'portfolio': {}, 'brokerOrders': [order(id='f1', symbol='AAPL')]}
+        mine = {'positions': {}, 'brokerOrders': [order(id='m1', symbol='MSFT', tigerSymbol='MSFT', limitPrice=400.0, source='mine')]}
+        data = {'version': 2, 'funds': [tiger], 'mine': mine}
+        self.assertEqual(tb.holders(data), [tiger, mine])
+        self.assertEqual(tb.holders({'version': 2, 'funds': []}), [])
+        b = FakeBroker()
+        for h in tb.holders(data):
+            tb.send(h, b)
+        self.assertEqual(b.placed, [('AAPL', 'USD', 'buy', 10, 101.0), ('MSFT', 'USD', 'buy', 10, 400.0)])
+        self.assertEqual(mine['brokerOrders'][0]['status'], 'sent')
+        live = FakeBroker(is_paper=False)  # real money stays blocked for your orders too
+        mine['brokerOrders'].append(order(id='m2', symbol='MSFT', tigerSymbol='MSFT', source='mine'))
+        tb.send(mine, live)
+        self.assertEqual(live.placed, [])
+        self.assertEqual(mine['brokerOrders'][1]['status'], 'failed')
+
 
 class FeeTests(unittest.TestCase):
     def test_itemised_charges_win_over_commission(self):

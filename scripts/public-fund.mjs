@@ -45,6 +45,7 @@ if (c.reading) {
   delete c.reading;
 }
 delete c.strategist; // the owner's holdings, trades and question, and the answer to them
+delete c.mine; // the owner's own orders and holdings at Tiger (mine.js)
 if (c.questions) {
   c.questionsAsked = Array.isArray(c.questions) ? c.questions.length : 0;
   delete c.questions;

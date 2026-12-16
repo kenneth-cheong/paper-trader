@@ -1,5 +1,7 @@
 """Sends the AI fund's orders to Tiger Brokers and brings back what happened to them.
 
+The owner's own orders ("your orders", mine.js, the file's `mine`) go the same way, kept apart from the funds'.
+
 Usage: python scripts/tiger_broker.py sync|send <ai-fund.json>
        python scripts/tiger_broker.py check
   sync  cancels orders the fund asked to cancel, refreshes the status and fills of open orders,
@@ -249,6 +251,15 @@ def tiger_funds(data):
     return [f for f in funds if (f.get('settings') or {}).get('broker') == 'tiger' and 'portfolio' in f]
 
 
+def holders(data):
+    """Everything with orders at Tiger: the Tiger funds, and the owner's own orders (`mine`, see mine.js).
+    Each only touches its own orders; they share the one account."""
+    out = tiger_funds(data)
+    if isinstance(data.get('mine'), dict):
+        out.append(data['mine'])
+    return out
+
+
 def main():
     if sys.argv[1] == 'check':
         check()
@@ -261,7 +272,7 @@ def main():
             data = json.load(f)
     except FileNotFoundError:
         return
-    funds = tiger_funds(data)
+    funds = holders(data)
     if not funds:
         return
     busy = any(o.get('status') in OPEN + ('queued',) for fund in funds for o in fund.get('brokerOrders', []))
@@ -277,7 +288,7 @@ def main():
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(data, f)
     account = broker and account_type(broker)
-    print(f'Tiger {mode}: {len(funds)} fund(s), account {account or "?"}; orders {counts}; {error or "ok"}')
+    print(f'Tiger {mode}: {len(funds)} order book(s), account {account or "?"}; orders {counts}; {error or "ok"}')
 
 
 if __name__ == '__main__':

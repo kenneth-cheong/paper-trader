@@ -20,7 +20,8 @@
 //                           (an article the owner logged, below), { ask: text } (the owner's question, Ask the
 //                           data, below) or { strategist: { focus, risk, question, context } } (the AI strategist
 //                           for an admin with no key in the browser, below), or { research: { symbols } } (the
-//                           Research tab: started by research.mjs start, only noted here). The app sends the last six, and a
+//                           Research tab: started by research.mjs start, only noted here), or { myOrder } (your own
+//                           order at Tiger, mine.js checkMyOrder). The app sends the last seven, and a
 //                           reject with a reason, as 'settings', which reach here whole.
 //   READING_PAGE_DIR        where scripts/page_fetch.py downloaded a logged article's page (default raw-page)
 //   OHLCV_FILE              the two years of daily prices for the factor lab (default data/ohlcv.json)
@@ -101,6 +102,7 @@ import {
   approveProposals, rejectProposals, expireProposals, applyBrokerFills, pauseFund, resumeFund, checkDailyLoss, syncGuards, DECLINE_REASONS,
 } from '../fund.js';
 import { loadFunds, addFund, updateFund, removeFund, targetFund, otherTigerHoldings, activeFunds, MAX_ACTIVE_FUNDS } from '../funds.js';
+import { newMine, placeMyOrder, runMine } from '../mine.js';
 import { applyCorporateActions, describeAction } from '../actions.js';
 import { addSpend, capReached, monthSpend } from '../spend.js';
 import { subscriptionClient, usesSubscription } from './claude-code.mjs';
@@ -257,12 +259,28 @@ try {
     removeFund(c, f.id, now);
     note('remove', `Removed "${f.name}".`, true, f);
   }
+  // The owner's own order at Tiger ("your orders", mine.js), checked again here at the latest prices and
+  // queued for tiger_broker.py send. Only whether it went is printed (the Actions log is public); the page
+  // gets the whole message.
+  if (command.myOrder) {
+    c.mine ??= newMine();
+    const r = placeMyOrder(c.mine, command.myOrder, quotes, prices, now, { fundsHold: otherTigerHoldings(c, null, { withMine: false }) });
+    c.lastCommand = { time: now.toISOString(), action: 'order', message: r.message, ok: r.ok, fund: null };
+    console.log(`${r.ok ? '' : '! '}order: ${r.ok ? 'queued for Tiger' : 'refused'}`);
+  }
   // The Research tab's request: the workflow's step before this one started the Research workflow
   // (scripts/research.mjs start); this only tells the app it arrived.
   if (command.research) note('research', 'Research started: results appear on the Research tab in about 15–25 minutes.');
 } catch (err) {
   const what = Object.keys(command).find((k) => k !== 'fund');
-  note({ playbook: 'lessons', stockNote: 'notes' }[what] ?? what ?? (env.FUND_STOP === 'true' ? 'stop' : 'command'), err.message, false);
+  note({ playbook: 'lessons', stockNote: 'notes', myOrder: 'order' }[what] ?? what ?? (env.FUND_STOP === 'true' ? 'stop' : 'command'), err.message, false);
+}
+
+// Your orders at Tiger (mine.js): fills tiger_broker.py sync just brought back, and the standing stop-losses
+// kept in step, before tiger_broker.py send. Counts only in the log.
+if (c.mine) {
+  const m = runMine(c.mine, quotes, now);
+  console.log(`Your orders: ${m.fills.length} fill(s) recorded, ${m.stops.length} stop-loss change(s).`);
 }
 
 // An article the owner logged (reading.js): read, and its calls kept with the funds. The messages say

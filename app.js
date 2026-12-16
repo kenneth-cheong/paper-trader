@@ -12,7 +12,8 @@ import { MODELS, FUND_MODELS, DEEPSEEK_PEAK, TIERS, loadClient, analyze, recomme
 import { MARKETS, marketForCurrency, marketDate, tradingStatus, STATUS_LABELS } from './markets.js';
 import { resultsCalendar, nextResults } from './calendar.js';
 import { recentRatingChanges, describeChange } from './analysts.js';
-import { loadFunds, reconcileAll, STYLES, DEFAULT_STYLE, MAX_ACTIVE_FUNDS } from './funds.js';
+import { loadFunds, reconcileAll, otherTigerHoldings, STYLES, DEFAULT_STYLE, MAX_ACTIVE_FUNDS } from './funds.js';
+import { newMine, checkMyOrder, onGrid, isOpenOrder, sellable, MY_LIMITS } from './mine.js';
 import { ALL, fundsOverview } from './fund-views.js';
 import { experiments, EXPERIMENT } from './experiment.js';
 import {
@@ -542,7 +543,7 @@ function render() {
   renderCards(accounts);
   if (view === 'portfolio') {
     if (sub === 'overview') { renderOverview(); renderTopHoldings(positions, accounts); }
-    if (sub === 'holdings') renderHoldings(positions, accounts);
+    if (sub === 'holdings') { renderHoldings(positions, accounts); renderTigerHoldings(); }
     if (sub === 'activity') renderTrades();
   }
   if (view === 'ideas' && ideasSub() === 'picks') { renderPicks(); renderScorecard(); }
@@ -629,7 +630,7 @@ function focusKey() {
   if (a.id && a.closest?.(FUND_FORMS)) return { sel: `#${CSS.escape(a.id)}`, caret: typeof a.selectionStart === 'number' ? a.selectionStart : null };
   // the owner's lesson (lessonForm), note on a stock (stockNoteSection), logged article (readingForm) or
   // question (askForm) being written, with the caret where it was
-  if (a.id && a.closest?.('#lesson-form, #stock-note-form, #reading-form, #ask-form')) return { sel: `#${CSS.escape(a.id)}`, caret: typeof a.selectionStart === 'number' ? a.selectionStart : null };
+  if (a.id && a.closest?.('#lesson-form, #stock-note-form, #reading-form, #ask-form, #my-order-form')) return { sel: `#${CSS.escape(a.id)}`, caret: typeof a.selectionStart === 'number' ? a.selectionStart : null };
   const box = a.closest?.('.chart-card[data-key], [data-bt]');
   if (!box) return null;
   const scope = box.matches('[data-bt]') ? `[data-bt="${CSS.escape(box.dataset.bt)}"]` : `.chart-card[data-key="${CSS.escape(box.dataset.key)}"]`;
@@ -1269,6 +1270,7 @@ function updateTradeDialog() {
   } else {
     notes.push(`${MARKETS[q.market].label} is ${STATUS_LABELS[status]}. Your order waits and fills at the first price after it opens, like a real broker; the actual price may differ from the last one shown. If you can't afford it by then, it's cancelled.`);
   }
+  if (authEnabled && state.user?.isAdmin && state.funds) notes.push(`This trades this page's practice money. To trade at Tiger instead, use "At Tiger" on ${symbol}'s page.`);
   $('trade-note').textContent = notes.join(' ');
 }
 
@@ -1868,6 +1870,7 @@ async function watchFundCommand(cmd) {
 const numberOf = (id) => Number($(id).value);
 
 document.addEventListener('submit', (e) => {
+  if (e.target.id === 'my-order-form') { e.preventDefault(); sendMyOrder(e.target.dataset.symbol); return; }
   if (e.target.id === 'fund-start-form') {
     e.preventDefault();
     const amount = Math.round(numberOf('fund-amount') * 100) / 100;
@@ -2256,6 +2259,14 @@ function lessonDraft() {
   };
 }
 for (const type of ['input', 'change']) document.addEventListener(type, (e) => { if (e.target.closest?.('#lesson-form')) state.lessonDraft = lessonDraft(); });
+// your order's draft (tigerBox) keeps through the page's re-renders; its value line follows the typing
+document.addEventListener('input', (e) => {
+  const key = { 'my-qty': 'qty', 'my-limit': 'limit', 'my-stop': 'stop' }[e.target.id];
+  if (!key || !state.myOrder) return;
+  state.myOrder[key] = e.target.value;
+  const line = $('my-order-value');
+  if (line) line.textContent = myOrderValue(state.myOrder);
+});
 document.addEventListener('input', (e) => { if (e.target.id === 'stock-note-text') state.noteDraft = { symbol: e.target.closest('form')?.dataset.symbol, text: e.target.value }; });
 document.addEventListener('input', (e) => {
   if (!e.target.closest?.('#reading-form')) return;
@@ -3684,6 +3695,125 @@ function stockNoteSection(symbol) {
   </section>`;
 }
 
+// ---------- your orders at Tiger (mine.js) ----------
+// The owner's own buys, sells and stop-losses, sent to the Tiger account the funds use, as the command
+// { fund: 'all', myOrder } (a 'settings' command, so Supabase needs no change). The job checks it again
+// (mine.js checkMyOrder) and tiger_broker.py sends it; fills show after the next price update.
+const MY_ORDER_TEXT = ['Sending your order to Tiger', 'Your order reached the job.'];
+const MY_ORDER_STATUS = { queued: 'waiting to go to Tiger', sent: 'at Tiger', partial: 'partly filled', filled: 'filled', cancelled: 'cancelled', rejected: 'rejected by Tiger', failed: 'not sent' };
+// paper, live or null (not checked yet): the newest look at the account, by any fund or your orders
+function tigerAccount() {
+  const snaps = [...fundList().filter((f) => f.settings?.broker === 'tiger').map((f) => f.broker), state.funds?.mine?.broker].filter((b) => b?.accountType);
+  return snaps.sort((a, b) => String(b.time).localeCompare(String(a.time)))[0]?.accountType ?? null;
+}
+const tigerChip = (t) => (t === 'live' ? '<span class="chip sell">LIVE: real money</span>' : t === 'paper' ? '<span class="chip">paper account</span>' : '<span class="chip">account not checked yet</span>');
+const tigerWords = (t) => (t === 'live' ? 'LIVE account (REAL MONEY)' : t === 'paper' ? 'paper account (simulated money)' : 'account');
+const myAdmin = () => authEnabled && state.user?.isAdmin && Boolean(state.funds);
+function myDefaults(symbol, kind) {
+  const q = quote(symbol);
+  const held = state.funds?.mine?.positions?.[symbol]?.qty ?? 0;
+  if (!q) return {};
+  if (kind === 'stop') return { stop: String(state.funds?.mine?.stops?.[symbol]?.stopPrice ?? '') };
+  return { limit: String(onGrid(q.price, q.market, kind)), qty: kind === 'sell' && held ? String(sellable(state.funds?.mine, symbol)) : '' };
+}
+function myOrderValue(d) {
+  const q = quote(d.symbol);
+  if (!q || d.kind === 'stop') return '';
+  const v = Number(d.qty) * Number(d.limit);
+  const cap = MY_LIMITS.maxOrderValue[q.currency];
+  return `${v > 0 ? `About ${money(v, q.currency)} plus fees. ` : ''}At most ${money(cap, q.currency)} an order, within ${MY_LIMITS.priceBand * 100}% of today's price.`;
+}
+function myOrderLine(o, busy) {
+  const what = o.type === 'stop' ? `Stop-loss: sell ${o.qty} if it falls to ${price(o.stopPrice)}` : `${o.side === 'buy' ? 'Buy' : 'Sell'} ${o.qty} at ${price(o.limitPrice)}`;
+  const status = o.cancelRequested && isOpenOrder(o) ? 'cancelling' : MY_ORDER_STATUS[o.status] ?? o.status;
+  const filled = o.filledQty ? ` · ${o.filledQty} filled${o.avgFillPrice ? ` at ${price(o.avgFillPrice)}` : ''}` : '';
+  const cancel = isOpenOrder(o) && o.type !== 'stop' && !o.cancelRequested ? ` <button type="button" class="small-btn ghost" data-my-cancel="${esc(o.id)}" ${busy}>Cancel</button>` : '';
+  return `<li><span class="chip ${o.side}">${o.type === 'stop' ? 'stop' : o.side}</span> ${esc(what)} <span class="muted small">· ${esc(status)}${esc(filled)} · ${esc(fmtDateTime(o.createdAt))}</span>${cancel}${o.error ? `<br><span class="small down">${esc(o.error)}</span>` : ''}</li>`;
+}
+// The stock page's "At Tiger" box (admins): your shares there, your stop-loss, your orders, and a form for a new one.
+function tigerBox(symbol, q) {
+  if (!myAdmin() || !q) return '';
+  const mine = state.funds.mine ?? null;
+  const acct = tigerAccount();
+  const pos = mine?.positions?.[symbol];
+  const stop = mine?.stops?.[symbol];
+  const orders = (mine?.brokerOrders ?? []).filter((o) => o.symbol === symbol);
+  const standing = orders.filter((o) => o.type === 'stop' && isOpenOrder(o) && !o.cancelRequested);
+  const open = orders.filter((o) => o.type !== 'stop' && isOpenOrder(o));
+  const done = orders.filter((o) => !isOpenOrder(o) && !(o.type === 'stop' && o.status === 'cancelled')).slice(-3).reverse();
+  if (state.myOrder?.symbol !== symbol) state.myOrder = { symbol, kind: 'buy', qty: '', stop: '', error: null, ...myDefaults(symbol, 'buy') };
+  const d = state.myOrder;
+  const kinds = [['buy', 'Buy'], ...(pos ? [['sell', 'Sell'], ['stop', 'Stop-loss']] : [])];
+  if (!kinds.some(([k]) => k === d.kind)) Object.assign(d, { kind: 'buy' }, myDefaults(symbol, 'buy'));
+  const busy = state.fundCmd && ['sending', 'sent', 'accepted'].includes(state.fundCmd.phase) ? 'disabled' : '';
+  const cmd = state.fundCmd?.text === MY_ORDER_TEXT ? state.fundCmd : null;
+  const ccy = q.currency;
+  const fields = d.kind === 'stop'
+    ? `<label>Stop price (${esc(ccy)}) <input id="my-stop" type="number" step="any" min="0" inputmode="decimal" value="${esc(d.stop)}" placeholder="below ${esc(price(q.price))}" required></label>
+       <p class="muted small">Tiger holds it as a standing order and sells all ${pos.qty} of your shares if the price falls to it, even when this page and the job aren't running.${stop ? ` <button type="button" class="small-btn ghost" data-my-stop-remove="${esc(symbol)}" ${busy}>Remove the stop-loss</button>` : ''}</p>`
+    : `<label>Shares <input id="my-qty" type="number" min="1" step="1" inputmode="numeric" value="${esc(d.qty)}" required></label>
+       <label>Limit price (${esc(ccy)}) <input id="my-limit" type="number" step="any" min="0" inputmode="decimal" value="${esc(d.limit)}" required></label>
+       <p class="muted small" id="my-order-value">${esc(myOrderValue(d))}</p>
+       ${d.kind === 'sell' ? `<p class="muted small">You can sell ${sellable(mine, symbol)} (what you hold at Tiger, less your open sell orders).</p>` : ''}`;
+  return `<section class="panel stock-box tiger-box">
+    <div class="panel-head"><h2>At Tiger</h2>${tigerChip(acct)}</div>
+    <p class="small">${pos ? `You hold <strong>${pos.qty}</strong> at Tiger, at ${esc(price(pos.avgCost))} ${esc(ccy)} on average.` : 'You hold none at Tiger.'}
+      ${stop ? `Stop-loss at ${esc(price(stop.stopPrice))}${standing.length ? ', held by Tiger' : ', waiting to be placed'}.` : ''}</p>
+    ${open.length + standing.length + done.length ? `<ul class="orders my-orders">${[...open, ...standing, ...done].map((o) => myOrderLine(o, busy)).join('')}</ul>` : ''}
+    <form id="my-order-form" data-symbol="${esc(symbol)}" class="my-order-form">
+      <div class="seg wide">${kinds.map(([k, label]) => `<button type="button" data-my-kind="${k}" aria-pressed="${d.kind === k}">${label}</button>`).join('')}</div>
+      ${fields}
+      ${d.error ? `<p class="error" role="alert">${esc(d.error)}</p>` : ''}
+      <button type="submit" class="${acct === 'live' ? 'danger' : 'primary'}" ${busy}>${d.kind === 'stop' ? 'Set the stop-loss at Tiger' : `${d.kind === 'buy' ? 'Buy' : 'Sell'} at Tiger`}</button>
+    </form>
+    ${cmd ? `<p class="small ${cmd.phase === 'failed' ? 'error' : 'muted'}" role="status">${esc(cmd.message)}</p>` : ''}
+    <p class="muted small">Day limit orders, only while ${esc(MARKETS[q.market]?.label ?? q.market)} trades; checked again when the job sends them (about 3–5 minutes). Fills show after the next price update. Only the shares you bought here can be sold here: the AI funds' shares in the same account are theirs.</p>
+  </section>`;
+}
+function sendMyOrder(symbol) {
+  const d = state.myOrder;
+  if (!d || d.symbol !== symbol) return;
+  const x = d.kind === 'stop' ? { kind: 'stop', symbol, stopPrice: Number(d.stop) } : { kind: d.kind, symbol, qty: Number(d.qty), limitPrice: Number(d.limit) };
+  const c = state.funds ?? { funds: [] };
+  const r = checkMyOrder(c.mine ?? newMine(), x, state.prices.quotes ?? {}, state.prices, new Date(), { fundsHold: otherTigerHoldings(c, null, { withMine: false }) });
+  if (!r.ok) { d.error = r.error; render(); return; }
+  const o = r.order;
+  const what = o.kind === 'stop'
+    ? `Set a stop-loss on ${o.symbol} at ${money(o.stopPrice, o.currency)}. Tiger holds it and sells all ${o.qty} of your shares if the price falls to it.`
+    : `${o.kind === 'buy' ? 'Buy' : 'Sell'} ${o.qty} ${o.symbol} at a limit of ${money(o.limitPrice, o.currency)}, about ${money(o.value, o.currency)} plus fees. A day order: whatever isn't filled by the close is cancelled.`;
+  if (!confirm(`Send to your Tiger ${tigerWords(tigerAccount())}?\n\n${what}`)) return;
+  d.error = null;
+  submitFundCommand('settings', { payload: { fund: 'all', myOrder: x } }, MY_ORDER_TEXT);
+}
+function cancelMyOrder(id) {
+  const o = (state.funds?.mine?.brokerOrders ?? []).find((b) => b.id === id);
+  if (!o || !confirm(`Cancel your order to ${o.side} ${o.qty} ${o.symbol} at Tiger? Shares already filled stay bought or sold.`)) return;
+  submitFundCommand('settings', { payload: { fund: 'all', myOrder: { kind: 'cancel', id } } }, MY_ORDER_TEXT);
+}
+function removeMyStop(symbol) {
+  if (!confirm(`Remove your stop-loss on ${symbol}? Tiger's standing stop order is cancelled, and nothing sells your shares if the price falls.`)) return;
+  submitFundCommand('settings', { payload: { fund: 'all', myOrder: { kind: 'stop', symbol, stopPrice: null } } }, MY_ORDER_TEXT);
+}
+// Portfolio › Holdings: your own shares at Tiger (admins), apart from this page's practice money.
+function renderTigerHoldings() {
+  const panel = $('tiger-holdings-panel');
+  const mine = state.funds?.mine;
+  panel.hidden = !myAdmin() || !mine;
+  if (panel.hidden) return;
+  $('tiger-holdings-account').innerHTML = tigerChip(tigerAccount());
+  const rows = Object.entries(mine.positions ?? {});
+  const open = (mine.brokerOrders ?? []).filter((o) => isOpenOrder(o) && o.type !== 'stop').length;
+  $('tiger-holdings').innerHTML = `${rows.length ? `<div class="table-wrap"><table>
+    <thead><tr><th>Stock</th><th class="num">Shares</th><th class="num">Avg price</th><th class="num">Price</th><th class="num">Profit / loss</th><th class="num">Stop-loss</th></tr></thead>
+    <tbody>${rows.map(([s, p]) => {
+      const q = quote(s);
+      const pl = q ? (q.price - p.avgCost) * p.qty : null;
+      return `<tr><td>${stockLink(s)}<span class="name">${esc(q?.name ?? '')}</span></td><td class="num">${p.qty.toLocaleString()}</td><td class="num">${price(p.avgCost)}</td>
+        <td class="num">${q ? price(q.price) : '–'}</td><td class="num ${tone(pl)}">${pl == null ? '–' : money(pl, p.currency, { sign: true })}</td><td class="num">${mine.stops?.[s] ? price(mine.stops[s].stopPrice) : '–'}</td></tr>`;
+    }).join('')}</tbody></table></div>` : '<p class="muted small">None yet.</p>'}
+    <p class="muted small">${open ? `${open} open order${open === 1 ? '' : 's'}. ` : ''}Buy, sell and set stop-losses under "At Tiger" on each stock's page. Before fees Tiger reports.</p>`;
+}
+
 // A stock's own page (#stock/<symbol>): its price and the trade buttons; then, side by side on a wide
 // screen, the past year's chart, its research (targets and peers, research-view.js) and its own history
 // and risk, and beside them where you (or the fund it was opened from) stand in it, today's AI pick on it,
@@ -3755,6 +3885,7 @@ function renderStockPage() {
           : '<p class="small muted">No calls on it from the investing sites yet.</p>')}
         ${panel('Rules on it', rules.length ? `<ul class="stock-rules small">${rules.map((r) => `<li>${r.enabled ? '' : '<span class="chip">off</span> '}${esc(describeRule(r, { currency: q?.currency, name: q?.name }))}</li>`).join('')}</ul><p class="small"><a href="#auto">Edit or test them</a></p>`
           : '<p class="small muted">None. <a href="#auto">Add a stop-loss or a limit order</a></p>')}
+        ${tigerBox(symbol, q)}
         ${note ? `<section class="panel stock-box">${note}</section>` : ''}
       </div>
     </div>`;
@@ -3898,6 +4029,9 @@ document.addEventListener('click', (e) => {
   if (!t) return;
   const d = t.dataset;
   if (d.trade) openTrade(d.trade, d.side);
+  else if (d.myKind) { Object.assign(state.myOrder, { kind: d.myKind, error: null }, myDefaults(state.myOrder.symbol, d.myKind)); render(); }
+  else if (d.myCancel) cancelMyOrder(d.myCancel);
+  else if (d.myStopRemove) removeMyStop(d.myStopRemove);
   else if (d.stockMine != null && state.stockView) { state.stockView.fundId = null; render(); }
   else if (d.noteClear) {
     if (confirm(`Clear your note on ${d.noteClear}? Every fund stops showing it and the AI stops reading it.`)) {

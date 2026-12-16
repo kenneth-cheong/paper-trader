@@ -380,6 +380,14 @@ The AI fund can trade through your Tiger Brokers account instead of the simulato
 
 **Going live with real money** takes two deliberate changes. Change `TIGEROPEN_ACCOUNT` to your live account number, **and** add the repository variable `TIGER_LIVE_TRADING` = `yes` (Variables tab). Without the variable, orders for a live account are refused. The page shows *Tiger LIVE account (real money)* in red when it's live.
 
+**Your own orders at Tiger ("At Tiger" on each stock's page, admins only).** Besides the AI funds, you can buy, sell and set stop-losses yourself in the same Tiger account, through the same job (`mine.js`):
+- **How it goes:** you fill in the order on the stock's page and confirm it in a pop-up that names the account (*paper account* or *LIVE account (REAL MONEY)*). The app sends it like a fund command; the next run checks it again at the latest prices and `tiger_broker.py` sends it, about 3–5 minutes later. Fills show after the next price update, and your holdings at Tiger are listed under *Portfolio › Holdings*.
+- **Limits, enforced in code on the page and again in the job:** day limit orders only, only while the stock's market trades; the limit at most 5% worse than the latest price; at most 20,000 (USD or SGD) an order; sell only the shares you bought here (the AI funds' shares in the account stay theirs), so no shorts; no buy of a stock an AI fund is short.
+- **Stop-losses:** held by Tiger as a standing (good-till-cancelled) stop order for all your shares of the stock, so it triggers even when the job doesn't run. It's cancelled before one of your sells goes and placed again for what's left. Stop-losses can be set or removed at any time.
+- **Real money:** the same switch as the funds. With a live account in `TIGEROPEN_ACCOUNT` and no `TIGER_LIVE_TRADING` variable, your orders are refused too.
+- **Privacy:** your orders and holdings are kept with the funds (private) and left out of the website's public copy; the public Actions log says only that an order was queued or refused.
+- The page's own **Buy / Sell** buttons stay practice money, as before.
+
 **Privacy:** the website is public. Its copy of the fund leaves out your Tiger account's full positions and Tiger's order numbers, but the fund's own trades and value are visible to anyone with the link.
 
 ### Keeping the AI fund private
