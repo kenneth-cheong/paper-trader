@@ -76,6 +76,9 @@ function standingTable(entry) {
   return `<div class="table-wrap"><table class="rs-table"><thead><tr><th>Figure</th><th class="num">${esc(entry.name)}</th><th class="num">Peers (median)</th><th>vs peers</th><th class="num">Index</th><th>vs index</th><th>Trend ${esc(years)}</th></tr></thead><tbody>${body}${sectorBody}${histBody}</tbody></table></div>`;
 }
 
+// What the look-up said it couldn't find (its own words, shown as such).
+const notes = (entry) => (entry.notes ? `<p class="muted small rs-notes">Look-up's note: ${esc(entry.notes)}</p>` : '');
+
 function stockCard(entry) {
   const peers = (entry.standing?.peers ?? []).map((p) => esc(p.name ?? p.symbol)).join(', ');
   const status = entry.researchError
@@ -87,7 +90,7 @@ function stockCard(entry) {
       <button class="ghost small" data-research-run="${esc(entry.symbol)}" data-admin-only>Re-run</button></div>
     ${yahooErr}${status}
     ${(entry.summary ?? []).length ? `<ul class="rs-summary">${entry.summary.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
-    <h4>Published target prices</h4>${targetsTable(entry)}${doubt}
+    <h4>Published target prices</h4>${targetsTable(entry)}${doubt}${notes(entry)}
     <h4>Financial standing</h4>
     <p class="muted small">Peers: ${peers || '—'}${entry.peerNote ? ` (${esc(entry.peerNote)})` : ''}. Index: the ${entry.market === 'SGX' ? 'STI (through the SPDR STI ETF)' : 'Nasdaq-100 (through QQQ)'}, which has only P/E and yield. ${entry.fundamentalsAt ? `Yahoo figures from ${esc(day(entry.fundamentalsAt))}.` : ''}</p>
     ${standingTable(entry)}
@@ -114,7 +117,7 @@ function indexCard(entry) {
     ${entry.researchError ? `<p class="rs-warn small">The last look-up failed (${esc(entry.researchError)}).</p>` : ''}
     <h4>Valuation</h4>${vsAvg}
     ${valRows.length ? `<div class="table-wrap"><table class="rs-table"><thead><tr><th>Measure</th><th class="num">Value</th><th>Source</th><th>Check</th></tr></thead><tbody>${valRows.join('')}</tbody></table></div>` : '<p class="muted small">Looked up when research runs.</p>'}
-    <h4>Strategists' targets</h4>
+    <h4>Strategists' targets</h4>${notes(entry)}
     ${ts.length ? `<div class="table-wrap"><table class="rs-table"><thead><tr><th>Firm</th><th class="num">Target</th><th class="num">vs level</th><th>Horizon</th><th>Published</th><th>Source</th><th>Check</th></tr></thead><tbody>${tRows}</tbody></table></div>` : `<p class="muted small">${entry.researchedAt ? 'None found on the trusted sites on the last run.' : 'Looked up when research runs.'}</p>`}
   </section>`;
 }

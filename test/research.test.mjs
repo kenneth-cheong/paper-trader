@@ -153,6 +153,9 @@ test('onSites: only the trusted sites and their subdomains, over http(s)', () =>
   assert.ok(!onSites('https://notreuters.com/x', sites));
   assert.ok(!onSites('javascript:alert(1)', sites));
   assert.ok(!onSites('not a url', sites));
+  assert.ok(!onSites('https://alfi.dev.businesstimes.com.sg/x', sites)); // a development copy
+  assert.ok(!onSites('https://staging.reuters.com/x', sites));
+  assert.ok(onSites('https://www.reuters.com/devices/x', sites)); // 'dev' in the path is fine
 });
 
 test('checkTargets keeps trusted, dated, quoted targets, one per firm, and flags one outside the analysts\' range', () => {
@@ -214,6 +217,9 @@ test('checkIndex keeps strategists\' targets against the level, and valuation fi
   assert.equal(r.targets.length, 1);
   assert.equal(r.targets[0].horizon, 'end-2027');
   assert.ok(Math.abs(r.targets[0].upside - (4800 / 4512 - 1)) < 1e-9);
+  assert.deepEqual(r.targets[0].flags, []);
+  const far = checkIndex({ targets: [{ firm: 'X', target: 6682, horizon: '12 months', date: '2026-12-01', url: 'https://www.businesstimes.com.sg/sti', quote: 'a target of 6,682' }], valuation: [] }, { index: sti, sites, level: 4748, now: NOW });
+  assert.deepEqual(far.targets[0].flags, ["far from today's level"]);
   assert.deepEqual(r.valuation.map((v) => [v.measure, v.value]), [['pe_10y_avg', 13.1]]);
   assert.deepEqual(r.dropped.map((d) => d.why), ['not a measure we track']);
 });
@@ -264,7 +270,7 @@ test('claudeArgs: with web, only WebSearch and WebFetch for the listed sites, re
   assert.equal(web[web.indexOf('--tools') + 1], 'WebSearch,WebFetch');
   assert.equal(web[web.indexOf('--permission-mode') + 1], 'dontAsk');
   const allowed = web.slice(web.indexOf('--allowedTools') + 1, web.indexOf('--json-schema'));
-  assert.deepEqual(allowed, ['WebSearch', 'WebFetch(domain:reuters.com)', 'WebFetch(domain:dbs.com)']);
+  assert.deepEqual(allowed, ['WebSearch', 'WebFetch(domain:reuters.com)', 'WebFetch(domain:www.reuters.com)', 'WebFetch(domain:dbs.com)', 'WebFetch(domain:www.dbs.com)']);
   assert.equal(web[web.indexOf('--max-turns') + 1], '40');
 });
 
@@ -325,4 +331,6 @@ test('research.mjs: plan, build from Yahoo files, finish with checks; the page r
   assert.ok(html.includes('data-research-run="D05.SI"'));
   assert.ok(!researchHtml(done, { admin: false }).includes('data-research-run'));
   assert.ok(researchHtml(null).includes('No research yet'));
+  done.indexes.NDX = { id: 'NDX', name: 'Nasdaq-100', market: 'US', symbol: '^NDX', notes: 'No Nasdaq-100 targets <found>.', researchedAt: '2026-12-16T07:00:00Z' };
+  assert.ok(researchHtml(done, {}).includes("Look-up's note: No Nasdaq-100 targets &lt;found&gt;."));
 });

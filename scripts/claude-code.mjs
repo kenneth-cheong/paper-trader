@@ -35,7 +35,8 @@ export const usesSubscription = (env = process.env) => Boolean(env.CLAUDE_CODE_O
 export function claudeArgs({ model, system, schema, web = null }) {
   const tools = web
     ? ['--tools', 'WebSearch,WebFetch', '--permission-mode', 'dontAsk',
-      '--allowedTools', 'WebSearch', ...(web.sites ?? []).map((d) => `WebFetch(domain:${d})`)]
+      // a domain rule matches that host only, so each site is allowed with and without www.
+      '--allowedTools', 'WebSearch', ...(web.sites ?? []).flatMap((d) => (d.startsWith('www.') ? [d] : [d, `www.${d}`]).map((h) => `WebFetch(domain:${h})`))]
     : ['--tools', ''];
   return [
     '-p', '--output-format', 'json', '--model', model,

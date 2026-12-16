@@ -63,6 +63,11 @@ class VerifyTest(unittest.TestCase):
         self.assertEqual(set(checks.values()), {'blocked'})
         self.assertNotIn('http://127.0.0.1/z', web.calls)
 
+    def test_a_pdf_is_not_checked(self):
+        web = FakeWeb({'https://www.dbs.com/q3.pdf': '%PDF-1.7 binary ' + 'x' * 2000})
+        checks = rv.verify(state([{'url': 'https://www.dbs.com/q3.pdf', 'quote': 'net interest margin of 2.13%'}]), session=web, pause=0)
+        self.assertEqual(list(checks.values()), ['blocked'])
+
     def test_rows_already_checked_are_skipped(self):
         rows = list(rv.rows_of(state([{'url': 'https://a.example.com', 'quote': 'q', 'check': 'found'}, {'url': 'https://b.example.com', 'quote': 'q', 'check': 'blocked'}])))
         self.assertEqual(rows, [('https://b.example.com', 'q')])

@@ -14,6 +14,7 @@ export const RESEARCH = {
   maxFigureAgeDays: 550, // a sector figure from a report more than ~18 months old is dropped
   minPeers: 2, // a peer median needs at least two peers with the figure
   farFromMean: 0.3, // a target more than 30% from Yahoo's average target is flagged
+  farFromLevel: 0.25, // an index target more than 25% from today's level is flagged
   quoteWords: 25,
 };
 
@@ -241,9 +242,11 @@ export function standingOf(item, funds) {
 // ---------- what the research call found ----------
 
 export const hostOf = (url) => { try { return new URL(url).hostname.toLowerCase(); } catch { return null; } };
+// A trusted site's own pages, not its development or staging copies (alfi.dev.theedgesingapore.com).
 export const onSites = (url, sites) => {
   const host = hostOf(url);
-  return Boolean(host) && /^https?:/.test(url) && sites.some((d) => host === d || host.endsWith(`.${d}`));
+  return Boolean(host) && /^https?:/.test(url) && !/(^|\.)(dev|staging|stage|test|uat|preview)[0-9-]*\./.test(host)
+    && sites.some((d) => host === d || host.endsWith(`.${d}`));
 };
 export const sitesFor = (config, item) => [...new Set([...(config.trusted[item.market] ?? []), ...(item.own ?? []), ...(item.peerOwn ?? [])])];
 
@@ -354,6 +357,8 @@ export function checkIndex(answer, { index, sites, level = null, now = new Date(
   for (const k of t.kept) {
     const r = (answer?.targets ?? []).find((x) => x.url === k.url && num(x.target) === k.target);
     k.horizon = String(r?.horizon ?? '').slice(0, 30);
+    // an index has no analysts' range to check against: flag a target far from today's level instead
+    if (k.upside !== null && Math.abs(k.upside) > RESEARCH.farFromLevel) k.flags.push('far from today\'s level');
   }
   const valuation = [], dropped = [...t.dropped];
   for (const v of answer?.valuation ?? []) {

@@ -6,7 +6,7 @@ the quote the research call copied from it (research.js). Run by research.yml af
   not-found  the page opened but the quote isn't on it: the page shows it apart and leaves it out of
              the summary
   blocked    the page didn't open, or showed too little text to tell (a paywall, Cloudflare, a page
-             built by script): shown as unchecked
+             built by script), or is a PDF (results releases): shown as unchecked
 
 Pages are fetched like the feeds (curl_cffi impersonating Chrome), once each, only public web pages
 (page_fetch.public_url), at most MAX_PAGES a run. Prints counts only.
@@ -76,8 +76,11 @@ def verify(state, session=None, pause=0.5):
             continue
         try:
             res = session.get(url, timeout=20)
-            body = (res.content or b"")[:MAX_BYTES].decode("utf-8", "replace")
-            text = page_text(body) if res.status_code == 200 else ""
+            content = (res.content or b"")[:MAX_BYTES]
+            if content.lstrip()[:5] == b"%PDF-":  # a results release: its text can't be read here, so it isn't checked
+                texts[url] = None
+                continue
+            text = page_text(content.decode("utf-8", "replace")) if res.status_code == 200 else ""
             texts[url] = text if len(text) >= MIN_TEXT else None
         except Exception:  # noqa: BLE001 - never printed: it may name the site
             texts[url] = None

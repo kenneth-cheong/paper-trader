@@ -654,3 +654,4 @@ tr.muted-row td { color: var(--muted); }
 .rs-check.bad { color: var(--down); }
 .rs-flag { display: inline-block; margin-left: 6px; font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--down-bg); color: var(--down); }
 .rs-warn { color: var(--down); }
+.rs-notes { margin-top: 6px; font-style: italic; }
