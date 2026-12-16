@@ -112,6 +112,9 @@ test('historyOf builds ratios from Yahoo\'s annual series (a bank has no revenue
   assert.deepEqual(h.map((x) => x.key), ['netIncome', 'roe']);
   assert.ok(Math.abs(h[1].last - 11 / 69) < 1e-9);
   assert.equal(h[1].from, '2022');
+  const debt = { ...seriesFrom(ts), annualTotalDebt: [['2022-12-31', 40], ['2025-12-31', 75]] };
+  assert.ok(historyOf(debt).some((x) => x.key === 'debtToEquity'));
+  assert.ok(!historyOf(debt, 'bank').some((x) => x.key === 'debtToEquity')); // deposits aren't debt in this sense
 });
 
 test('standingOf: each figure against the peers\' median (two peers at least) and the index fund', () => {

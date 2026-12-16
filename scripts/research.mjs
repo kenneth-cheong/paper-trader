@@ -87,7 +87,7 @@ if (mode === 'build') {
     }
     state.items[item.symbol] = {
       ...base, currency: own.currency, price: own.price, marketCap: own.marketCap, consensus: own.consensus,
-      standing: standingOf(item, funds), history: historyOf(seriesFrom(await readJson(historyPath(dir, item.symbol)))),
+      standing: standingOf(item, funds), history: historyOf(seriesFrom(await readJson(historyPath(dir, item.symbol))), item.kind),
       fundamentalsAt: now.toISOString(), fundamentalsError: null,
     };
     ok++;

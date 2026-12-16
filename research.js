@@ -76,7 +76,7 @@ export const HISTORY = [
   { key: 'netIncome', label: 'Net income', from: 'annualNetIncome', unit: 'money', better: 'high' },
   { key: 'netMargin', label: 'Net profit margin', ratio: ['annualNetIncome', 'annualTotalRevenue'], unit: '%', better: 'high' },
   { key: 'roe', label: 'Return on equity', ratio: ['annualNetIncome', 'annualStockholdersEquity'], unit: '%', better: 'high' },
-  { key: 'debtToEquity', label: 'Debt to equity', ratio: ['annualTotalDebt', 'annualStockholdersEquity'], unit: '%', better: 'low' },
+  { key: 'debtToEquity', label: 'Debt to equity', ratio: ['annualTotalDebt', 'annualStockholdersEquity'], unit: '%', better: 'low', skip: ['bank'] }, // a bank's deposits aren't debt in this sense
   { key: 'fcf', label: 'Free cash flow', from: 'annualFreeCashFlow', unit: 'money', better: 'high' },
 ];
 export const HISTORY_TYPES = ['annualTotalRevenue', 'annualNetIncome', 'annualStockholdersEquity', 'annualTotalDebt', 'annualFreeCashFlow'];
@@ -197,10 +197,11 @@ export function trendOf(points, def) {
   return { from: from[0].slice(0, 4), to: to[0].slice(0, 4), first: from[1], last: to[1], years, change, dir, good, points: pts.map(([d, v]) => [d.slice(0, 4), v]) };
 }
 
-// The company's own history: each HISTORY figure's points and trend.
-export function historyOf(series) {
+// The company's own history: each HISTORY figure's points and trend (`kind`: the figures that mean nothing
+// for that kind of company are left out).
+export function historyOf(series, kind = 'general') {
   const rows = [];
-  for (const def of HISTORY) {
+  for (const def of HISTORY.filter((d) => !(d.skip ?? []).includes(kind))) {
     let pts;
     if (def.from) pts = series[def.from] ?? [];
     else {

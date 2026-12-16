@@ -102,8 +102,8 @@ function indexCard(entry) {
   const val = entry.valuation ?? [];
   const fv = entry.fundValues;
   const valRows = [
-    ...(fv?.pe ? [`<tr><td>P/E (last 12 months), from ${esc(entry.fund)}</td><td class="num">${esc(fmt(fv.pe, 'x'))}</td><td>Yahoo Finance</td><td>—</td></tr>`] : []),
-    ...(fv?.yield ? [`<tr><td>Dividend yield, from ${esc(entry.fund)}</td><td class="num">${esc(pct(fv.yield))}</td><td>Yahoo Finance</td><td>—</td></tr>`] : []),
+    ...(fv?.pe ? [`<tr><td>P/E, last 12 months (Yahoo, for the index fund ${esc(entry.fund)})</td><td class="num">${esc(fmt(fv.pe, 'x'))}</td><td>Yahoo Finance</td><td>—</td></tr>`] : []),
+    ...(fv?.yield ? [`<tr><td>Dividend yield (Yahoo, for the index fund ${esc(entry.fund)})</td><td class="num">${esc(pct(fv.yield))}</td><td>Yahoo Finance</td><td>—</td></tr>`] : []),
     ...val.map((v) => `<tr class="${v.check === 'not-found' ? 'rs-doubt' : ''}"><td>${esc(v.label ?? INDEX_MEASURES[v.measure])}${v.date ? ` <span class="muted small">${esc(day(v.date))}</span>` : ''}</td><td class="num">${esc(fmt(v.value, 'x'))}</td><td>${link(v.url, v.site)}</td><td>${check(v.check)}</td></tr>`),
   ];
   const pe = val.find((v) => v.measure === 'pe_trailing')?.value ?? fv?.pe;
