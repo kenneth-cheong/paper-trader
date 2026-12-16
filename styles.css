@@ -631,3 +631,26 @@ tr.muted-row td { color: var(--muted); }
 @media (max-width: 360px) {
   .kpis { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- Research (research-view.js) ---------- */
+.rs-market { margin: 28px 0 4px; font-size: 18px; }
+.rs-card h3 { margin: 0; font-size: 16px; }
+.rs-card h4 { margin: 18px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+.rs-jump a { margin-right: 2px; }
+.rs-summary { margin: 8px 0 4px; padding-left: 18px; }
+.rs-summary li { margin: 3px 0; }
+.rs-table th { background: #1f2937; color: #fff; }
+.rs-table tr.rs-group td { background: var(--surface-2); font-weight: 600; font-size: 12px; color: var(--muted); padding-top: 6px; padding-bottom: 6px; }
+.rs-table td { white-space: nowrap; }
+.rs-table td:first-child { white-space: normal; min-width: 170px; }
+.rs-table tr.rs-doubt td { opacity: .5; }
+.rs-tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--surface-2); color: var(--muted); }
+.rs-tag.up { background: var(--up-bg); color: var(--up-text); }
+.rs-tag.down { background: var(--down-bg); color: var(--down); }
+.rs-trend.up { color: var(--up-text); }
+.rs-trend.down { color: var(--down); }
+.rs-check { font-size: 11px; color: var(--muted); }
+.rs-check.ok { color: var(--up-text); }
+.rs-check.bad { color: var(--down); }
+.rs-flag { display: inline-block; margin-left: 6px; font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--down-bg); color: var(--down); }
+.rs-warn { color: var(--down); }

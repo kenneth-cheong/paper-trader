@@ -2,7 +2,8 @@
 // whose answers never reach the funds' or the picks' prompts: the reading guide and your reading (ai.js
 // readCalls), Ask the data (ai.js askSpec) and the AI strategist's own answer (ai.js analyze). The funds'
 // decisions, the picks, the news digest, the weekly reviews and the article look-ups stay on the API
-// during the frozen test (README → The current test).
+// (the funds are paused since 16 Dec 2026: README → The AI funds are paused). The Research tab (research.mjs)
+// runs here too, with web search (claudeArgs `web`).
 //
 // On when the CLAUDE_CODE_OAUTH_TOKEN secret is set (made with `claude setup-token` by the plan's owner).
 // subscriptionClient wraps the API client with the same `beta.messages.stream(request).finalMessage()`
@@ -28,13 +29,19 @@ const textOf = (content) => (typeof content === 'string' ? content
 
 export const usesSubscription = (env = process.env) => Boolean(env.CLAUDE_CODE_OAUTH_TOKEN);
 
-// The `claude -p` arguments for one answer (exported for the tests).
-export function claudeArgs({ model, system, schema }) {
+// The `claude -p` arguments for one answer (exported for the tests). With `web` (the Research tab,
+// research.mjs), Claude Code's own WebSearch and WebFetch are its only tools, on the plan like the rest:
+// WebFetch only for the sites listed (`web.sites`), and any other tool or site is refused without asking.
+export function claudeArgs({ model, system, schema, web = null }) {
+  const tools = web
+    ? ['--tools', 'WebSearch,WebFetch', '--permission-mode', 'dontAsk',
+      '--allowedTools', 'WebSearch', ...(web.sites ?? []).map((d) => `WebFetch(domain:${d})`)]
+    : ['--tools', ''];
   return [
     '-p', '--output-format', 'json', '--model', model,
-    '--system-prompt', textOf(system), '--tools', '', '--json-schema', JSON.stringify(schema),
+    '--system-prompt', textOf(system), ...tools, '--json-schema', JSON.stringify(schema),
     '--no-session-persistence', '--setting-sources', '', '--strict-mcp-config', '--disable-slash-commands',
-    '--max-turns', '4',
+    '--max-turns', String(web ? web.maxTurns ?? 40 : 4),
   ];
 }
 
@@ -55,13 +62,13 @@ export function answerFrom(stdout, schema) {
 
 // Runs one answer through `claude -p` on the plan's token. The API key is kept from it, so it can't bill
 // the API.
-export async function runClaude({ model, system, prompt, schema, env = process.env, spawnImpl = spawn, timeoutMs = TIMEOUT_MS }) {
+export async function runClaude({ model, system, prompt, schema, web = null, env = process.env, spawnImpl = spawn, timeoutMs = TIMEOUT_MS }) {
   const cwd = await mkdtemp(join(tmpdir(), 'claude-code-'));
   const childEnv = { ...env };
   delete childEnv.ANTHROPIC_API_KEY;
   try {
     const stdout = await new Promise((resolve, reject) => {
-      const child = spawnImpl('npx', ['--yes', CLAUDE_CODE_PKG, ...claudeArgs({ model, system, schema })], { cwd, env: childEnv, stdio: ['pipe', 'pipe', 'pipe'] });
+      const child = spawnImpl('npx', ['--yes', CLAUDE_CODE_PKG, ...claudeArgs({ model, system, schema, web })], { cwd, env: childEnv, stdio: ['pipe', 'pipe', 'pipe'] });
       let out = '';
       const timer = setTimeout(() => { child.kill('SIGKILL'); reject(new AIError('Claude Code took too long')); }, timeoutMs);
       child.stdout.on('data', (d) => { out += d; });

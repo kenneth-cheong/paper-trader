@@ -30,6 +30,7 @@ import { statusLabel, describeSpec, ASK } from './hypotheses.js';
 import { calcFee, planFor, fxSpreadFor, FEE_PLANS } from './fees.js';
 import { authEnabled, onAuthChange, signOut, myInvite, loadCloudPortfolio, saveCloudPortfolio, sendFundCommand, fundCommandStatus, loadPrivateFund } from './auth.js';
 import { showAuth, hideAuth, wireAuthScreen, openInvites, wireInvites } from './login.js';
+import { researchHtml, RESEARCH_URL } from './research-view.js';
 
 const KEYS = { portfolio: 'paper-trader:portfolio', ai: 'paper-trader:ai', picks: 'paper-trader:picks', strategist: 'paper-trader:strategist', spend: 'paper-trader:ai-spend', fundId: 'paper-trader:fund', fundTab: 'paper-trader:fund-tab', deepLink: 'paper-trader:deep-link' };
 const PRICE_REFRESH_MS = 5 * 60 * 1000;
@@ -394,7 +395,7 @@ function showBanner(text) {
   $('banner').hidden = !text;
 }
 
-const VIEWS = ['home', 'markets', 'auto', 'strategist', 'fund', 'history'];
+const VIEWS = ['home', 'markets', 'auto', 'strategist', 'fund', 'history', 'research'];
 const currentView = () => (VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 
 // A link from Telegram (alerts.js fundLink): #fund/<id> opens that fund's page at its weekly report, and
@@ -452,7 +453,7 @@ function render() {
     const a = sel.getBoundingClientRect(), b = tabs.getBoundingClientRect();
     if (a.left < b.left || a.right > b.right) tabs.scrollLeft += a.left - b.left - 12;
   }
-  $('cards').hidden = view === 'fund';
+  $('cards').hidden = view === 'fund' || view === 'research';
 
   const { accounts, positions } = summarize(state.portfolio, state.prices.quotes);
   renderCards(accounts);
@@ -462,6 +463,7 @@ function render() {
   if (view === 'strategist') renderStrategist();
   if (view === 'fund') { resolveLinkedFund(state.funds); renderFundControls(); renderFund(); }
   if (view === 'history') renderTrades();
+  if (view === 'research') renderResearch();
   if ($('trade-dialog').open) updateTradeDialog();
   if ($('stock-dialog').open) renderStockDialog();
   restoreFocus(focused);
@@ -2534,6 +2536,55 @@ function renderLongMemory(market, { hidden, admin }) {
 // first, and the box to ask another, sent as 'settings' ({ fund: 'all', ask }), which reaches the job
 // whole. Kept with the funds (c.questions), so shown only from their private copy.
 const ASK_TEXT = { ask: ['Sending your question', 'Your question is in.'] };
+
+// ---------- Research (research-view.js) ----------
+
+// The Research workflow's results, from the research-state branch, loaded when the tab is first opened
+// (and again 20 minutes after a run was asked for). "Run research" goes to the job like Ask the data
+// ({ fund: 'all', research: { symbols } }, sent as 'settings'); the update job starts the Research workflow.
+const RESEARCH_TEXT = { run: ['Asking for research', 'Research is running: results appear here in about 15–25 minutes. Reload the page then.'] };
+async function loadResearch(force = false) {
+  if (state.researchLoading || (state.research && !force)) return;
+  state.researchLoading = true;
+  try {
+    const res = await fetch(`${RESEARCH_URL}?t=${Date.now()}`, { cache: 'no-store' });
+    if (res.status === 404) state.research = { empty: true };
+    else if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    else state.research = await res.json();
+    state.researchError = null;
+  } catch (err) {
+    state.researchError = `Couldn't load the research (${err.message}).`;
+  } finally {
+    state.researchLoading = false;
+  }
+  if (currentView() === 'research') render();
+}
+function renderResearch() {
+  if (!state.research && !state.researchError) {
+    $('research').innerHTML = '<section class="panel"><p class="muted">Loading research…</p></section>';
+    loadResearch();
+    return;
+  }
+  const admin = authEnabled && state.user?.isAdmin;
+  const cmd = state.fundCmd?.text === RESEARCH_TEXT.run ? state.fundCmd : null;
+  const busy = Boolean(cmd && ['sending', 'sent', 'accepted'].includes(cmd.phase));
+  const msg = cmd?.message ? `<p class="small ${cmd.phase === 'failed' ? 'down' : 'muted'}" role="status">${esc(cmd.message)}</p>` : '';
+  $('research').innerHTML = `<section class="panel">${researchHtml(state.research?.empty ? null : state.research, { admin, busy, error: state.researchError })}${msg}</section>`;
+}
+document.addEventListener('click', (e) => {
+  const run = e.target.closest('[data-research-run]');
+  if (run) {
+    const symbols = run.dataset.researchRun;
+    submitFundCommand('settings', { payload: { fund: 'all', research: { symbols } } }, RESEARCH_TEXT.run);
+    setTimeout(() => loadResearch(true), 20 * 60 * 1000);
+    return;
+  }
+  const jump = e.target.closest('[data-research-jump]');
+  if (jump) {
+    e.preventDefault();
+    document.getElementById(`research-${jump.dataset.researchJump}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
 const askLeft = (text) => `${Math.max(0, ASK.maxChars - String(text ?? '').length)} characters left`;
 function renderAskData() {
   const c = state.funds;

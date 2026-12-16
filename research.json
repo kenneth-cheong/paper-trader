@@ -1,0 +1,36 @@
+{
+  "about": "The Research tab (research.js): which stocks and indexes it covers, each stock's peers, and the sites a target price or a sector figure may come from. A source on any other site is dropped. Edit and push; the next run uses it.",
+  "trusted": {
+    "SGX": [
+      "businesstimes.com.sg", "theedgesingapore.com", "straitstimes.com", "thesmartinvestor.com.sg", "channelnewsasia.com",
+      "sgx.com", "sginvestors.io", "fundsupermart.com", "uobkayhian.com", "maybank.com", "cgsi.com", "phillip.com.sg",
+      "poems.com.sg", "ocbcsecurities.com", "dbs.com.sg", "dbs.com", "reuters.com", "bloomberg.com", "finance.yahoo.com", "sg.finance.yahoo.com"
+    ],
+    "US": [
+      "reuters.com", "cnbc.com", "marketwatch.com", "barrons.com", "wsj.com", "bloomberg.com", "ft.com", "investors.com",
+      "finance.yahoo.com", "tipranks.com", "marketbeat.com", "nasdaq.com", "sec.gov", "businessinsider.com", "fool.com", "morningstar.com"
+    ]
+  },
+  "items": [
+    { "symbol": "D05.SI", "name": "DBS Group", "market": "SGX", "kind": "bank", "own": ["dbs.com"],
+      "peers": ["O39.SI", "U11.SI", "0005.HK", "1155.KL", "BBCA.JK"], "peerNote": "Singapore and regional banks", "peerOwn": ["ocbc.com", "uobgroup.com"] },
+    { "symbol": "C38U.SI", "name": "CapitaLand Integrated Commercial Trust", "market": "SGX", "kind": "reit", "own": ["cict.com.sg", "capitaland.com"],
+      "peers": ["N2IU.SI", "J69U.SI", "A17U.SI", "T82U.SI", "ME8U.SI"], "peerNote": "Singapore REITs", "peerOwn": ["mapletreepact.com", "fct.sg", "capitaland-ascendasreit.com", "suntecreit.com"] },
+    { "symbol": "C6L.SI", "name": "Singapore Airlines", "market": "SGX", "kind": "airline", "own": ["singaporeair.com"],
+      "peers": ["0293.HK", "QAN.AX", "9201.T", "9202.T"], "peerNote": "Asia-Pacific airlines", "peerOwn": [] },
+    { "symbol": "BN4.SI", "name": "Keppel", "market": "SGX", "kind": "general", "own": ["keppel.com"],
+      "peers": ["U96.SI", "S63.SI", "9CI.SI", "J36.SI"], "peerNote": "No close match: Singapore groups with infrastructure, real estate or asset management arms", "peerOwn": [] },
+    { "symbol": "NVDA", "name": "Nvidia", "market": "US", "kind": "general", "own": ["nvidia.com"],
+      "peers": ["AMD", "AVGO", "QCOM", "INTC", "TSM"], "peerNote": "Large chipmakers", "peerOwn": [] },
+    { "symbol": "TSLA", "name": "Tesla", "market": "US", "kind": "general", "own": ["tesla.com"],
+      "peers": ["TM", "GM", "F", "1211.HK", "RIVN"], "peerNote": "Carmakers, though the market also prices Tesla as a tech company", "peerOwn": [] },
+    { "symbol": "MSFT", "name": "Microsoft", "market": "US", "kind": "general", "own": ["microsoft.com"],
+      "peers": ["GOOGL", "ORCL", "CRM", "ADBE", "SAP"], "peerNote": "Large software and cloud companies", "peerOwn": [] },
+    { "symbol": "AMZN", "name": "Amazon", "market": "US", "kind": "general", "own": ["aboutamazon.com", "amazon.com"],
+      "peers": ["WMT", "COST", "BABA", "GOOGL", "MSFT"], "peerNote": "Two businesses: big retailers, and big cloud companies", "peerOwn": [] }
+  ],
+  "indexes": [
+    { "id": "STI", "symbol": "^STI", "fund": "ES3.SI", "name": "Straits Times Index", "market": "SGX" },
+    { "id": "NDX", "symbol": "^NDX", "fund": "QQQ", "name": "Nasdaq-100", "market": "US" }
+  ]
+}

@@ -19,7 +19,8 @@
 //                           fund, dossier.js setStockNote; empty text clears it), { reading: { url?, text? } }
 //                           (an article the owner logged, below), { ask: text } (the owner's question, Ask the
 //                           data, below) or { strategist: { focus, risk, question, context } } (the AI strategist
-//                           for an admin with no key in the browser, below). The app sends the last five, and a
+//                           for an admin with no key in the browser, below), or { research: { symbols } } (the
+//                           Research tab: started by research.mjs start, only noted here). The app sends the last six, and a
 //                           reject with a reason, as 'settings', which reach here whole.
 //   READING_PAGE_DIR        where scripts/page_fetch.py downloaded a logged article's page (default raw-page)
 //   OHLCV_FILE              the two years of daily prices for the factor lab (default data/ohlcv.json)
@@ -256,6 +257,9 @@ try {
     removeFund(c, f.id, now);
     note('remove', `Removed "${f.name}".`, true, f);
   }
+  // The Research tab's request: the workflow's step before this one started the Research workflow
+  // (scripts/research.mjs start); this only tells the app it arrived.
+  if (command.research) note('research', 'Research started: results appear on the Research tab in about 15–25 minutes.');
 } catch (err) {
   const what = Object.keys(command).find((k) => k !== 'fund');
   note({ playbook: 'lessons', stockNote: 'notes' }[what] ?? what ?? (env.FUND_STOP === 'true' ? 'stop' : 'command'), err.message, false);

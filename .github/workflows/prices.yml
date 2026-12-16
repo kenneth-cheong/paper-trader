@@ -43,6 +43,7 @@ on:
 
 permissions:
   contents: write # saves AI picks and AI fund state to the ai-state branch
+  actions: write # starts the Research workflow when the app asks (research.yml)
   pages: write
   id-token: write
 
@@ -98,6 +99,14 @@ jobs:
           python-version: '3.12'
       - name: Python tests
         run: python -m unittest discover -s test -p 'test_*.py'
+      # The Research tab's "Run research" (admins) comes as the command {"fund":"all","research":{...}}: this
+      # starts the Research workflow (research.yml), which runs on its own queue so it never holds up prices.
+      - name: 'Research: start it if asked'
+        if: github.event_name == 'workflow_dispatch' && contains(inputs.fund_command, '"research"')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/research.mjs start
       - name: Download prices from Yahoo
         continue-on-error: true
         run: |

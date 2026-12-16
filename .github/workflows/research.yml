@@ -1,0 +1,82 @@
+name: Research
+
+# The Research tab (README → Research): Yahoo's figures for the stocks in research.json, their peers and
+# both markets' indexes; published target prices and sector figures found by Claude Code on the owner's
+# Claude plan (its own web search, no API cost); each source's quote looked for on its page. Runs only
+# when asked: from the Research tab (admins; the update job starts it, see prices.yml) or Actions → Run
+# workflow. It never trades and never touches the funds. Results go to the research-state branch, which
+# the page reads.
+
+on:
+  workflow_dispatch:
+    inputs:
+      symbols:
+        description: 'Which: all, or symbols and index ids from research.json, e.g. D05.SI,NVDA,STI'
+        type: string
+        default: 'all'
+
+permissions:
+  contents: write # saves research.json to the research-state branch
+
+concurrency:
+  group: research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      RESEARCH_MODEL: ${{ vars.RESEARCH_MODEL }} # default claude-sonnet-5, on the Claude plan
+      RESEARCH_SYMBOLS: ${{ inputs.symbols }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tests
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ''
+        run: |
+          node --test test/research.test.mjs test/claude-code.test.mjs
+          python -m unittest discover -s test -p 'test_research_verify.py'
+      - name: Last results
+        run: |
+          mkdir -p work
+          if git fetch --quiet --depth=1 origin research-state 2>/dev/null; then
+            git show FETCH_HEAD:research.json > work/prev.json || echo '{}' > work/prev.json
+          else
+            echo '{}' > work/prev.json
+          fi
+      - name: Which stocks
+        run: node scripts/research.mjs plan work/plan.json
+      - name: Yahoo figures
+        run: |
+          pip install --quiet curl_cffi
+          python scripts/yahoo_fetch.py research work/plan.json work/raw
+          node scripts/research.mjs build work/raw work/plan.json work/prev.json work/research.json
+      - name: Targets and sector figures (Claude Code, on the Claude plan)
+        continue-on-error: true
+        run: |
+          npx --yes "$(node -e "import('./scripts/claude-code.mjs').then((m) => console.log(m.CLAUDE_CODE_PKG))")" --version
+          node scripts/research.mjs gather work/plan.json work/research.json
+      - name: Check the sources
+        continue-on-error: true
+        working-directory: scripts
+        run: python research_verify.py ../work/research.json ../work/checks.json
+      - name: Summary
+        run: node scripts/research.mjs finish work/checks.json work/research.json
+      - name: Save
+        run: |
+          cd work
+          rm -rf branch && mkdir branch && cp research.json branch/
+          cd branch
+          git init --quiet -b research-state
+          git -c user.name="paper-trader bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add research.json
+          git -c user.name="paper-trader bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit --quiet -m "Research $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push --quiet --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" research-state
+          echo "Saved to the research-state branch."
