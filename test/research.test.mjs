@@ -194,10 +194,11 @@ test('checkFigures keeps the sector figures for the stock and its peers; percent
     { symbol: 'U11.SI', metric: 'nim', value: 1.9, period: '3Q 2026', date: '2026-11-07', url: 'https://www.uobgroup.com/z', quote: 'NIM 1.90%' },
     { symbol: 'D05.SI', metric: 'pe', value: 11, period: '', date: '2026-11-07', url: 'https://www.dbs.com/ir/x', quote: 'pe 11' },
     { symbol: 'AAPL', metric: 'nim', value: 2, period: '', date: '2026-11-07', url: 'https://www.dbs.com/ir/x', quote: '2' },
+    { symbol: 'BBCA.JK', metric: 'nim', value: 5, period: '', date: '2026-11-07', url: 'https://www.dbs.com/ir/x', quote: '5%' },
   ], { item: dbs, sites, now: NOW });
   assert.equal(kept.length, 3);
   assert.ok(Math.abs(kept.find((k) => k.symbol === 'D05.SI').value - 0.0213) < 1e-12);
-  assert.deepEqual(dropped.map((d) => d.why), ['not a figure we track', 'not this company or one of its peers']);
+  assert.deepEqual(dropped.map((d) => d.why), ['not a figure we track', 'not this company or one of its peers', 'not this company or one of its peers']);
   const rows = sectorRows(dbs, kept);
   const nim = rows.find((x) => x.key === 'nim');
   assert.ok(Math.abs(nim.peers - 0.0195) < 1e-12);
@@ -251,6 +252,8 @@ test('the research requests: trusted sites only, the sector figures for its kind
   const req = stockRequest(dbs, { config, entry: { price: 60.86, currency: 'SGD' }, names: { 'O39.SI': 'OCBC' }, now: NOW });
   assert.ok(req.prompt.includes('DBS Group (SGX: D05.SI)'));
   assert.ok(req.prompt.includes('OCBC (O39.SI)'));
+  assert.ok(!req.prompt.includes('BBCA.JK')); // only the peers the trusted sites cover
+  assert.equal(req.maxTurns, 90);
   assert.ok(req.prompt.includes('nim: Net interest margin'));
   assert.ok(req.prompt.includes('- dbs.com') && req.prompt.includes('- businesstimes.com.sg'));
   assert.deepEqual(req.schema.required, ['targets', 'notes', 'figures']);

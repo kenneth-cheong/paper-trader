@@ -25,7 +25,7 @@ concurrency:
 jobs:
   research:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 110
     env:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       RESEARCH_MODEL: ${{ vars.RESEARCH_MODEL }} # default claude-sonnet-5, on the Claude plan

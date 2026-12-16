@@ -249,6 +249,8 @@ export const onSites = (url, sites) => {
   return Boolean(host) && /^https?:/.test(url) && !/(^|\.)(dev|staging|stage|test|uat|preview)[0-9-]*\./.test(host)
     && sites.some((d) => host === d || host.endsWith(`.${d}`));
 };
+// The peers whose sector figures are looked up: the few the trusted sites cover (each one costs the look-up turns).
+export const sectorPeersOf = (item) => item.sectorPeers ?? item.peers;
 export const sitesFor = (config, item) => [...new Set([...(config.trusted[item.market] ?? []), ...(item.own ?? []), ...(item.peerOwn ?? [])])];
 
 // The numbers written in a piece of text ("S$1,234.50" → 1234.5; "2.1%" → 2.1).
@@ -309,7 +311,7 @@ export function checkTargets(rows, { sites, consensus = null, price = null, now 
 // a trusted or the company's own site, the quote stating it. Percentages arrive as 2.1 for 2.1%.
 export function checkFigures(rows, { item, sites, now = new Date() }) {
   const defs = new Map(sectorMetricsFor(item.kind).map((m) => [m.key, m]));
-  const who = new Set([item.symbol, ...item.peers]);
+  const who = new Set([item.symbol, ...sectorPeersOf(item)]);
   const kept = [], dropped = [];
   for (const r of rows ?? []) {
     const def = defs.get(r?.metric);
@@ -413,7 +415,7 @@ const pctNote = 'Give percentages as the number shown (2.1 means 2.1%).';
 export function stockRequest(item, { config, entry = null, names = {}, now = new Date() }) {
   const sites = sitesFor(config, item);
   const sector = sectorMetricsFor(item.kind);
-  const peers = item.peers.map((s) => `${names[s] ?? s} (${s})`);
+  const peers = sectorPeersOf(item).map((s) => `${names[s] ?? s} (${s})`);
   const price = entry?.price ? ` Its price today is ${entry.currency ?? ''} ${entry.price}.`.replace('  ', ' ') : '';
   const parts = [
     `Company: ${item.name} (${item.market === 'SGX' ? 'SGX' : 'US'}: ${item.symbol}).${price} Today is ${now.toISOString().slice(0, 10)}.`,
@@ -429,11 +431,12 @@ export function stockRequest(item, { config, entry = null, names = {}, now = new
   const props = { targets: { type: 'array', items: target }, notes: { type: 'string', description: 'One sentence on anything you couldn\'t find.' } };
   if (sector.length) {
     props.figures = { type: 'array', items: { type: 'object', additionalProperties: false, properties: {
-      symbol: { type: 'string', enum: [item.symbol, ...item.peers] }, metric: { type: 'string', enum: sector.map((m) => m.key) },
+      symbol: { type: 'string', enum: [item.symbol, ...sectorPeersOf(item)] }, metric: { type: 'string', enum: sector.map((m) => m.key) },
       value: { type: 'number' }, period: { type: 'string' }, date: { type: 'string' }, url: { type: 'string' }, quote: { type: 'string' },
     }, required: ['symbol', 'metric', 'value', 'period', 'date', 'url', 'quote'] } };
   }
-  return { sites, prompt: parts.join('\n\n'), schema: { type: 'object', additionalProperties: false, properties: props, required: Object.keys(props) } };
+  // sector figures for several companies take many more searches than targets alone
+  return { sites, maxTurns: sector.length ? 90 : 50, prompt: parts.join('\n\n'), schema: { type: 'object', additionalProperties: false, properties: props, required: Object.keys(props) } };
 }
 
 // The research call's prompt and answer schema for one index.
@@ -454,7 +457,7 @@ export function indexRequest(index, { config, level = null, now = new Date() }) 
     }, required: ['measure', 'value', 'date', 'url', 'quote'] } },
     notes: { type: 'string' },
   }, required: ['targets', 'valuation', 'notes'] };
-  return { sites, prompt, schema };
+  return { sites, maxTurns: 50, prompt, schema };
 }
 
 // ---------- formatting, shared with the page ----------

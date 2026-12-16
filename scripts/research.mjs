@@ -126,14 +126,14 @@ if (mode === 'gather') {
   const model = env.RESEARCH_MODEL || 'claude-sonnet-5';
   const { items, indexes } = chosen(plan);
   const names = Object.fromEntries(items.flatMap((i) => (state.items[i.symbol]?.standing?.peers ?? []).map((p) => [p.symbol, p.name])));
-  const timeoutMs = 15 * 60 * 1000;
+  const timeoutMs = 25 * 60 * 1000;
   const failed = (entry, err) => Object.assign(entry, { researchError: String(err?.message ?? err).slice(0, 200), researchTriedAt: new Date().toISOString() });
   const jobs = [
     ...items.map((item) => async () => {
       const entry = state.items[item.symbol] ??= { symbol: item.symbol, name: item.name, market: item.market, kind: item.kind };
       const req = stockRequest(item, { config, entry, names, now });
       try {
-        const answer = await runClaude({ model, system: RESEARCH_SYSTEM, prompt: req.prompt, schema: req.schema, web: { sites: req.sites }, env, timeoutMs });
+        const answer = await runClaude({ model, system: RESEARCH_SYSTEM, prompt: req.prompt, schema: req.schema, web: { sites: req.sites, maxTurns: req.maxTurns }, env, timeoutMs });
         const t = checkTargets(answer.targets, { sites: req.sites, consensus: entry.consensus, price: entry.price, now });
         const f = checkFigures(answer.figures ?? [], { item, sites: req.sites, now });
         Object.assign(entry, {
@@ -151,7 +151,7 @@ if (mode === 'gather') {
       const entry = state.indexes[index.id] ??= { id: index.id, name: index.name, market: index.market };
       const req = indexRequest(index, { config, level: entry.level, now });
       try {
-        const answer = await runClaude({ model, system: RESEARCH_SYSTEM, prompt: req.prompt, schema: req.schema, web: { sites: req.sites }, env, timeoutMs });
+        const answer = await runClaude({ model, system: RESEARCH_SYSTEM, prompt: req.prompt, schema: req.schema, web: { sites: req.sites, maxTurns: req.maxTurns }, env, timeoutMs });
         const r = checkIndex(answer, { index, sites: req.sites, level: entry.level, now });
         Object.assign(entry, {
           targets: r.targets, valuation: r.valuation, dropped: r.dropped.slice(0, 40), notes: String(answer.notes ?? '').slice(0, 300),
