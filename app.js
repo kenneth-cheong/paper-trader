@@ -2569,7 +2569,8 @@ function renderResearch() {
   const cmd = state.fundCmd?.text === RESEARCH_TEXT.run ? state.fundCmd : null;
   const busy = Boolean(cmd && ['sending', 'sent', 'accepted'].includes(cmd.phase));
   const msg = cmd?.message ? `<p class="small ${cmd.phase === 'failed' ? 'down' : 'muted'}" role="status">${esc(cmd.message)}</p>` : '';
-  $('research').innerHTML = `<section class="panel">${researchHtml(state.research?.empty ? null : state.research, { admin, busy, error: state.researchError })}${msg}</section>`;
+  $('research').innerHTML = `<section class="panel">${researchHtml(state.research?.empty ? null : state.research, { admin, busy, error: state.researchError, slot: chartSlot })}${msg}</section>`;
+  flushCharts();
 }
 document.addEventListener('click', (e) => {
   const run = e.target.closest('[data-research-run]');

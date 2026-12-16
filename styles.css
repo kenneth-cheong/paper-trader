@@ -649,6 +649,13 @@ tr.muted-row td { color: var(--muted); }
 .rs-tag.down { background: var(--down-bg); color: var(--down); }
 .rs-trend.up { color: var(--up-text); }
 .rs-trend.down { color: var(--down); }
+.rs-trend-cell { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.rs-spark { flex: none; vertical-align: middle; }
+.rs-peer-grid { margin: 4px 0 10px; }
+.rs-peer-grid .chart-card h3 { font-size: 13px; font-weight: 600; }
+.rs-sources { margin: 6px 0 12px; }
+.rs-sources > summary { cursor: pointer; font-size: 13px; color: var(--muted); padding: 4px 0; }
+.rs-sources > summary:hover { color: var(--text); }
 .rs-check { font-size: 11px; color: var(--muted); }
 .rs-check.ok { color: var(--up-text); }
 .rs-check.bad { color: var(--down); }

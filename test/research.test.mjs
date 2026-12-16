@@ -340,3 +340,30 @@ test('research.mjs: plan, build from Yahoo files, finish with checks; the page r
   done.indexes.NDX = { id: 'NDX', name: 'Nasdaq-100', market: 'US', symbol: '^NDX', notes: 'No Nasdaq-100 targets <found>.', researchedAt: '2026-12-16T07:00:00Z' };
   assert.ok(researchHtml(done, {}).includes("Look-up's note: No Nasdaq-100 targets &lt;found&gt;."));
 });
+
+test('the research view draws its charts through the slot it is given, each titled with what it shows', async () => {
+  const { researchHtml } = await import('../research-view.js');
+  const peers = [{ symbol: 'O39.SI', name: 'OCBC', values: { roe: 0.12, netMargin: 0.4, pb: 1.3, yield: 0.05 } },
+    { symbol: 'U11.SI', name: 'UOB', values: { roe: 0.11, netMargin: 0.38, pb: 1.1, yield: 0.055 } }];
+  const entry = (symbol, name, price, targets) => ({
+    symbol, name, market: 'SGX', kind: 'bank', currency: 'SGD', price, consensus: { mean: price * 1.2, n: 10 },
+    targets: targets.map(([firm, target, check]) => ({ firm, target, check, site: 'theedgesingapore.com', date: '2026-11-01', url: 'https://www.theedgesingapore.com/x', quote: 'x', flags: [] })),
+    standing: { peers, rows: [{ key: 'roe', value: 0.17 }, { key: 'netMargin', value: 0.49 }, { key: 'pb', value: 2.5 }, { key: 'yield', value: 0.045 }] },
+    history: [{ key: 'netIncome', label: 'Net income', unit: 'money', dir: 'rising', from: '2022', to: '2025', first: 8, last: 10.9, points: [['2022', 8], ['2023', 10], ['2024', 11], ['2025', 10.9]] }],
+  });
+  const state = { updatedAt: '2026-12-16T00:00:00Z', items: {
+    'D05.SI': entry('D05.SI', 'DBS Group', 60, [['RHB', 75, 'found'], ['Macquarie', 52, 'not-found']]),
+    'O39.SI': entry('O39.SI', 'OCBC', 17, [['Citi', 19, 'blocked']]),
+  }, indexes: {} };
+  const drawn = [];
+  const slot = (draw, o) => { drawn.push(o.title); return `<figure>${o.title}</figure>`; };
+  const html = researchHtml(state, { slot });
+  assert.ok(drawn[0].startsWith("Average published target against today's price: from "), drawn[0]);
+  assert.ok(drawn.some((t) => /^2 published targets: \+25\.0% from today's price of S\$60\.00$/.test(t)), drawn.join('\n')); // the not-found quote is charted grey, not counted
+  assert.ok(drawn.some((t) => t.startsWith('Return on equity: highest of 3, above the peers')), drawn.join('\n'));
+  assert.ok(drawn.some((t) => t.startsWith('Price to book: dearest of 3')), drawn.join('\n')); // counted from the nearer end
+  assert.ok(drawn.some((t) => t.startsWith('Dividend yield: lowest of 3')), drawn.join('\n'));
+  assert.ok(html.includes('class="chart spark-trend rs-spark"'));
+  assert.ok(html.includes('Sources and checks (2)'));
+  assert.ok(researchHtml(state).includes('<figure class="chart-card">')); // the default slot: frame only
+});
