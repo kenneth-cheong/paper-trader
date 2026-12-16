@@ -368,6 +368,28 @@ test('the research view draws its charts through the slot it is given, each titl
   assert.ok(researchHtml(state).includes('<figure class="chart-card">')); // the default slot: frame only
 });
 
+test("a stock's page shows its own research: summary, targets and peers, with a link on to the Research tab", async () => {
+  const { stockResearchHtml } = await import('../research-view.js');
+  const peers = [{ symbol: 'O39.SI', name: 'OCBC', values: { roe: 0.12, pb: 1.3 } }, { symbol: 'U11.SI', name: 'UOB', values: { roe: 0.11, pb: 1.1 } }];
+  const entry = {
+    symbol: 'D05.SI', name: 'DBS Group', market: 'SGX', kind: 'bank', currency: 'SGD', price: 60, researchedAt: '2026-12-16T00:00:00Z',
+    summary: ['Priced <dearer> than its peers.'], researchError: 'error_max_turns',
+    targets: [{ firm: 'RHB', target: 75, check: 'found', site: 'theedgesingapore.com', date: '2026-11-01', url: 'https://www.theedgesingapore.com/x', quote: 'x', flags: [] },
+      { firm: 'Macquarie', target: 52, check: 'not-found', site: 'theedgesingapore.com', date: '2026-11-02', url: 'https://www.theedgesingapore.com/y', quote: 'y', flags: [] }],
+    standing: { peers, rows: [{ key: 'roe', value: 0.17 }, { key: 'pb', value: 2.5 }] },
+  };
+  const drawn = [];
+  const html = stockResearchHtml(entry, { slot: (draw, o) => { drawn.push(o.title); return ''; }, more: '<a href="#research">More</a>' });
+  assert.ok(html.includes('<li>Priced &lt;dearer&gt; than its peers.</li>')); // what the run wrote is escaped
+  assert.ok(html.includes('The last look-up failed (error_max_turns)'));
+  assert.ok(html.includes('Rows greyed out'));
+  assert.ok(html.includes('Researched 16 Dec 2026.') && html.endsWith('<a href="#research">More</a></p>'));
+  assert.ok(drawn.some((t) => t.startsWith('2 published targets')), drawn.join('\n'));
+  assert.ok(drawn.some((t) => t.startsWith('Return on equity: highest of 3')), drawn.join('\n'));
+  assert.ok(!html.includes('data-research-run')); // re-runs stay on the Research tab
+  assert.equal(stockResearchHtml(null), '');
+});
+
 test('a run that finds less keeps what earlier runs found: per firm the newer target, nothing past a year', async () => {
   const { mergeStock, mergeIndex } = await import('../research.js');
   const now = new Date('2026-12-16T08:00:00Z');

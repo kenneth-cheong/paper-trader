@@ -30,7 +30,7 @@ import { statusLabel, describeSpec, ASK } from './hypotheses.js';
 import { calcFee, planFor, fxSpreadFor, FEE_PLANS } from './fees.js';
 import { authEnabled, onAuthChange, signOut, myInvite, loadCloudPortfolio, saveCloudPortfolio, sendFundCommand, fundCommandStatus, loadPrivateFund } from './auth.js';
 import { showAuth, hideAuth, wireAuthScreen, openInvites, wireInvites } from './login.js';
-import { researchHtml, RESEARCH_URL } from './research-view.js';
+import { researchHtml, stockResearchHtml, RESEARCH_URL } from './research-view.js';
 
 const KEYS = { portfolio: 'paper-trader:portfolio', ai: 'paper-trader:ai', picks: 'paper-trader:picks', strategist: 'paper-trader:strategist', spend: 'paper-trader:ai-spend', fundId: 'paper-trader:fund', fundTab: 'paper-trader:fund-tab', deepLink: 'paper-trader:deep-link' };
 const PRICE_REFRESH_MS = 5 * 60 * 1000;
@@ -53,7 +53,7 @@ const state = {
   readingCalls: null, // the reading guide: investing sites' calls (reading.js, data/reading-calls.json), read once a day
   readingDraft: null, // an article being logged ("Log an article"): { url, text }, kept while the page re-renders
   askDraft: null, // a question being written (Ask the data), kept while the page re-renders
-  stockView: null, // the stock whose notes are open: { symbol, fundId }
+  stockView: null, // the stock whose page is open: { symbol, fundId } (fundId: the fund it was opened from)
   noteDraft: null, // the owner's note being written in it: { symbol, text }
   noteCmd: null, // the stock whose note the latest command saves or clears
   browserSpend: readStore(KEYS.spend), // what this browser spent with your own key
@@ -396,7 +396,10 @@ function showBanner(text) {
 }
 
 const VIEWS = ['home', 'markets', 'auto', 'strategist', 'fund', 'history', 'research'];
-const currentView = () => (VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
+// A stock's own page is #stock/<symbol> (stockLink): a view of its own, with no tab.
+const STOCK_HASH = /^#stock\/([^/?#]+)\/?$/;
+const stockInHash = () => { const m = STOCK_HASH.exec(location.hash); if (!m) return null; try { return decodeURIComponent(m[1]); } catch { return null; } };
+const currentView = () => (stockInHash() ? 'stock' : VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 
 // A link from Telegram (alerts.js fundLink): #fund/<id> opens that fund's page at its weekly report, and
 // #fund/<id>/approve at its trades waiting for approval; #fund/all opens all the funds combined. The address becomes #fund, so the tabs work as
@@ -453,7 +456,8 @@ function render() {
     const a = sel.getBoundingClientRect(), b = tabs.getBoundingClientRect();
     if (a.left < b.left || a.right > b.right) tabs.scrollLeft += a.left - b.left - 12;
   }
-  $('cards').hidden = view === 'fund' || view === 'research';
+  $('cards').hidden = view === 'fund' || view === 'research' || view === 'stock';
+  if (view !== 'stock') state.stockFrom = location.hash || '#home'; // where the stock page's Back goes
 
   const { accounts, positions } = summarize(state.portfolio, state.prices.quotes);
   renderCards(accounts);
@@ -464,8 +468,8 @@ function render() {
   if (view === 'fund') { resolveLinkedFund(state.funds); renderFundControls(); renderFund(); }
   if (view === 'history') renderTrades();
   if (view === 'research') renderResearch();
+  if (view === 'stock') renderStockPage();
   if ($('trade-dialog').open) updateTradeDialog();
-  if ($('stock-dialog').open) renderStockDialog();
   restoreFocus(focused);
 
   $('updated').textContent = state.sample ? 'Sample prices'
@@ -687,25 +691,31 @@ function renderPicks() {
   }
   const n = picks.sources?.length ?? 0;
   $('picks-meta').textContent = `${ago(picks.createdAt)} · ${n} source${n === 1 ? '' : 's'} · ${madeBy(picks)}${picks.usage ? ` · about US$${picks.usage.costUsd.toFixed(2)}` : ''}`;
-  const card = (p) => {
-    const q = quote(p.symbol);
-    const since = q && p.priceAtPick ? q.price / p.priceAtPick - 1 : null;
-    const right = since == null ? null : p.stance === 'long' ? since : -since;
-    return `<article class="pick ${p.stance}">
-      <header>
-        ${stockLink(p.symbol)} <span class="muted small">${esc(q?.name ?? '')}</span>
-        <span class="chips"><span class="chip ${p.stance === 'long' ? 'buy' : 'sell'}">${p.stance}</span><span class="chip">${esc(p.conviction)} conviction</span><span class="chip">${esc(p.horizon)}</span></span>
-      </header>
-      <p>${esc(p.thesis)}</p>
-      <p class="small"><strong>News:</strong> ${esc(p.news)}</p>
-      <details class="small"><summary>What would make this wrong</summary><p>${esc(p.risks)}</p></details>
-      ${sources(p.source_urls)}
-      <footer>
-        <span class="small muted">Now ${price(q?.price)} ${esc(q?.currency ?? '')}${right == null ? '' : ` · <span class="${tone(right)}">${pct(since)} since the pick</span>`}</span>
-        <span class="row pick-actions">${state.sample || !q ? '' : `<button class="small-btn ghost" data-stock="${esc(p.symbol)}" aria-haspopup="dialog">Stock notes</button>`}<button class="small-btn" data-trade="${esc(p.symbol)}" data-side="${p.stance === 'long' ? 'buy' : 'sell'}">${p.stance === 'long' ? 'Buy' : 'Short'}</button></span>
-      </footer>
-    </article>`;
-  };
+  renderPicksBody(picks);
+}
+
+// One AI pick; `onPage`: shown on its own stock's page (no link to it).
+function pickCard(p, { onPage = false } = {}) {
+  const q = quote(p.symbol);
+  const since = q && p.priceAtPick ? q.price / p.priceAtPick - 1 : null;
+  const right = since == null ? null : p.stance === 'long' ? since : -since;
+  return `<article class="pick ${p.stance}">
+    <header>
+      ${stockLink(p.symbol)} <span class="muted small">${esc(q?.name ?? '')}</span>
+      <span class="chips"><span class="chip ${p.stance === 'long' ? 'buy' : 'sell'}">${p.stance}</span><span class="chip">${esc(p.conviction)} conviction</span><span class="chip">${esc(p.horizon)}</span></span>
+    </header>
+    <p>${esc(p.thesis)}</p>
+    <p class="small"><strong>News:</strong> ${esc(p.news)}</p>
+    <details class="small"><summary>What would make this wrong</summary><p>${esc(p.risks)}</p></details>
+    ${sources(p.source_urls)}
+    <footer>
+      <span class="small muted">Now ${price(q?.price)} ${esc(q?.currency ?? '')}${right == null ? '' : ` · <span class="${tone(right)}">${pct(since)} since the pick</span>`}</span>
+      <span class="row pick-actions">${state.sample || !q || onPage ? '' : `<a class="small-btn ghost" href="${stockHref(p.symbol)}">Stock page</a>`}<button class="small-btn" data-trade="${esc(p.symbol)}" data-side="${p.stance === 'long' ? 'buy' : 'sell'}">${p.stance === 'long' ? 'Buy' : 'Short'}</button></span>
+    </footer>
+  </article>`;
+}
+function renderPicksBody(picks) {
+  const card = (p) => pickCard(p);
   const longs = picks.picks.filter((p) => p.stance === 'long');
   const shorts = picks.picks.filter((p) => p.stance === 'short');
   $('picks').innerHTML = `
@@ -1737,7 +1747,7 @@ async function watchFundCommand(cmd) {
     } catch (err) {
       console.warn('Checking the fund request failed', err);
     }
-    if (['fund', 'home', 'strategist'].includes(currentView()) || $('stock-dialog').open) render();
+    if (['fund', 'home', 'strategist'].includes(currentView()) || currentView() === 'stock') render();
     if (['done', 'failed'].includes(cmd.phase)) return;
   }
   if (state.fundCmd === cmd && cmd.phase !== 'done') {
@@ -2557,7 +2567,7 @@ async function loadResearch(force = false) {
   } finally {
     state.researchLoading = false;
   }
-  if (currentView() === 'research') render();
+  if (['research', 'stock'].includes(currentView())) render();
 }
 function renderResearch() {
   if (!state.research && !state.researchError) {
@@ -2571,6 +2581,9 @@ function renderResearch() {
   const msg = cmd?.message ? `<p class="small ${cmd.phase === 'failed' ? 'down' : 'muted'}" role="status">${esc(cmd.message)}</p>` : '';
   $('research').innerHTML = `<section class="panel">${researchHtml(state.research?.empty ? null : state.research, { admin, busy, error: state.researchError, slot: chartSlot })}${msg}</section>`;
   flushCharts();
+  // from a stock's page (its "every figure" link): that stock's card
+  const goto = state.researchGoto && document.getElementById(`research-${state.researchGoto}`);
+  if (goto) { state.researchGoto = null; goto.scrollIntoView({ block: 'start' }); }
 }
 document.addEventListener('click', (e) => {
   const run = e.target.closest('[data-research-run]');
@@ -2580,6 +2593,8 @@ document.addEventListener('click', (e) => {
     setTimeout(() => loadResearch(true), 20 * 60 * 1000);
     return;
   }
+  const go = e.target.closest('[data-research-goto]');
+  if (go) state.researchGoto = go.dataset.researchGoto;
   const jump = e.target.closest('[data-research-jump]');
   if (jump) {
     e.preventDefault();
@@ -3342,7 +3357,7 @@ function renderStopsAndRisk(f, positions, equity) {
     ${notes.length ? `<ul class="risk-notes small">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}`;
 }
 
-// ---------- stock notes (dossier.js): each stock's own history and risk ----------
+// ---------- a stock's page, and its notes (dossier.js): its own history and risk ----------
 
 // Every stock's card: data/dossiers.json (refreshed daily), else built here from what the page has (the
 // prices, the ten-year memory, the results calendar and the picks' history). None on sample prices.
@@ -3373,21 +3388,12 @@ const shortDay = (iso) => new Date(iso).toLocaleDateString(undefined, { day: 'nu
 const stockNote = (symbol) => state.funds?.stockNotes?.[symbol] ?? null;
 const noteLine = (symbol) => { const n = stockNote(symbol); return n?.text ? `<span class="owner-note small"><strong>Your note:</strong> ${esc(n.text)}</span>` : ''; };
 
-// A stock's symbol as a button that opens its notes; `fundId`: the fund it was opened from (its trades
-// and its position are shown).
+// A stock's symbol as a link to its own page; `fundId`: the fund it was opened from (that fund's trades
+// and position are shown there instead of yours).
+const stockHref = (symbol) => `#stock/${encodeURIComponent(symbol)}`;
 function stockLink(symbol, fundId = null) {
   if (state.sample) return `<strong>${esc(symbol)}</strong>`;
-  return `<button type="button" class="stock-link" data-stock="${esc(symbol)}"${fundId ? ` data-stock-fund="${esc(fundId)}"` : ''} aria-haspopup="dialog" title="Stock notes: its own history and risk">${esc(symbol)}</button>`;
-}
-
-function openStock(symbol, fundId = null) {
-  if (state.sample || (!quote(symbol) && !dossiers()[symbol])) return;
-  if (state.stockView?.symbol !== symbol) state.noteDraft = null;
-  state.stockView = { symbol, fundId };
-  const dlg = $('stock-dialog');
-  if (!dlg.open) dlg.showModal(); // first, so its chart measures its width
-  renderStockDialog();
-  dlg.scrollTop = 0;
+  return `<a class="stock-link" href="${stockHref(symbol)}" data-stock="${esc(symbol)}"${fundId ? ` data-stock-fund="${esc(fundId)}"` : ''} title="${esc(symbol)}'s page: price, research, its own history and risk">${esc(symbol)}</a>`;
 }
 
 // Where the fund it was opened from (or you, from the home page) stands in the stock: the position, its
@@ -3570,29 +3576,81 @@ function stockNoteSection(symbol) {
   </section>`;
 }
 
-function renderStockDialog() {
-  const v = state.stockView;
-  if (!v) return;
-  const { symbol } = v;
+// A stock's own page (#stock/<symbol>): its price and the trade buttons; then, side by side on a wide
+// screen, the past year's chart, its research (targets and peers, research-view.js) and its own history
+// and risk, and beside them where you (or the fund it was opened from) stand in it, today's AI pick on it,
+// what sites said, the rules on it and your note. Everything that used to be spread over Markets, the
+// stock notes pop-up, the home page's picks and reading guide and the Research tab, for one stock.
+function renderStockPage() {
+  const symbol = stockInHash();
+  const el = $('stock-page');
+  if (!symbol) return;
+  // a link from a fund's page brings that fund along; any other way in shows yours
+  const opened = state.stockOpenedFrom?.symbol === symbol ? state.stockOpenedFrom : null;
+  if (state.stockView?.symbol !== symbol) state.noteDraft = null;
+  if (state.stockView?.symbol !== symbol || opened) state.stockView = { symbol, fundId: opened?.fundId ?? null };
+  state.stockOpenedFrom = null;
   const q = quote(symbol);
   const d = dossiers()[symbol] ?? null;
-  const fund = v.fundId ? fundList().find((f) => f.id === v.fundId) ?? null : null;
-  const dlg = $('stock-dialog'), top = dlg.scrollTop;
+  const back = `<p class="small stock-back"><a href="${esc(state.stockFrom && !STOCK_HASH.test(state.stockFrom) ? state.stockFrom : '#markets')}">← Back</a></p>`;
+  if (state.sample || (!q && !d)) {
+    el.innerHTML = `${back}<section class="panel"><h2>${esc(symbol)}</h2><p class="muted">${state.sample ? 'Stock pages appear once real prices are loaded.' : `${esc(symbol)} isn't on the watchlist.`}</p></section>`;
+    return;
+  }
+  if (!state.research && !state.researchError) loadResearch();
+  const fund = state.stockView.fundId ? fundList().find((f) => f.id === state.stockView.fundId) ?? null : null;
   const focused = focusKey();
   const day = q?.prevClose ? q.price / q.prevClose - 1 : null;
   const indexFund = !d && (q?.etf || Object.values(BENCHMARKS).some((b) => b.symbol === symbol));
-  $('stock-body').innerHTML = `
-    <h3 id="stock-title">${esc(q?.name ?? symbol)} <span class="muted">${esc(symbol)}</span></h3>
-    <p class="small stock-sub">${q ? `${price(q.price)} ${esc(q.currency)}${day == null ? '' : ` <span class="${tone(day)}">${pct(day)}</span> today`} · ${esc(MARKETS[q.market]?.label ?? q.market)}` : ''}${resultsChip(symbol)}</p>
-    ${stockPosition(symbol, fund)}
-    ${stockChart(symbol, d, fund)}
-    ${d ? stockFacts(symbol, d, q) : indexFund ? `<p class="muted small">${esc(symbol)} is an index fund: the notes on a stock's own swings, stop-losses, results and dividends are kept for the watchlist's stocks.</p>`
-      : '<p class="muted small">No history for this stock yet: it appears after the next daily update.</p>'}
-    ${stockRecordsSection(symbol, d)}
-    ${stockNoteSection(symbol)}
-    <p class="muted small stock-honest">Counts from this stock's own past, never rules: its next results or ex-date can go either way. Measured on today's watchlist, which survived and mostly won: tendencies, not laws.</p>`;
+  const panel = (title, body, cls = '') => `<section class="panel stock-box${cls ? ` ${cls}` : ''}"><div class="panel-head"><h2>${esc(title)}</h2></div>${body}</section>`;
+
+  // research: only for the stocks research.json covers
+  const entry = state.research?.items?.[symbol] ?? null;
+  const research = entry
+    ? stockResearchHtml(entry, { slot: chartSlot, more: `<a href="#research" data-research-goto="${esc(symbol)}">Every figure, its trend and the sources: the Research tab</a>.` })
+    : state.research || state.researchError ? `<p class="muted small">${esc(symbol)} isn't among the researched stocks yet (research.json on GitHub lists them).</p>`
+      : '<p class="muted small">Loading research…</p>';
+
+  // your orders on it waiting for the market to open (renderPendingOrders lists them all on the home page)
+  const waiting = fund ? [] : (state.portfolio.pendingOrders ?? []).filter((o) => o.symbol === symbol);
+  const position = (stockPosition(symbol, fund) || `<p class="small muted">${fund ? `"${esc(fund.name)}" doesn't hold it.` : 'You don\'t hold it.'}</p>`)
+    + (waiting.length ? `<ul class="orders">${waiting.map((o) => `<li><span class="chip ${o.side}">${o.side}</span> ${shares(o.qty)}
+      <span class="muted small">placed ${fmtDateTime(o.placedAt)}, waiting for the ${esc(MARKETS[q?.market]?.label ?? '')} open</span>
+      <button class="small-btn ghost" data-cancel-order="${esc(o.id)}">Cancel</button></li>`).join('')}</ul>` : '');
+  const pick = (currentPicks()?.picks ?? []).find((x) => x.symbol === symbol);
+  const calls = (state.readingCalls?.calls ?? []).filter((c) => c.pick?.symbol === symbol).sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 6);
+  const rules = (state.portfolio.rules ?? []).filter((r) => r.symbol === symbol);
+  const note = stockNoteSection(symbol);
+
+  el.innerHTML = `${back}
+    <section class="panel stock-head">
+      <div>
+        <h2 id="stock-title">${esc(q?.name ?? symbol)} <span class="muted">${esc(symbol)}</span></h2>
+        <p class="stock-sub">${q ? `<strong>${price(q.price)} ${esc(q.currency)}</strong>${day == null ? '' : ` <span class="${tone(day)}">${pct(day)}</span> today`} · ${esc(MARKETS[q.market]?.label ?? q.market)}` : ''}${resultsChip(symbol)}</p>
+        ${fund ? `<p class="small muted">Opened from "${esc(fund.name)}": its position and trades are shown. <button type="button" class="small-btn ghost" data-stock-mine>Show yours</button></p>` : ''}
+      </div>
+      ${q ? `<div class="row stock-trade"><button class="primary" data-trade="${esc(symbol)}" data-side="buy">Buy</button><button class="ghost" data-trade="${esc(symbol)}" data-side="sell">Sell or short</button></div>` : ''}
+    </section>
+    <div class="stock-grid">
+      <div class="stock-main">
+        <section class="panel stock-box">${stockChart(symbol, d, fund) || '<p class="muted small">No price history yet.</p>'}</section>
+        ${panel('Research', research)}
+        ${panel('Its own history and risk', `${d ? stockFacts(symbol, d, q) : indexFund ? `<p class="muted small">${esc(symbol)} is an index fund: the notes on a stock's own swings, stop-losses, results and dividends are kept for the watchlist's stocks.</p>`
+          : '<p class="muted small">No history for this stock yet: it appears after the next daily update.</p>'}${stockRecordsSection(symbol, d)}
+          <p class="muted small stock-honest">Counts from this stock's own past, never rules: its next results or ex-date can go either way. Measured on today's watchlist, which survived and mostly won: tendencies, not laws.</p>`)}
+      </div>
+      <div class="stock-side">
+        ${panel(fund ? 'The fund\'s position' : 'Your position', position)}
+        ${panel('AI pick today', pick ? pickCard(pick, { onPage: true }) : `<p class="small muted">${currentPicks() ? 'Not among today\'s picks.' : 'No AI picks yet.'} <a href="#home">All picks</a></p>`)}
+        ${panel('What sites said', calls.length ? `<ul class="orders reading-list">${calls.map((c) => `<li>${esc(shortDay(c.createdAt))} ${callChip(c.pick)}<span class="muted small">${esc(siteLabel(c.source))}${c.pick.target ? ` · target ${price(c.pick.target)}` : ''}</span>
+          <br><a class="small" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">${esc(c.headline)}</a></li>`).join('')}</ul><p class="muted small">What the sites wrote, not advice. <a href="#home">The reading guide</a> grades each site.</p>`
+          : '<p class="small muted">No calls on it from the investing sites yet.</p>')}
+        ${panel('Rules on it', rules.length ? `<ul class="stock-rules small">${rules.map((r) => `<li>${r.enabled ? '' : '<span class="chip">off</span> '}${esc(describeRule(r, { currency: q?.currency, name: q?.name }))}</li>`).join('')}</ul><p class="small"><a href="#auto">Edit or test them</a></p>`
+          : '<p class="small muted">None. <a href="#auto">Add a stop-loss or a limit order</a></p>')}
+        ${note ? `<section class="panel stock-box">${note}</section>` : ''}
+      </div>
+    </div>`;
   flushCharts();
-  dlg.scrollTop = top;
   restoreFocus(focused);
 }
 
@@ -3732,7 +3790,7 @@ document.addEventListener('click', (e) => {
   if (!t) return;
   const d = t.dataset;
   if (d.trade) openTrade(d.trade, d.side);
-  else if (d.stock) openStock(d.stock, d.stockFund ?? null);
+  else if (d.stockMine != null && state.stockView) { state.stockView.fundId = null; render(); }
   else if (d.noteClear) {
     if (confirm(`Clear your note on ${d.noteClear}? Every fund stops showing it and the AI stops reading it.`)) {
       state.noteCmd = d.noteClear;
@@ -3764,7 +3822,12 @@ document.addEventListener('change', (e) => {
     if (r.enabled) r.state = { ...r.state, cursor: Math.floor(Date.now() / 1000), armed: true, lastError: null };
   });
 });
-window.addEventListener('hashchange', () => { $('tooltip').hidden = true; followDeepLink(); render(); });
+window.addEventListener('hashchange', () => {
+  $('tooltip').hidden = true;
+  followDeepLink();
+  render();
+  if (currentView() === 'stock') window.scrollTo(0, 0); // a stock's page opens at its top
+});
 document.addEventListener('change', (e) => {
   if (e.target.id !== 'report-week') return;
   state.reportWeek[e.target.dataset.fund] = e.target.value;
@@ -3788,8 +3851,11 @@ $('qty').addEventListener('input', () => { $('trade-error').textContent = ''; up
 $('qty-max').addEventListener('click', () => { $('qty').value = maxQty(); updateTradeDialog(); });
 $('trade-form').addEventListener('submit', submitTrade);
 $('trade-cancel').addEventListener('click', () => $('trade-dialog').close());
-for (const id of ['stock-close', 'stock-x']) $(id).addEventListener('click', () => $('stock-dialog').close());
-$('stock-dialog').addEventListener('close', () => { state.stockView = null; hideTips(); });
+// A stock link from a fund's page carries that fund to the stock's page.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-stock]');
+  if (a) state.stockOpenedFrom = { symbol: a.dataset.stock, fundId: a.dataset.stockFund ?? null };
+});
 
 $('new-rule').addEventListener('click', () => openRuleEditor());
 $('rule-form').addEventListener('submit', saveRuleFromEditor);

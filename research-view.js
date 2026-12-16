@@ -221,18 +221,31 @@ function standingTable(entry) {
 // What the look-up said it couldn't find (its own words, shown as such).
 const notes = (entry) => (entry.notes ? `<p class="muted small rs-notes">Look-up's note: ${esc(entry.notes)}</p>` : '');
 
+// A stock's warnings (a failed look-up, no Yahoo figures), its summary, and the note under its targets.
+const warnings = (entry) => `${entry.fundamentalsError ? `<p class="rs-warn small">${esc(entry.fundamentalsError)}</p>` : ''}${entry.researchError
+  ? `<p class="rs-warn small">The last look-up failed (${esc(entry.researchError)}); targets and sector figures are from ${entry.researchedAt ? day(entry.researchedAt) : 'no earlier run'}.</p>` : ''}`;
+const summaryList = (entry) => ((entry.summary ?? []).length ? `<ul class="rs-summary">${entry.summary.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : '');
+const doubtLine = (entry) => ((entry.targets ?? []).some((t) => t.check === 'not-found') ? '<p class="muted small">Rows greyed out: the quote wasn\'t found on the page, so they\'re left out of the summary.</p>' : '');
+
+// A stock's research on its own page (app.js renderStockPage): the summary, its targets and its peers.
+// Every figure, its trend and the index are on the Research tab, which `more` links to.
+export function stockResearchHtml(entry, { slot = bareSlot, more = '' } = {}) {
+  if (!entry) return '';
+  const when = entry.researchedAt ?? entry.fundamentalsAt;
+  return `${warnings(entry)}${summaryList(entry)}
+    <h4>Published target prices</h4>${targetsTable(entry, slot)}${doubtLine(entry)}
+    <h4>Against its peers</h4>${peerCharts(entry, slot) || '<p class="muted small">Not enough peers with these figures yet.</p>'}
+    <p class="muted small">${when ? `Researched ${esc(day(when))}. ` : ''}${more}</p>`;
+}
+
 function stockCard(entry, slot) {
   const peers = (entry.standing?.peers ?? []).map((p) => esc(p.name ?? p.symbol)).join(', ');
-  const status = entry.researchError
-    ? `<p class="rs-warn small">The last look-up failed (${esc(entry.researchError)}); targets and sector figures are from ${entry.researchedAt ? day(entry.researchedAt) : 'no earlier run'}.</p>` : '';
-  const yahooErr = entry.fundamentalsError ? `<p class="rs-warn small">${esc(entry.fundamentalsError)}</p>` : '';
-  const doubt = (entry.targets ?? []).some((t) => t.check === 'not-found') ? '<p class="muted small">Rows greyed out: the quote wasn\'t found on the page, so they\'re left out of the summary.</p>' : '';
   return `<section class="panel rs-card" id="research-${esc(entry.symbol)}">
     <div class="panel-head"><h3>${esc(entry.name)} <span class="muted small">${esc(entry.symbol)} · ${esc(money(entry.price, entry.currency))}</span></h3>
       <button class="ghost small" data-research-run="${esc(entry.symbol)}" data-admin-only>Re-run</button></div>
-    ${yahooErr}${status}
-    ${(entry.summary ?? []).length ? `<ul class="rs-summary">${entry.summary.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
-    <h4>Published target prices</h4>${targetsTable(entry, slot)}${doubt}${notes(entry)}
+    ${warnings(entry)}
+    ${summaryList(entry)}
+    <h4>Published target prices</h4>${targetsTable(entry, slot)}${doubtLine(entry)}${notes(entry)}
     <h4>Financial standing</h4>
     ${peerCharts(entry, slot)}
     <p class="muted small">Peers: ${peers || '—'}${entry.peerNote ? ` (${esc(entry.peerNote)})` : ''}. Index: the ${entry.market === 'SGX' ? 'STI (through the SPDR STI ETF)' : 'Nasdaq-100 (through QQQ)'}, which has only P/E and yield. ${entry.fundamentalsAt ? `Yahoo figures from ${esc(day(entry.fundamentalsAt))}.` : ''}</p>
