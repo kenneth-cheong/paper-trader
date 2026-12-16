@@ -86,7 +86,8 @@ function targetsChart(entry, slot, { level = null, key }) {
     rows.map((r, i) => { const t = [...ts].sort((a, b) => b.target - a.target)[i]; return [t.firm, unitOf(t.target), pct(r.value, true), day(t.date), CHECK[t.check]?.[1] ?? 'Not checked']; }),
     1, { rowClass: (r) => (r[4] === CHECK['not-found'][1] ? 'muted-row' : '') });
   const grey = ts.some((t) => t.check === 'not-found') ? " Grey rows: the quote wasn't found on the page." : '';
-  const caption = esc(`${cons !== null ? `Dashed line: Yahoo's ${entry.consensus.n ?? ''} analysts' average, ${money(entry.consensus.mean, entry.currency)} (${pct(cons, true)}).`.replace('  ', ' ') : ''}${grey}`.trim());
+  // the numbers for Yahoo's average are in the line above the chart (consLine): the caption only names the line
+  const caption = esc(`${cons !== null ? "Dashed line: Yahoo's analysts' average." : ''}${grey}`.trim());
   return slot((el) => hbars(el, rows, { signColors: true, ...(cons !== null ? { ref: cons, refLabel: "Yahoo's average" } : {}), tickFmt: pctTick, ariaLabel: title }),
     { title, caption, table, key });
 }
